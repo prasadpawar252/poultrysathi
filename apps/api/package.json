@@ -1,0 +1,52 @@
+{
+  "name": "@ps/api",
+  "version": "0.1.0",
+  "private": true, "type": "module",
+  "scripts": {
+    "generate": "prisma generate",
+    "build": "prisma generate && tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "worker": "node dist/worker.js",
+    "migrate": "prisma migrate deploy && node dist/db/post-migrate.js",
+    "seed": "node dist/db/seed.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "@aws-sdk/client-s3": "3.1197.0",
+    "@expo-google-fonts/mukta": "0.4.1",
+    "@nestjs/common": "12.7.6",
+    "@nestjs/core": "12.7.6",
+    "@nestjs/platform-express": "12.7.6",
+    "@nestjs/swagger": "12.2.0",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@ps/shared": "0.1.0",
+    "bullmq": "6.9.1",
+    "cookie-parser": "1.4.7",
+    "helmet": "9.0.0",
+    "ioredis": "6.2.0",
+    "jose": "6.3.1",
+    "nodemailer": "11.1.0",
+    "pdfmake": "0.3.16",
+    "pg": "8.23.1",
+    "prom-client": "15.1.3",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "web-push": "4.0.0",
+    "write-excel-file": "4.1.23"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "1.4.10",
+    "@types/express": "5.0.6",
+    "@types/multer": "2.3.0",
+    "@types/nodemailer": "8.0.2",
+    "@types/pdfmake": "0.3.6",
+    "@types/pg": "8.23.1",
+    "@types/supertest": "7.2.1",
+    "@types/web-push": "3.6.4",
+    "prisma": "7.10.1",
+    "supertest": "7.3.2"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "@ps/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "e2e": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "5.3.1",
+    "@fontsource/mukta": "5.3.1",
+    "@hookform/resolvers": "7.0.27",
+    "@ps/shared": "0.1.0",
+    "@tanstack/react-query": "5.108.9",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "dexie": "4.4.7",
+    "dexie-react-hooks": "4.4.0",
+    "lucide-react": "1.96.0",
+    "next": "16.5.3",
+    "next-intl": "4.17.5",
+    "radix-ui": "1.9.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.94.0",
+    "recharts": "3.11.3",
+    "tailwind-merge": "3.7.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "tailwindcss": "4.3.5"
+  }
+}

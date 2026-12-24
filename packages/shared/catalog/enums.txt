@@ -1,0 +1,257 @@
+e.ACTIVE|Active|चालू|चालू
+e.INACTIVE|Not active|बंद|बंद
+e.ARCHIVED|Archived|संग्रहित|संग्रहित
+e.OPEN_SIDED|Open sided|उघडे शेड|खुला शेड
+e.TUNNEL|Tunnel|टनेल|टनल
+e.ENVIRONMENT_CONTROLLED|Environment controlled|वातानुकूलित (EC)|पर्यावरण नियंत्रित (EC)
+e.CLEANING|Cleaning|स्वच्छता|सफाई
+e.EMPTY|Empty|रिकामे|खाली
+e.FAN|Fan|पंखा|पंखा
+e.COOLING_PAD|Cooling pad|कूलिंग पॅड|कूलिंग पैड
+e.HEATER|Heater|हीटर|हीटर
+e.FEEDER|Feeder|फीडर|फीडर
+e.DRINKER|Drinker|ड्रिंकर|ड्रिंकर
+e.GENERATOR|Generator|जनरेटर|जनरेटर
+e.SENSOR|Sensor|सेन्सर|सेंसर
+e.REFRIGERATOR|Refrigerator|फ्रिज|फ्रिज
+e.OTHER_ITEM|Other|इतर|अन्य
+e.WORKING|Working|चालू आहे|चल रहा है
+e.NEEDS_SERVICE|Needs service|दुरुस्ती हवी|सर्विस चाहिए
+e.BROKEN|Broken|बिघडले|खराब
+e.RETIRED|Retired|वापर बंद|उपयोग बंद
+e.DISINFECTION|Disinfection|निर्जंतुकीकरण|कीटाणुशोधन
+e.VISITOR|Visitor|पाहुणा|आगंतुक
+e.PEST_CONTROL|Pest control|कीड-उंदीर नियंत्रण|कीट-चूहा नियंत्रण
+e.MAINTENANCE|Maintenance|देखभाल|रखरखाव
+e.CALIBRATION|Calibration|कॅलिब्रेशन|कैलिब्रेशन
+e.PROTECTIVE_GEAR|Protective gear|संरक्षक साहित्य|सुरक्षा सामान
+e.HYGIENE|Hygiene|वैयक्तिक स्वच्छता|व्यक्तिगत सफाई
+e.FARM_CHECK|Farm check|फार्म तपासणी|फार्म जांच
+e.SHED_TEMPERATURE|Shed temperature|शेडचे तापमान|शेड का तापमान
+e.SHED_HUMIDITY|Shed humidity|शेडची आर्द्रता|शेड की नमी
+e.SHED_AMMONIA|Shed ammonia|शेडमधील अमोनिया|शेड का अमोनिया
+e.OUTSIDE_TEMPERATURE|Outside temperature|बाहेरचे तापमान|बाहर का तापमान
+e.DAILY_MORTALITY_PCT|Daily deaths %|रोजची मरतूक %|रोज़ की मृत्यु %
+e.STOCK_COVER_DAYS|Days of stock left|साठ्याचे दिवस|स्टॉक के दिन
+e.WHITE|White|पांढरा|सफेद
+e.BROWN|Brown|तपकिरी|भूरा
+e.OTHER|Other|इतर|अन्य
+e.NOT_APPLICABLE|Does not apply|लागू नाही|लागू नहीं
+e.CHICK|Chick|पिल्लू|चूजा
+e.GROWER|Grower|वाढीचा पक्षी|बढ़ता पक्षी
+e.PULLET|Pullet|तलंग|पठोर
+e.ADULT|Adult|प्रौढ|वयस्क
+e.LAYING|Laying|अंडी देणारी|अंडे देने वाली
+e.BREEDER|Breeder|ब्रीडर|ब्रीडर
+e.MALE|Male|नर|नर
+e.FEMALE|Female|मादी|मादा
+e.MIXED|Mixed|मिश्र|मिश्रित
+e.UNKNOWN|Not known|माहीत नाही|पता नहीं
+e.BODY_WEIGHT_G|Body weight (g)|वजन (ग्रॅम)|वजन (ग्राम)
+e.DAILY_FEED_G|Daily feed per bird (g)|रोजचे खाद्य प्रति पक्षी (ग्रॅम)|रोज़ का दाना प्रति पक्षी (ग्राम)
+e.CUMULATIVE_FEED_G|Total feed per bird (g)|एकूण खाद्य प्रति पक्षी (ग्रॅम)|कुल दाना प्रति पक्षी (ग्राम)
+e.FCR|FCR|FCR|FCR
+e.HEN_DAY_PCT|Hen-day %|हेन-डे %|हेन-डे %
+e.LIVABILITY_PCT|Livability %|जगण्याचे प्रमाण %|जीवित रहने का %
+e.FARM_MANAGER|Farm manager|फार्म व्यवस्थापक|फार्म मैनेजर
+e.SUPERVISOR|Supervisor|सुपरवायझर|सुपरवाइज़र
+e.FARM_WORKER|Farm worker|फार्म कामगार|फार्म मज़दूर
+e.FEED_OPERATOR|Feed operator|खाद्य कामगार|दाना ऑपरेटर
+e.HATCHERY_TECHNICIAN|Hatchery technician|हॅचरी तंत्रज्ञ|हैचरी तकनीशियन
+e.CLEANER|Cleaner|सफाई कामगार|सफाई कर्मचारी
+e.DRIVER|Driver|ड्रायव्हर|ड्राइवर
+e.STOREKEEPER|Storekeeper|गोदामपाल|स्टोरकीपर
+e.SECURITY|Security|सुरक्षा रक्षक|सुरक्षा गार्ड
+e.ACCOUNTANT|Accountant|लेखापाल|लेखाकार
+e.VETERINARIAN|Veterinarian|पशुवैद्य|पशु चिकित्सक
+e.PERMANENT|Permanent|कायम|स्थायी
+e.CONTRACT|Contract|कंत्राटी|ठेका
+e.DAILY_WAGE|Daily wage|रोजंदारी|दिहाड़ी
+e.SEASONAL|Seasonal|हंगामी|मौसमी
+e.ON_LEAVE|On leave|रजेवर|छुट्टी पर
+e.LEFT|Left|सोडून गेले|छोड़ गए
+e.MONTHLY|Month|महिना|महीना
+e.DAILY|Every day|दररोज|हर दिन
+e.HOURLY|Hour|तास|घंटा
+e.MORNING|Morning|सकाळ|सुबह
+e.EVENING|Evening|संध्याकाळ|शाम
+e.NIGHT|Night|रात्र|रात
+e.ROTATIONAL|Rotational|बदलती पाळी|बदलती शिफ्ट
+e.CUSTOM|Custom|वेगळी|अलग
+e.SAFETY|Safety|सुरक्षा|सुरक्षा
+e.BIOSECURITY|Biosecurity|जैवसुरक्षा|जैव सुरक्षा
+e.SKILL|Skill|कौशल्य|कौशल
+e.ONCE|Once|एकदा|एक बार
+e.WEEKLY|Every week|दर आठवड्याला|हर हफ्ते
+e.EVERY_N_DAYS|Every few days|काही दिवसांनी|कुछ दिन पर
+e.BIRD_AGE|By bird age|पक्ष्याच्या वयानुसार|पक्षी की उम्र से
+e.FEED|Feed|खाद्य|दाना
+e.VACCINE|Vaccine|लस|टीका
+e.MEDICINE|Medicine|औषध|दवा
+e.DISINFECTANT|Disinfectant|जंतुनाशक|कीटाणुनाशक
+e.EGG_TRAY|Egg tray|अंडी ट्रे|अंडा ट्रे
+e.CHICK_BOX|Chick box|पिल्लांचा बॉक्स|चूजा डिब्बा
+e.LITTER|Litter|लिटर|लिटर
+e.EQUIPMENT|Equipment|उपकरण|उपकरण
+e.SPARE|Spare part|सुटे भाग|पुर्ज़ा
+e.PRE_STARTER|Pre-starter|प्री-स्टार्टर|प्री-स्टार्टर
+e.STARTER|Starter|स्टार्टर|स्टार्टर
+e.GROWER_FEED|Grower feed|ग्रोअर खाद्य|ग्रोअर दाना
+e.FINISHER|Finisher|फिनिशर|फिनिशर
+e.LAYER_FEED|Layer feed|लेयर खाद्य|लेयर दाना
+e.BREEDER_FEED|Breeder feed|ब्रीडर खाद्य|ब्रीडर दाना
+e.PULLET_FEED|Pullet feed|पुलेट खाद्य|पुलेट दाना
+e.COCKEREL_FEED|Cockerel feed|कॉकरेल खाद्य|कॉकरेल दाना
+e.CUSTOM_FEED|Custom feed|वेगळे खाद्य|अलग दाना
+e.KG|kg|किलो|किलो
+e.G|g|ग्रॅम|ग्राम
+e.LITRE|litre|लिटर|लीटर
+e.ML|ml|मिली|मिली
+e.DOSE|dose|डोस|खुराक
+e.VIAL|vial|बाटली|शीशी
+e.BAG|bag|पोते|बोरी
+e.PIECE|piece|नग|नग
+e.TRAY|tray|ट्रे|ट्रे
+e.BIRD|bird|पक्षी|पक्षी
+e.EGG|egg|अंडे|अंडा
+e.TONNE|tonne|टन|टन
+e.UNIT|Unit|एकक|इकाई
+e.FEFO|First to expire|आधी मुदत संपणारे|पहले एक्सपायर होने वाला
+e.FIFO|First received|आधी आलेले|पहले आया हुआ
+e.STORE|Store|गोदाम|गोदाम
+e.FREEZER|Freezer|फ्रीझर|फ्रीज़र
+e.SHED_STORE|Store in shed|शेडमधील साठा|शेड का भंडार
+e.EGG_ROOM|Egg room|अंडी खोली|अंडा कमरा
+e.HEALTH_CHECK|Health check|आरोग्य तपासणी|स्वास्थ्य जांच
+e.LOW|Low|कमी|कम
+e.MEDIUM|Medium|मध्यम|मध्यम
+e.NORMAL|Normal|सामान्य|सामान्य
+e.HIGH|High|जास्त|ज़्यादा
+e.OPEN|Open|सुरू|खुला
+e.VET_INFORMED|Veterinarian informed|पशुवैद्यांना कळवले|पशु चिकित्सक को बताया
+e.RESOLVED|Solved|सुटले|हल हुआ
+e.SETTER|Setter|सेटर|सेटर
+e.HATCHER|Hatcher|हॅचर|हैचर
+e.TRUCK|Truck|ट्रक|ट्रक
+e.PICKUP|Pickup|पिकअप|पिकअप
+e.VAN|Van|व्हॅन|वैन
+e.TEMPO|Tempo|टेम्पो|टेम्पो
+e.TWO_WHEELER|Two wheeler|दुचाकी|दोपहिया
+e.AVAILABLE|Ready|तयार|तैयार
+e.IN_USE|In use|वापरात|उपयोग में
+e.PLANNED|Planned|नियोजित|योजना में
+e.ORDERED|Ordered|मागवले|ऑर्डर किया
+e.RECEIVED|Received|मिळाले|मिल गया
+e.PART_RECEIVED|Partly received|थोडे मिळाले|कुछ मिला
+e.REQUESTED|Waiting for approval|मंजुरी बाकी|मंज़ूरी बाकी
+e.TRANSFERRED|Transferred|हलवले|स्थानांतरित
+e.COMPLETED|Completed|पूर्ण|पूरा
+e.SOLD|Sold|विकले|बिक गया
+e.CLOSED|Closed|बंद|बंद
+e.BROILER|Broiler|ब्रॉयलर|ब्रॉयलर
+e.BROILER_BREEDER|Broiler breeder|ब्रॉयलर ब्रीडर|ब्रॉयलर ब्रीडर
+e.LAYER|Layer|लेयर|लेयर
+e.LAYER_BREEDER|Layer breeder|लेयर ब्रीडर|लेयर ब्रीडर
+e.COCKEREL_GROWOUT|Cockerel|कॉकरेल|कॉकरेल
+e.PULLET_GROWOUT|Pullet|पुलेट|पुलेट
+e.CHICKS|Chicks|पिल्ले|चूजे
+e.SALARY|Salary|पगार|वेतन
+e.LABOUR|Labour|मजुरी|मज़दूरी
+e.ELECTRICITY|Electricity|वीज|बिजली
+e.WATER|Water|पाणी|पानी
+e.TRANSPORT|Transport|वाहतूक|परिवहन
+e.VEHICLE|Vehicle|गाडी|गाड़ी
+e.CONSUMABLES|Consumables|वापराच्या वस्तू|उपभोग सामग्री
+e.OTHER_EXPENSE|Other expense|इतर खर्च|अन्य खर्च
+e.HATCHING_EGGS|Hatching eggs|उबवणीची अंडी|हैचिंग अंडे
+e.TABLE_EGGS|Table eggs|खाण्याची अंडी|खाने के अंडे
+e.BIRDS|Birds|पक्षी|पक्षी
+e.PACKAGING|Packaging|पॅकिंग|पैकिंग
+e.MANURE|Manure|कोंबडी खत|मुर्गी खाद
+e.TRANSFER_COST|Cost moved with birds|पक्ष्यांसोबत हलवलेला खर्च|पक्षियों के साथ गया खर्च
+e.STOCK_ADJUSTMENT|Stock count difference|साठा मोजणी फरक|स्टॉक गिनती अंतर
+e.BROILER_SALE|Broiler sale|ब्रॉयलर विक्री|ब्रॉयलर बिक्री
+e.COCKEREL_SALE|Cockerel sale|कॉकरेल विक्री|कॉकरेल बिक्री
+e.PULLET_SALE|Pullet sale|पुलेट विक्री|पुलेट बिक्री
+e.SPENT_HEN_SALE|Old hen sale|जुन्या कोंबड्यांची विक्री|पुरानी मुर्गी बिक्री
+e.BREEDER_SALE|Breeder sale|ब्रीडर विक्री|ब्रीडर बिक्री
+e.TABLE_EGG_SALE|Egg sale|अंडी विक्री|अंडा बिक्री
+e.HATCHING_EGG_SALE|Hatching egg sale|उबवणी अंडी विक्री|हैचिंग अंडा बिक्री
+e.CHICK_SALE|Chick sale|पिल्लांची विक्री|चूजा बिक्री
+e.MANURE_SALE|Manure sale|खत विक्री|खाद बिक्री
+e.OTHER_SALE|Other sale|इतर विक्री|अन्य बिक्री
+e.CASH|Cash|रोख|नकद
+e.UPI|UPI|UPI|UPI
+e.BANK|Bank|बँक|बैंक
+e.CHEQUE|Cheque|चेक|चेक
+e.APPROVED|Approved|मंजूर|मंज़ूर
+e.PACKED|Packed|पॅक केले|पैक किया
+e.DISPATCHED|Dispatched|रवाना|रवाना
+e.IN_TRANSIT|On the way|वाटेत|रास्ते में
+e.DELAYED|Delayed|उशीर|देरी
+e.DELIVERED|Delivered|पोहोचले|पहुंचा
+e.PARTIALLY_DELIVERED|Partly delivered|थोडे पोहोचले|कुछ पहुंचा
+e.REJECTED|Rejected|नाकारले|अस्वीकृत
+e.CANCELLED|Cancelled|रद्द|रद्द
+e.CONFIRMED|Confirmed|निश्चित|पक्का
+e.PRESENT|Present|हजर|हाज़िर
+e.ABSENT|Absent|गैरहजर|गैरहाज़िर
+e.HALF_DAY|Half day|अर्धा दिवस|आधा दिन
+e.WEEKLY_OFF|Weekly off|साप्ताहिक सुट्टी|साप्ताहिक छुट्टी
+e.CASUAL|Casual leave|किरकोळ रजा|आकस्मिक छुट्टी
+e.SICK|Sick leave|आजारी रजा|बीमारी की छुट्टी
+e.EARNED|Earned leave|अर्जित रजा|अर्जित छुट्टी
+e.UNPAID|Unpaid leave|बिनपगारी रजा|बिना वेतन छुट्टी
+e.PENDING|Pending|बाकी|बाकी
+e.DONE|Done|झाले|हो गया
+e.AWAITING_APPROVAL|Waiting for approval|मंजुरी बाकी|मंज़ूरी बाकी
+e.DRAFT|Draft|मसुदा|मसौदा
+e.AUTHORIZED|Authorized|अधिकृत|अधिकृत
+e.PART_PAID|Partly paid|थोडे दिले|कुछ चुकाया
+e.PAID|Paid|दिले|चुकाया
+e.QUARANTINED|On hold|वेगळे ठेवले|रोका गया
+e.BLOCKED|Do not use|वापरू नका|इस्तेमाल न करें
+e.EXPIRED|Expired|मुदत संपली|एक्सपायर
+e.SETTING|In setter|सेटरमध्ये|सेटर में
+e.CANDLED|Candled|तपासले|जांचा गया
+e.IN_HATCHER|In hatcher|हॅचरमध्ये|हैचर में
+e.HATCHED|Hatched|पिल्ले निघाली|चूजे निकले
+e.INCOME|Income|उत्पन्न|आमदनी
+e.EXPENSE|Expense|खर्च|खर्च
+e.GROSS_PROFIT|Gross profit|ढोबळ नफा|सकल मुनाफा
+e.NET_PROFIT|Net profit|निव्वळ नफा|शुद्ध मुनाफा
+e.IN|Coming in|आवक|आवक
+e.OUT|Going out|जावक|जावक
+e.PLACEMENT|Birds placed|पक्षी सोडले|पक्षी छोड़े
+e.MORTALITY|Deaths|मरतूक|मृत्यु
+e.CULL|Culled|छाटणी|छंटाई
+e.SALE|Sold|विक्री|बिक्री
+e.TRANSFER_IN|Moved in|आत आले|अंदर आया
+e.TRANSFER_OUT|Moved out|बाहेर गेले|बाहर गया
+e.OPENING|Opening stock|सुरुवातीचा साठा|शुरुआती स्टॉक
+e.RECEIPT|Received|आवक|आवक
+e.ISSUE|Given to batch|बॅचला दिले|बैच को दिया
+e.ADMINISTERED|Given to birds|पक्ष्यांना दिले|पक्षियों को दिया
+e.WASTAGE|Wasted|वाया गेले|बर्बाद
+e.ADJUSTMENT|Count corrected|मोजणी दुरुस्ती|गिनती सुधार
+e.TASK_DONE|Task done|काम झाले|काम हुआ
+e.STATUS|Status changed|स्थिती बदलली|स्थिति बदली
+e.UPCOMING|Upcoming|पुढे येणारे|आगे आने वाला
+e.TODAY|Today|आज|आज
+e.OVERDUE|Overdue|थकीत|बकाया
+e.CULLS|Culled|छाटणी|छंटाई
+e.EGGS|Eggs|अंडी|अंडे
+e.WEIGHT|Weight|वजन|वजन
+e.BUSINESS_OWNER|Business owner|व्यवसाय मालक|व्यवसाय मालिक
+e.FARM_OWNER|Farm owner|फार्म मालक|फार्म मालिक
+e.SHED_SUPERVISOR|Shed supervisor|शेड सुपरवायझर|शेड सुपरवाइज़र
+e.FARM_EMPLOYEE|Farm employee|फार्म कर्मचारी|फार्म कर्मचारी
+e.HATCHERY_MANAGER|Hatchery manager|हॅचरी व्यवस्थापक|हैचरी मैनेजर
+e.HATCHERY_EMPLOYEE|Hatchery employee|हॅचरी कर्मचारी|हैचरी कर्मचारी
+e.FEED_STORE_MANAGER|Feed store manager|खाद्य गोदाम व्यवस्थापक|दाना गोदाम मैनेजर
+e.INVENTORY_MANAGER|Inventory manager|साठा व्यवस्थापक|स्टॉक मैनेजर
+e.DELIVERY_MANAGER|Delivery manager|डिलिव्हरी व्यवस्थापक|डिलीवरी मैनेजर
+e.AUDITOR|Auditor (read only)|लेखापरीक्षक (फक्त पाहणे)|ऑडिटर (सिर्फ देखना)
+e.SOP|Farm procedure|फार्म कार्यपद्धती|फार्म प्रक्रिया
+e.BREED_MANUAL|Breed manual|ब्रीड मॅन्युअल|ब्रीड मैनुअल
+e.VET_PROTOCOL|Veterinary protocol|पशुवैद्यकीय कार्यक्रम|पशु चिकित्सा कार्यक्रम

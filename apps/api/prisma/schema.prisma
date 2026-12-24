@@ -1,0 +1,1800 @@
+// PoultrySaathi data model.
+// Every tenant table carries tenantId; composite foreign keys (tenantId, xId) -> (tenantId, id)
+// make a cross-tenant reference impossible in the database itself.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Tenant {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  name      String
+  currency  String   @default("INR")
+  timezone  String   @default("Asia/Kolkata")
+  locale    String   @default("mr")
+  settings  Json     @default("{}")
+  isDemo    Boolean  @default(false)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+}
+
+model User {
+  id           String          @id @default(uuid(7)) @db.Uuid
+  name         String
+  email        String?         @unique
+  phone        String?         @unique
+  passwordHash String
+  locale       String          @default("mr")
+  uiMode       String          @default("SIMPLE")
+  isSuperAdmin Boolean         @default(false)
+  failedLogins Int             @default(0)
+  lockedUntil  DateTime?       @db.Timestamptz(3)
+  createdAt    DateTime        @default(now()) @db.Timestamptz(3)
+  memberships  Membership[]    @relation("Membership_user")
+  sessions     Session[]
+  resets       PasswordReset[]
+}
+
+model Session {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  userId      String    @db.Uuid
+  tenantId    String    @db.Uuid
+  refreshHash String
+  expiresAt   DateTime  @db.Timestamptz(3)
+  revokedAt   DateTime? @db.Timestamptz(3)
+  userAgent   String?
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+  lastUsedAt  DateTime  @default(now()) @db.Timestamptz(3)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model PasswordReset {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  userId    String    @db.Uuid
+  tokenHash String    @unique
+  expiresAt DateTime  @db.Timestamptz(3)
+  usedAt    DateTime? @db.Timestamptz(3)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model BusinessUnit {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  tenantId  String   @db.Uuid
+  name      String
+  notes     String?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+  farms     Farm[]   @relation("Farm_businessUnit")
+
+  @@unique([tenantId, id])
+}
+
+model Membership {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  tenantId  String   @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation("Membership_user", fields: [userId], references: [id], onDelete: Cascade)
+  farmId    String?  @db.Uuid
+  farm      Farm?    @relation("Membership_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  role      String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@index([userId])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  tenantId  String   @db.Uuid
+  userId    String?  @db.Uuid
+  action    String
+  entity    String
+  entityId  String?
+  before    Json?
+  after     Json?
+  reason    String?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@index([tenantId, entity, entityId])
+  @@index([tenantId, createdAt])
+}
+
+model IdempotencyKey {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  tenantId  String   @db.Uuid
+  key       String
+  userId    String   @db.Uuid
+  route     String
+  response  Json?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, key])
+}
+
+model Attachment {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  tenantId     String   @db.Uuid
+  entity       String
+  entityId     String
+  fileName     String
+  mime         String
+  size         Int
+  storageKey   String
+  uploadedById String?  @db.Uuid
+  category     String?
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@index([tenantId, entity, entityId])
+}
+
+model Farm {
+  id                    String                 @id @default(uuid(7)) @db.Uuid
+  tenantId              String                 @db.Uuid
+  name                  String
+  businessUnitId        String?                @db.Uuid
+  businessUnit          BusinessUnit?          @relation("Farm_businessUnit", fields: [tenantId, businessUnitId], references: [tenantId, id], onDelete: Restrict)
+  ownerName             String?
+  phone                 String?
+  address               String?
+  state                 String?
+  district              String?
+  taluka                String?
+  village               String?
+  pinCode               String?
+  latitude              Float?
+  longitude             Float?
+  capacity              Int?
+  businessType          String?
+  registrationNo        String?
+  timezone              String                 @default("Asia/Kolkata")
+  status                String                 @default("ACTIVE")
+  createdAt             DateTime               @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime               @updatedAt @db.Timestamptz(3)
+  memberships           Membership[]           @relation("Membership_farm")
+  sheds                 Shed[]                 @relation("Shed_farm")
+  equipments            Equipment[]            @relation("Equipment_farm")
+  careLogs              CareLog[]              @relation("CareLog_farm")
+  shedReadings          ShedReading[]          @relation("ShedReading_farm")
+  weatherObservations   WeatherObservation[]   @relation("WeatherObservation_farm")
+  alertThresholds       AlertThreshold[]       @relation("AlertThreshold_farm")
+  batches               Batch[]                @relation("Batch_farm")
+  birdMovements         BirdMovement[]         @relation("BirdMovement_farm")
+  dailyRecords          DailyRecord[]          @relation("DailyRecord_farm")
+  weightSamples         WeightSample[]         @relation("WeightSample_farm")
+  eggCollections        EggCollection[]        @relation("EggCollection_farm")
+  employees             Employee[]             @relation("Employee_farm")
+  shifts                Shift[]                @relation("Shift_farm")
+  shiftAssignments      ShiftAssignment[]      @relation("ShiftAssignment_farm")
+  attendances           Attendance[]           @relation("Attendance_farm")
+  leaveRequests         LeaveRequest[]         @relation("LeaveRequest_farm")
+  holidays              Holiday[]              @relation("Holiday_farm")
+  employeeAdvances      EmployeeAdvance[]      @relation("EmployeeAdvance_farm")
+  payslips              Payslip[]              @relation("Payslip_farm")
+  trainingRecords       TrainingRecord[]       @relation("TrainingRecord_farm")
+  tasks                 Task[]                 @relation("Task_farm")
+  reminderRules         ReminderRule[]         @relation("ReminderRule_farm")
+  stockLocations        StockLocation[]        @relation("StockLocation_farm")
+  stockMovements        StockMovement[]        @relation("StockMovement_farm")
+  purchaseOrders        PurchaseOrder[]        @relation("PurchaseOrder_farm")
+  goodsReceipts         GoodsReceipt[]         @relation("GoodsReceipt_farm")
+  temperatureLogs       TemperatureLog[]       @relation("TemperatureLog_farm")
+  healthProgrammeItems  HealthProgrammeItem[]  @relation("HealthProgrammeItem_farm")
+  healthAdministrations HealthAdministration[] @relation("HealthAdministration_farm")
+  healthObservations    HealthObservation[]    @relation("HealthObservation_farm")
+  hatcheries            Hatchery[]             @relation("Hatchery_farm")
+  hatcheryMachines      HatcheryMachine[]      @relation("HatcheryMachine_farm")
+  eggLots               EggLot[]               @relation("EggLot_farm")
+  incubationBatches     IncubationBatch[]      @relation("IncubationBatch_farm")
+  incubationReadings    IncubationReading[]    @relation("IncubationReading_farm")
+  candlings             Candling[]             @relation("Candling_farm")
+  hatcherTransfers      HatcherTransfer[]      @relation("HatcherTransfer_farm")
+  hatchResults          HatchResult[]          @relation("HatchResult_farm")
+  chickBatches          ChickBatch[]           @relation("ChickBatch_farm")
+  sales                 Sale[]                 @relation("Sale_farm")
+  deliveries            Delivery[]             @relation("Delivery_farm")
+  payments              Payment[]              @relation("Payment_farm")
+  ledgerEntries         LedgerEntry[]          @relation("LedgerEntry_farm")
+  notifications         Notification[]         @relation("Notification_farm")
+  aiConversations       AiConversation[]       @relation("AiConversation_farm")
+  aiRecommendations     AiRecommendation[]     @relation("AiRecommendation_farm")
+  sopCompletions        SopCompletion[]        @relation("SopCompletion_farm")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, name])
+}
+
+model Shed {
+  id            String        @id @default(uuid(7)) @db.Uuid
+  tenantId      String        @db.Uuid
+  farmId        String        @db.Uuid
+  farm          Farm          @relation("Shed_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  code          String
+  name          String
+  lengthM       Decimal?      @db.Decimal(14, 3)
+  widthM        Decimal?      @db.Decimal(14, 3)
+  capacity      Int
+  ventilation   String?
+  coolingSystem String?
+  heatingSystem String?
+  feeders       Int?
+  drinkers      Int?
+  waterSystem   String?
+  status        String        @default("ACTIVE")
+  createdAt     DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime      @updatedAt @db.Timestamptz(3)
+  equipments    Equipment[]   @relation("Equipment_shed")
+  careLogs      CareLog[]     @relation("CareLog_shed")
+  shedReadings  ShedReading[] @relation("ShedReading_shed")
+  batches       Batch[]       @relation("Batch_shed")
+  employees     Employee[]    @relation("Employee_shed")
+  tasks         Task[]        @relation("Task_shed")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, farmId, code])
+}
+
+model Equipment {
+  id              String    @id @default(uuid(7)) @db.Uuid
+  tenantId        String    @db.Uuid
+  farmId          String    @db.Uuid
+  farm            Farm      @relation("Equipment_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  shedId          String?   @db.Uuid
+  shed            Shed?     @relation("Equipment_shed", fields: [tenantId, shedId], references: [tenantId, id], onDelete: Restrict)
+  name            String
+  type            String
+  serialNo        String?
+  purchaseDate    DateTime? @db.Date
+  lastServiceDate DateTime? @db.Date
+  nextServiceDate DateTime? @db.Date
+  status          String    @default("WORKING")
+  notes           String?
+  createdAt       DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model CareLog {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  tenantId   String    @db.Uuid
+  farmId     String    @db.Uuid
+  farm       Farm      @relation("CareLog_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  shedId     String?   @db.Uuid
+  shed       Shed?     @relation("CareLog_shed", fields: [tenantId, shedId], references: [tenantId, id], onDelete: Restrict)
+  hatcheryId String?   @db.Uuid
+  hatchery   Hatchery? @relation("CareLog_hatchery", fields: [tenantId, hatcheryId], references: [tenantId, id], onDelete: Restrict)
+  type       String
+  date       DateTime  @db.Date
+  subject    String
+  doneBy     String?
+  checklist  Json?
+  passed     Boolean   @default(true)
+  notes      String?
+  clientId   String?
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@index([tenantId, farmId, date])
+}
+
+model ShedReading {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  tenantId     String   @db.Uuid
+  farmId       String   @db.Uuid
+  farm         Farm     @relation("ShedReading_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  shedId       String   @db.Uuid
+  shed         Shed     @relation("ShedReading_shed", fields: [tenantId, shedId], references: [tenantId, id], onDelete: Restrict)
+  at           DateTime @db.Timestamptz(3)
+  temperatureC Float?
+  humidityPct  Float?
+  ammoniaPpm   Float?
+  source       String   @default("MANUAL")
+  note         String?
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@index([tenantId, shedId, at])
+}
+
+model WeatherObservation {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  tenantId     String   @db.Uuid
+  farmId       String   @db.Uuid
+  farm         Farm     @relation("WeatherObservation_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  at           DateTime @db.Timestamptz(3)
+  temperatureC Float?
+  feelsLikeC   Float?
+  humidityPct  Float?
+  rainMm       Float?
+  windKph      Float?
+  forecast     Json?
+  source       String
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@index([tenantId, farmId, at])
+}
+
+model AlertThreshold {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  tenantId   String   @db.Uuid
+  farmId     String?  @db.Uuid
+  farm       Farm?    @relation("AlertThreshold_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  metric     String
+  minValue   Float?
+  maxValue   Float?
+  severity   String   @default("WARN")
+  approvedBy String
+  source     String
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model PoultryCategory {
+  id                   String                @id @default(uuid(7)) @db.Uuid
+  tenantId             String                @db.Uuid
+  code                 String
+  purpose              String
+  nameEn               String
+  nameMr               String?
+  nameHi               String?
+  aliases              String?
+  eggShellColour       String                @default("NOT_APPLICABLE")
+  defaultStage         String                @default("CHICK")
+  defaultSex           String                @default("MIXED")
+  tracksEggs           Boolean               @default(false)
+  tracksHatchingEggs   Boolean               @default(false)
+  tracksSex            Boolean               @default(false)
+  marketsByWeight      Boolean               @default(false)
+  active               Boolean               @default(true)
+  createdAt            DateTime              @default(now()) @db.Timestamptz(3)
+  updatedAt            DateTime              @updatedAt @db.Timestamptz(3)
+  breeds               Breed[]               @relation("Breed_category")
+  batches              Batch[]               @relation("Batch_category")
+  reminderRules        ReminderRule[]        @relation("ReminderRule_category")
+  healthProgrammeItems HealthProgrammeItem[] @relation("HealthProgrammeItem_category")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+}
+
+model Breed {
+  id                   String                @id @default(uuid(7)) @db.Uuid
+  tenantId             String                @db.Uuid
+  name                 String
+  categoryId           String?               @db.Uuid
+  category             PoultryCategory?      @relation("Breed_category", fields: [tenantId, categoryId], references: [tenantId, id], onDelete: Restrict)
+  eggShellColour       String                @default("NOT_APPLICABLE")
+  localAlias           String?
+  manualSource         String?
+  notes                String?
+  createdAt            DateTime              @default(now()) @db.Timestamptz(3)
+  updatedAt            DateTime              @updatedAt @db.Timestamptz(3)
+  breedTargets         BreedTarget[]         @relation("BreedTarget_breed")
+  batches              Batch[]               @relation("Batch_breed")
+  healthProgrammeItems HealthProgrammeItem[] @relation("HealthProgrammeItem_breed")
+  eggLots              EggLot[]              @relation("EggLot_breed")
+  chickBatches         ChickBatch[]          @relation("ChickBatch_breed")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, name])
+}
+
+model BreedTarget {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  tenantId  String   @db.Uuid
+  breedId   String   @db.Uuid
+  breed     Breed    @relation("BreedTarget_breed", fields: [tenantId, breedId], references: [tenantId, id], onDelete: Restrict)
+  ageDays   Int
+  metric    String
+  sex       String   @default("MIXED")
+  value     Decimal  @db.Decimal(14, 3)
+  source    String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, breedId, ageDays, metric, sex])
+}
+
+model Batch {
+  id                    String                 @id @default(uuid(7)) @db.Uuid
+  tenantId              String                 @db.Uuid
+  code                  String
+  farmId                String                 @db.Uuid
+  farm                  Farm                   @relation("Batch_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  shedId                String?                @db.Uuid
+  shed                  Shed?                  @relation("Batch_shed", fields: [tenantId, shedId], references: [tenantId, id], onDelete: Restrict)
+  categoryId            String                 @db.Uuid
+  category              PoultryCategory        @relation("Batch_category", fields: [tenantId, categoryId], references: [tenantId, id], onDelete: Restrict)
+  breedId               String?                @db.Uuid
+  breed                 Breed?                 @relation("Batch_breed", fields: [tenantId, breedId], references: [tenantId, id], onDelete: Restrict)
+  supplierId            String?                @db.Uuid
+  supplier              Supplier?              @relation("Batch_supplier", fields: [tenantId, supplierId], references: [tenantId, id], onDelete: Restrict)
+  purchaseOrderId       String?                @db.Uuid
+  purchaseOrder         PurchaseOrder?         @relation("Batch_purchaseOrder", fields: [tenantId, purchaseOrderId], references: [tenantId, id], onDelete: Restrict)
+  sourceChickBatchId    String?                @db.Uuid
+  sourceChickBatch      ChickBatch?            @relation("Batch_sourceChickBatch", fields: [tenantId, sourceChickBatchId], references: [tenantId, id], onDelete: Restrict)
+  parentBatchId         String?                @db.Uuid
+  parentBatch           Batch?                 @relation("Batch_parentBatch", fields: [tenantId, parentBatchId], references: [tenantId, id], onDelete: Restrict)
+  stage                 String
+  sex                   String
+  eggShellColour        String
+  hatchDate             DateTime               @db.Date
+  placementDate         DateTime               @db.Date
+  initialCount          Int
+  maleCount             Int                    @default(0)
+  femaleCount           Int                    @default(0)
+  liveCount             Int                    @default(0)
+  liveMale              Int                    @default(0)
+  liveFemale            Int                    @default(0)
+  housedHens            Int?
+  purchaseCost          Decimal                @default(0) @db.Decimal(14, 2)
+  feedProgramme         String?
+  vetProgramme          String?
+  targetWeightG         Int?
+  status                String                 @default("PLANNED")
+  closedAt              DateTime?              @db.Timestamptz(3)
+  closeNote             String?
+  notes                 String?
+  createdAt             DateTime               @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime               @updatedAt @db.Timestamptz(3)
+  batchesAsParentBatch  Batch[]                @relation("Batch_parentBatch")
+  birdMovements         BirdMovement[]         @relation("BirdMovement_batch")
+  dailyRecords          DailyRecord[]          @relation("DailyRecord_batch")
+  weightSamples         WeightSample[]         @relation("WeightSample_batch")
+  eggCollections        EggCollection[]        @relation("EggCollection_batch")
+  tasks                 Task[]                 @relation("Task_batch")
+  stockMovements        StockMovement[]        @relation("StockMovement_batch")
+  healthAdministrations HealthAdministration[] @relation("HealthAdministration_batch")
+  healthObservations    HealthObservation[]    @relation("HealthObservation_batch")
+  eggLots               EggLot[]               @relation("EggLot_sourceBatch")
+  sales                 Sale[]                 @relation("Sale_batch")
+  deliveries            Delivery[]             @relation("Delivery_batch")
+  ledgerEntries         LedgerEntry[]          @relation("LedgerEntry_batch")
+  aiRecommendations     AiRecommendation[]     @relation("AiRecommendation_batch")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+  @@index([tenantId, farmId, status])
+}
+
+model BirdMovement {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  tenantId  String   @db.Uuid
+  batchId   String   @db.Uuid
+  batch     Batch    @relation("BirdMovement_batch", fields: [tenantId, batchId], references: [tenantId, id], onDelete: Restrict)
+  farmId    String   @db.Uuid
+  farm      Farm     @relation("BirdMovement_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  date      DateTime @db.Date
+  type      String
+  sex       String   @default("MIXED")
+  quantity  Int
+  refType   String?
+  refId     String?
+  reason    String?
+  userId    String?  @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@index([tenantId, batchId, date])
+}
+
+model DailyRecord {
+  id              String   @id @default(uuid(7)) @db.Uuid
+  tenantId        String   @db.Uuid
+  farmId          String   @db.Uuid
+  farm            Farm     @relation("DailyRecord_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  batchId         String   @db.Uuid
+  batch           Batch    @relation("DailyRecord_batch", fields: [tenantId, batchId], references: [tenantId, id], onDelete: Restrict)
+  date            DateTime @db.Date
+  ageDays         Int
+  openingBirds    Int
+  mortality       Int      @default(0)
+  mortalityMale   Int?
+  mortalityFemale Int?
+  culls           Int      @default(0)
+  cullsMale       Int?
+  cullsFemale     Int?
+  mortalityReason String?
+  feedKg          Decimal? @db.Decimal(14, 3)
+  feedMaleKg      Decimal? @db.Decimal(14, 3)
+  feedFemaleKg    Decimal? @db.Decimal(14, 3)
+  waterL          Decimal? @db.Decimal(14, 3)
+  tempMinC        Float?
+  tempMaxC        Float?
+  humidityPct     Float?
+  litter          String?
+  health          String?
+  remarks         String?
+  source          String   @default("FORM")
+  version         Int      @default(1)
+  createdById     String?  @db.Uuid
+  createdAt       DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, batchId, date])
+  @@index([tenantId, farmId, date])
+}
+
+model WeightSample {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  tenantId   String   @db.Uuid
+  farmId     String   @db.Uuid
+  farm       Farm     @relation("WeightSample_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  batchId    String   @db.Uuid
+  batch      Batch    @relation("WeightSample_batch", fields: [tenantId, batchId], references: [tenantId, id], onDelete: Restrict)
+  date       DateTime @db.Date
+  sex        String   @default("MIXED")
+  averageG   Decimal  @db.Decimal(14, 3)
+  sampleSize Int
+  weightsG   Json?
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, batchId, date, sex])
+}
+
+model EggCollection {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  tenantId    String   @db.Uuid
+  farmId      String   @db.Uuid
+  farm        Farm     @relation("EggCollection_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  batchId     String   @db.Uuid
+  batch       Batch    @relation("EggCollection_batch", fields: [tenantId, batchId], references: [tenantId, id], onDelete: Restrict)
+  date        DateTime @db.Date
+  total       Int
+  hatching    Int      @default(0)
+  floor       Int      @default(0)
+  dirty       Int      @default(0)
+  broken      Int      @default(0)
+  reject      Int      @default(0)
+  gradeLarge  Int      @default(0)
+  gradeMedium Int      @default(0)
+  gradeSmall  Int      @default(0)
+  shellColour String
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, batchId, date])
+}
+
+model Employee {
+  id                 String            @id @default(uuid(7)) @db.Uuid
+  tenantId           String            @db.Uuid
+  code               String
+  name               String
+  farmId             String            @db.Uuid
+  farm               Farm              @relation("Employee_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  shedId             String?           @db.Uuid
+  shed               Shed?             @relation("Employee_shed", fields: [tenantId, shedId], references: [tenantId, id], onDelete: Restrict)
+  hatcheryId         String?           @db.Uuid
+  hatchery           Hatchery?         @relation("Employee_hatchery", fields: [tenantId, hatcheryId], references: [tenantId, id], onDelete: Restrict)
+  userId             String?           @db.Uuid
+  managerId          String?           @db.Uuid
+  manager            Employee?         @relation("Employee_manager", fields: [tenantId, managerId], references: [tenantId, id], onDelete: Restrict)
+  phone              String?
+  email              String?
+  address            String?
+  emergencyContact   String?
+  joiningDate        DateTime          @db.Date
+  position           String
+  department         String?
+  employmentType     String            @default("PERMANENT")
+  payBasis           String            @default("MONTHLY")
+  payRate            Decimal           @default(0) @db.Decimal(14, 2)
+  overtimeRate       Decimal           @default(0) @db.Decimal(14, 2)
+  monthlyAllowance   Decimal           @default(0) @db.Decimal(14, 2)
+  annualLeaveDays    Int               @default(12)
+  status             String            @default("ACTIVE")
+  createdAt          DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime          @updatedAt @db.Timestamptz(3)
+  employeesAsManager Employee[]        @relation("Employee_manager")
+  shiftAssignments   ShiftAssignment[] @relation("ShiftAssignment_employee")
+  attendances        Attendance[]      @relation("Attendance_employee")
+  leaveRequests      LeaveRequest[]    @relation("LeaveRequest_employee")
+  employeeAdvances   EmployeeAdvance[] @relation("EmployeeAdvance_employee")
+  payslips           Payslip[]         @relation("Payslip_employee")
+  trainingRecords    TrainingRecord[]  @relation("TrainingRecord_employee")
+  tasks              Task[]            @relation("Task_employee")
+  reminderRules      ReminderRule[]    @relation("ReminderRule_employee")
+  vehicles           Vehicle[]         @relation("Vehicle_driver")
+  deliveries         Delivery[]        @relation("Delivery_driver")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+}
+
+model Shift {
+  id               String            @id @default(uuid(7)) @db.Uuid
+  tenantId         String            @db.Uuid
+  farmId           String            @db.Uuid
+  farm             Farm              @relation("Shift_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  name             String
+  type             String
+  startTime        String
+  endTime          String
+  createdAt        DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime          @updatedAt @db.Timestamptz(3)
+  shiftAssignments ShiftAssignment[] @relation("ShiftAssignment_shift")
+
+  @@unique([tenantId, id])
+}
+
+model ShiftAssignment {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  tenantId   String    @db.Uuid
+  farmId     String    @db.Uuid
+  farm       Farm      @relation("ShiftAssignment_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  employeeId String    @db.Uuid
+  employee   Employee  @relation("ShiftAssignment_employee", fields: [tenantId, employeeId], references: [tenantId, id], onDelete: Restrict)
+  shiftId    String    @db.Uuid
+  shift      Shift     @relation("ShiftAssignment_shift", fields: [tenantId, shiftId], references: [tenantId, id], onDelete: Restrict)
+  fromDate   DateTime  @db.Date
+  toDate     DateTime? @db.Date
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model Attendance {
+  id               String    @id @default(uuid(7)) @db.Uuid
+  tenantId         String    @db.Uuid
+  farmId           String    @db.Uuid
+  farm             Farm      @relation("Attendance_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  employeeId       String    @db.Uuid
+  employee         Employee  @relation("Attendance_employee", fields: [tenantId, employeeId], references: [tenantId, id], onDelete: Restrict)
+  date             DateTime  @db.Date
+  status           String
+  checkIn          DateTime? @db.Timestamptz(3)
+  checkOut         DateTime? @db.Timestamptz(3)
+  hours            Decimal?  @db.Decimal(14, 3)
+  overtimeHours    Decimal   @default(0) @db.Decimal(14, 3)
+  latitude         Float?
+  longitude        Float?
+  gpsConsent       Boolean   @default(false)
+  approval         String    @default("PENDING")
+  approvedById     String?   @db.Uuid
+  correctionReason String?
+  createdAt        DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, employeeId, date])
+  @@index([tenantId, farmId, date])
+}
+
+model LeaveRequest {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  tenantId     String   @db.Uuid
+  farmId       String   @db.Uuid
+  farm         Farm     @relation("LeaveRequest_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  employeeId   String   @db.Uuid
+  employee     Employee @relation("LeaveRequest_employee", fields: [tenantId, employeeId], references: [tenantId, id], onDelete: Restrict)
+  type         String
+  fromDate     DateTime @db.Date
+  toDate       DateTime @db.Date
+  days         Decimal  @db.Decimal(14, 3)
+  reason       String?
+  status       String   @default("PENDING")
+  decidedById  String?  @db.Uuid
+  decisionNote String?
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model Holiday {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  tenantId  String   @db.Uuid
+  date      DateTime @db.Date
+  name      String
+  farmId    String?  @db.Uuid
+  farm      Farm?    @relation("Holiday_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model EmployeeAdvance {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  tenantId   String   @db.Uuid
+  farmId     String   @db.Uuid
+  farm       Farm     @relation("EmployeeAdvance_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  employeeId String   @db.Uuid
+  employee   Employee @relation("EmployeeAdvance_employee", fields: [tenantId, employeeId], references: [tenantId, id], onDelete: Restrict)
+  date       DateTime @db.Date
+  amount     Decimal  @db.Decimal(14, 2)
+  recovered  Decimal  @default(0) @db.Decimal(14, 2)
+  notes      String?
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model Payslip {
+  id              String    @id @default(uuid(7)) @db.Uuid
+  tenantId        String    @db.Uuid
+  farmId          String    @db.Uuid
+  farm            Farm      @relation("Payslip_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  employeeId      String    @db.Uuid
+  employee        Employee  @relation("Payslip_employee", fields: [tenantId, employeeId], references: [tenantId, id], onDelete: Restrict)
+  month           String
+  basis           String
+  rate            Decimal   @db.Decimal(14, 2)
+  payableDays     Decimal   @db.Decimal(14, 3)
+  hours           Decimal   @default(0) @db.Decimal(14, 3)
+  basePay         Decimal   @db.Decimal(14, 2)
+  overtimePay     Decimal   @default(0) @db.Decimal(14, 2)
+  allowances      Decimal   @default(0) @db.Decimal(14, 2)
+  bonus           Decimal   @default(0) @db.Decimal(14, 2)
+  deductions      Decimal   @default(0) @db.Decimal(14, 2)
+  advanceRecovery Decimal   @default(0) @db.Decimal(14, 2)
+  netPay          Decimal   @db.Decimal(14, 2)
+  paidAmount      Decimal   @default(0) @db.Decimal(14, 2)
+  status          String    @default("DRAFT")
+  approvedById    String?   @db.Uuid
+  notes           String?
+  createdAt       DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime  @updatedAt @db.Timestamptz(3)
+  payments        Payment[] @relation("Payment_payslip")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, employeeId, month])
+}
+
+model TrainingRecord {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  tenantId   String    @db.Uuid
+  farmId     String    @db.Uuid
+  farm       Farm      @relation("TrainingRecord_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  employeeId String    @db.Uuid
+  employee   Employee  @relation("TrainingRecord_employee", fields: [tenantId, employeeId], references: [tenantId, id], onDelete: Restrict)
+  topic      String
+  type       String
+  date       DateTime  @db.Date
+  expiresOn  DateTime? @db.Date
+  trainer    String?
+  completed  Boolean   @default(true)
+  notes      String?
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model Task {
+  id               String    @id @default(uuid(7)) @db.Uuid
+  tenantId         String    @db.Uuid
+  farmId           String    @db.Uuid
+  farm             Farm      @relation("Task_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  shedId           String?   @db.Uuid
+  shed             Shed?     @relation("Task_shed", fields: [tenantId, shedId], references: [tenantId, id], onDelete: Restrict)
+  batchId          String?   @db.Uuid
+  batch            Batch?    @relation("Task_batch", fields: [tenantId, batchId], references: [tenantId, id], onDelete: Restrict)
+  hatcheryId       String?   @db.Uuid
+  hatchery         Hatchery? @relation("Task_hatchery", fields: [tenantId, hatcheryId], references: [tenantId, id], onDelete: Restrict)
+  employeeId       String?   @db.Uuid
+  employee         Employee? @relation("Task_employee", fields: [tenantId, employeeId], references: [tenantId, id], onDelete: Restrict)
+  createdById      String?   @db.Uuid
+  titleKey         String?
+  title            String
+  params           Json?
+  reason           String?
+  instructions     String?
+  sopCode          String?
+  priority         String    @default("NORMAL")
+  dueDate          DateTime  @db.Date
+  ageDays          Int?
+  checklist        Json?
+  requiresApproval Boolean   @default(false)
+  status           String    @default("PENDING")
+  completedAt      DateTime? @db.Timestamptz(3)
+  completedById    String?   @db.Uuid
+  approvedById     String?   @db.Uuid
+  remarks          String?
+  source           String    @default("MANUAL")
+  dedupeKey        String?
+  createdAt        DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, dedupeKey])
+  @@index([tenantId, farmId, dueDate, status])
+}
+
+model ReminderRule {
+  id           String           @id @default(uuid(7)) @db.Uuid
+  tenantId     String           @db.Uuid
+  farmId       String           @db.Uuid
+  farm         Farm             @relation("ReminderRule_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  categoryId   String?          @db.Uuid
+  category     PoultryCategory? @relation("ReminderRule_category", fields: [tenantId, categoryId], references: [tenantId, id], onDelete: Restrict)
+  employeeId   String?          @db.Uuid
+  employee     Employee?        @relation("ReminderRule_employee", fields: [tenantId, employeeId], references: [tenantId, id], onDelete: Restrict)
+  title        String
+  instructions String?
+  frequency    String
+  everyDays    Int?
+  fromAgeDays  Int?
+  toAgeDays    Int?
+  startDate    DateTime?        @db.Date
+  endDate      DateTime?        @db.Date
+  sopCode      String?
+  active       Boolean          @default(true)
+  createdAt    DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime         @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model Supplier {
+  id             String          @id @default(uuid(7)) @db.Uuid
+  tenantId       String          @db.Uuid
+  name           String
+  categories     String?
+  contactName    String?
+  phone          String?
+  email          String?
+  address        String?
+  gstin          String?
+  paymentTerms   String?
+  status         String          @default("ACTIVE")
+  createdAt      DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime        @updatedAt @db.Timestamptz(3)
+  batches        Batch[]         @relation("Batch_supplier")
+  products       Product[]       @relation("Product_supplier")
+  stockLots      StockLot[]      @relation("StockLot_supplier")
+  purchaseOrders PurchaseOrder[] @relation("PurchaseOrder_supplier")
+  goodsReceipts  GoodsReceipt[]  @relation("GoodsReceipt_supplier")
+  eggLots        EggLot[]        @relation("EggLot_supplier")
+  deliveries     Delivery[]      @relation("Delivery_supplier")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, name])
+}
+
+model Product {
+  id                    String                 @id @default(uuid(7)) @db.Uuid
+  tenantId              String                 @db.Uuid
+  code                  String
+  name                  String
+  category              String
+  feedType              String?
+  brand                 String?
+  manufacturer          String?
+  supplierId            String?                @db.Uuid
+  supplier              Supplier?              @relation("Product_supplier", fields: [tenantId, supplierId], references: [tenantId, id], onDelete: Restrict)
+  unit                  String
+  packSize              Decimal?               @db.Decimal(14, 3)
+  reorderLevel          Decimal                @default(0) @db.Decimal(14, 3)
+  issueRule             String                 @default("FEFO")
+  purchasePrice         Decimal?               @db.Decimal(14, 2)
+  storageInstructions   String?
+  storageMinC           Float?
+  storageMaxC           Float?
+  specification         String?
+  withdrawalDays        Int?
+  active                Boolean                @default(true)
+  createdAt             DateTime               @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime               @updatedAt @db.Timestamptz(3)
+  stockLots             StockLot[]             @relation("StockLot_product")
+  stockBalances         StockBalance[]         @relation("StockBalance_product")
+  stockMovements        StockMovement[]        @relation("StockMovement_product")
+  purchaseOrderLines    PurchaseOrderLine[]    @relation("PurchaseOrderLine_product")
+  goodsReceiptLines     GoodsReceiptLine[]     @relation("GoodsReceiptLine_product")
+  healthProgrammeItems  HealthProgrammeItem[]  @relation("HealthProgrammeItem_product")
+  healthAdministrations HealthAdministration[] @relation("HealthAdministration_product")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+}
+
+model StockLocation {
+  id              String           @id @default(uuid(7)) @db.Uuid
+  tenantId        String           @db.Uuid
+  farmId          String           @db.Uuid
+  farm            Farm             @relation("StockLocation_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  hatcheryId      String?          @db.Uuid
+  hatchery        Hatchery?        @relation("StockLocation_hatchery", fields: [tenantId, hatcheryId], references: [tenantId, id], onDelete: Restrict)
+  name            String
+  type            String           @default("STORE")
+  minC            Float?
+  maxC            Float?
+  status          String           @default("ACTIVE")
+  createdAt       DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime         @updatedAt @db.Timestamptz(3)
+  stockBalances   StockBalance[]   @relation("StockBalance_location")
+  stockMovements  StockMovement[]  @relation("StockMovement_location")
+  goodsReceipts   GoodsReceipt[]   @relation("GoodsReceipt_location")
+  temperatureLogs TemperatureLog[] @relation("TemperatureLog_location")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, farmId, name])
+}
+
+model StockLot {
+  id                    String                 @id @default(uuid(7)) @db.Uuid
+  tenantId              String                 @db.Uuid
+  productId             String                 @db.Uuid
+  product               Product                @relation("StockLot_product", fields: [tenantId, productId], references: [tenantId, id], onDelete: Restrict)
+  supplierId            String?                @db.Uuid
+  supplier              Supplier?              @relation("StockLot_supplier", fields: [tenantId, supplierId], references: [tenantId, id], onDelete: Restrict)
+  lotNumber             String
+  manufacturedOn        DateTime?              @db.Date
+  expiresOn             DateTime?              @db.Date
+  unitCost              Decimal                @default(0) @db.Decimal(14, 4)
+  status                String                 @default("AVAILABLE")
+  statusReason          String?
+  reviewedById          String?                @db.Uuid
+  reviewNote            String?
+  createdAt             DateTime               @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime               @updatedAt @db.Timestamptz(3)
+  stockBalances         StockBalance[]         @relation("StockBalance_lot")
+  stockMovements        StockMovement[]        @relation("StockMovement_lot")
+  goodsReceiptLines     GoodsReceiptLine[]     @relation("GoodsReceiptLine_lot")
+  healthAdministrations HealthAdministration[] @relation("HealthAdministration_lot")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, productId, lotNumber])
+}
+
+model StockBalance {
+  id         String        @id @default(uuid(7)) @db.Uuid
+  tenantId   String        @db.Uuid
+  lotId      String        @db.Uuid
+  lot        StockLot      @relation("StockBalance_lot", fields: [tenantId, lotId], references: [tenantId, id], onDelete: Restrict)
+  locationId String        @db.Uuid
+  location   StockLocation @relation("StockBalance_location", fields: [tenantId, locationId], references: [tenantId, id], onDelete: Restrict)
+  productId  String        @db.Uuid
+  product    Product       @relation("StockBalance_product", fields: [tenantId, productId], references: [tenantId, id], onDelete: Restrict)
+  quantity   Decimal       @default(0) @db.Decimal(14, 3)
+  reserved   Decimal       @default(0) @db.Decimal(14, 3)
+  createdAt  DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime      @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, lotId, locationId])
+  @@index([tenantId, productId])
+}
+
+model StockMovement {
+  id         String        @id @default(uuid(7)) @db.Uuid
+  tenantId   String        @db.Uuid
+  lotId      String        @db.Uuid
+  lot        StockLot      @relation("StockMovement_lot", fields: [tenantId, lotId], references: [tenantId, id], onDelete: Restrict)
+  locationId String        @db.Uuid
+  location   StockLocation @relation("StockMovement_location", fields: [tenantId, locationId], references: [tenantId, id], onDelete: Restrict)
+  productId  String        @db.Uuid
+  product    Product       @relation("StockMovement_product", fields: [tenantId, productId], references: [tenantId, id], onDelete: Restrict)
+  farmId     String        @db.Uuid
+  farm       Farm          @relation("StockMovement_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  batchId    String?       @db.Uuid
+  batch      Batch?        @relation("StockMovement_batch", fields: [tenantId, batchId], references: [tenantId, id], onDelete: Restrict)
+  date       DateTime      @db.Date
+  type       String
+  quantity   Decimal       @db.Decimal(14, 3)
+  unitCost   Decimal       @db.Decimal(14, 4)
+  refType    String?
+  refId      String?
+  reason     String?
+  userId     String?       @db.Uuid
+  createdAt  DateTime      @default(now()) @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@index([tenantId, productId, date])
+  @@index([tenantId, batchId])
+}
+
+model PurchaseOrder {
+  id                 String              @id @default(uuid(7)) @db.Uuid
+  tenantId           String              @db.Uuid
+  code               String
+  farmId             String              @db.Uuid
+  farm               Farm                @relation("PurchaseOrder_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  supplierId         String              @db.Uuid
+  supplier           Supplier            @relation("PurchaseOrder_supplier", fields: [tenantId, supplierId], references: [tenantId, id], onDelete: Restrict)
+  orderDate          DateTime            @db.Date
+  expectedDate       DateTime?           @db.Date
+  status             String              @default("REQUESTED")
+  approvedById       String?             @db.Uuid
+  approvedAt         DateTime?           @db.Timestamptz(3)
+  total              Decimal             @default(0) @db.Decimal(14, 2)
+  notes              String?
+  createdAt          DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime            @updatedAt @db.Timestamptz(3)
+  batches            Batch[]             @relation("Batch_purchaseOrder")
+  purchaseOrderLines PurchaseOrderLine[] @relation("PurchaseOrderLine_order")
+  goodsReceipts      GoodsReceipt[]      @relation("GoodsReceipt_order")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+}
+
+model PurchaseOrderLine {
+  id                String             @id @default(uuid(7)) @db.Uuid
+  tenantId          String             @db.Uuid
+  orderId           String             @db.Uuid
+  order             PurchaseOrder      @relation("PurchaseOrderLine_order", fields: [tenantId, orderId], references: [tenantId, id], onDelete: Restrict)
+  productId         String?            @db.Uuid
+  product           Product?           @relation("PurchaseOrderLine_product", fields: [tenantId, productId], references: [tenantId, id], onDelete: Restrict)
+  description       String?
+  quantity          Decimal            @db.Decimal(14, 3)
+  unitPrice         Decimal            @db.Decimal(14, 2)
+  receivedQty       Decimal            @default(0) @db.Decimal(14, 3)
+  rejectedQty       Decimal            @default(0) @db.Decimal(14, 3)
+  createdAt         DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime           @updatedAt @db.Timestamptz(3)
+  goodsReceiptLines GoodsReceiptLine[] @relation("GoodsReceiptLine_orderLine")
+
+  @@unique([tenantId, id])
+}
+
+model GoodsReceipt {
+  id                String             @id @default(uuid(7)) @db.Uuid
+  tenantId          String             @db.Uuid
+  code              String
+  farmId            String             @db.Uuid
+  farm              Farm               @relation("GoodsReceipt_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  orderId           String             @db.Uuid
+  order             PurchaseOrder      @relation("GoodsReceipt_order", fields: [tenantId, orderId], references: [tenantId, id], onDelete: Restrict)
+  supplierId        String             @db.Uuid
+  supplier          Supplier           @relation("GoodsReceipt_supplier", fields: [tenantId, supplierId], references: [tenantId, id], onDelete: Restrict)
+  locationId        String             @db.Uuid
+  location          StockLocation      @relation("GoodsReceipt_location", fields: [tenantId, locationId], references: [tenantId, id], onDelete: Restrict)
+  date              DateTime           @db.Date
+  invoiceNo         String?
+  amount            Decimal            @db.Decimal(14, 2)
+  paidAmount        Decimal            @default(0) @db.Decimal(14, 2)
+  qualityOk         Boolean            @default(true)
+  arrivalTempC      Float?
+  notes             String?
+  receivedById      String?            @db.Uuid
+  createdAt         DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime           @updatedAt @db.Timestamptz(3)
+  goodsReceiptLines GoodsReceiptLine[] @relation("GoodsReceiptLine_receipt")
+  payments          Payment[]          @relation("Payment_receipt")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+}
+
+model GoodsReceiptLine {
+  id          String            @id @default(uuid(7)) @db.Uuid
+  tenantId    String            @db.Uuid
+  receiptId   String            @db.Uuid
+  receipt     GoodsReceipt      @relation("GoodsReceiptLine_receipt", fields: [tenantId, receiptId], references: [tenantId, id], onDelete: Restrict)
+  orderLineId String            @db.Uuid
+  orderLine   PurchaseOrderLine @relation("GoodsReceiptLine_orderLine", fields: [tenantId, orderLineId], references: [tenantId, id], onDelete: Restrict)
+  productId   String            @db.Uuid
+  product     Product           @relation("GoodsReceiptLine_product", fields: [tenantId, productId], references: [tenantId, id], onDelete: Restrict)
+  lotId       String?           @db.Uuid
+  lot         StockLot?         @relation("GoodsReceiptLine_lot", fields: [tenantId, lotId], references: [tenantId, id], onDelete: Restrict)
+  receivedQty Decimal           @db.Decimal(14, 3)
+  rejectedQty Decimal           @default(0) @db.Decimal(14, 3)
+  unitPrice   Decimal           @db.Decimal(14, 2)
+  createdAt   DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime          @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model TemperatureLog {
+  id           String        @id @default(uuid(7)) @db.Uuid
+  tenantId     String        @db.Uuid
+  farmId       String        @db.Uuid
+  farm         Farm          @relation("TemperatureLog_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  locationId   String        @db.Uuid
+  location     StockLocation @relation("TemperatureLog_location", fields: [tenantId, locationId], references: [tenantId, id], onDelete: Restrict)
+  at           DateTime      @db.Timestamptz(3)
+  temperatureC Float
+  outOfRange   Boolean
+  action       String?
+  userId       String?       @db.Uuid
+  createdAt    DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime      @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@index([tenantId, locationId, at])
+}
+
+model HealthProgrammeItem {
+  id                    String                 @id @default(uuid(7)) @db.Uuid
+  tenantId              String                 @db.Uuid
+  categoryId            String?                @db.Uuid
+  category              PoultryCategory?       @relation("HealthProgrammeItem_category", fields: [tenantId, categoryId], references: [tenantId, id], onDelete: Restrict)
+  breedId               String?                @db.Uuid
+  breed                 Breed?                 @relation("HealthProgrammeItem_breed", fields: [tenantId, breedId], references: [tenantId, id], onDelete: Restrict)
+  farmId                String?                @db.Uuid
+  farm                  Farm?                  @relation("HealthProgrammeItem_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  ageDays               Int
+  name                  String
+  kind                  String                 @default("VACCINE")
+  productId             String?                @db.Uuid
+  product               Product?               @relation("HealthProgrammeItem_product", fields: [tenantId, productId], references: [tenantId, id], onDelete: Restrict)
+  route                 String?
+  sourceProtocol        String
+  instructions          String?
+  status                String                 @default("DRAFT")
+  authorizedById        String?                @db.Uuid
+  authorizedByName      String?
+  authorizedAt          DateTime?              @db.Timestamptz(3)
+  createdAt             DateTime               @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime               @updatedAt @db.Timestamptz(3)
+  healthAdministrations HealthAdministration[] @relation("HealthAdministration_programmeItem")
+
+  @@unique([tenantId, id])
+}
+
+model HealthAdministration {
+  id              String               @id @default(uuid(7)) @db.Uuid
+  tenantId        String               @db.Uuid
+  farmId          String               @db.Uuid
+  farm            Farm                 @relation("HealthAdministration_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  batchId         String               @db.Uuid
+  batch           Batch                @relation("HealthAdministration_batch", fields: [tenantId, batchId], references: [tenantId, id], onDelete: Restrict)
+  productId       String               @db.Uuid
+  product         Product              @relation("HealthAdministration_product", fields: [tenantId, productId], references: [tenantId, id], onDelete: Restrict)
+  lotId           String               @db.Uuid
+  lot             StockLot             @relation("HealthAdministration_lot", fields: [tenantId, lotId], references: [tenantId, id], onDelete: Restrict)
+  programmeItemId String?              @db.Uuid
+  programmeItem   HealthProgrammeItem? @relation("HealthAdministration_programmeItem", fields: [tenantId, programmeItemId], references: [tenantId, id], onDelete: Restrict)
+  kind            String
+  date            DateTime             @db.Date
+  quantity        Decimal              @db.Decimal(14, 3)
+  birdsTreated    Int
+  route           String?
+  authorizedBy    String
+  administeredBy  String?
+  withdrawalUntil DateTime?            @db.Date
+  remarks         String?
+  userId          String?              @db.Uuid
+  createdAt       DateTime             @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime             @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model HealthObservation {
+  id            String   @id @default(uuid(7)) @db.Uuid
+  tenantId      String   @db.Uuid
+  farmId        String   @db.Uuid
+  farm          Farm     @relation("HealthObservation_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  batchId       String   @db.Uuid
+  batch         Batch    @relation("HealthObservation_batch", fields: [tenantId, batchId], references: [tenantId, id], onDelete: Restrict)
+  date          DateTime @db.Date
+  signs         String
+  severity      String   @default("LOW")
+  affectedCount Int?
+  vetRequired   Boolean  @default(false)
+  status        String   @default("OPEN")
+  outcome       String?
+  userId        String?  @db.Uuid
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model Hatchery {
+  id                String            @id @default(uuid(7)) @db.Uuid
+  tenantId          String            @db.Uuid
+  farmId            String            @db.Uuid
+  farm              Farm              @relation("Hatchery_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  name              String
+  capacity          Int
+  location          String?
+  status            String            @default("ACTIVE")
+  createdAt         DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime          @updatedAt @db.Timestamptz(3)
+  careLogs          CareLog[]         @relation("CareLog_hatchery")
+  employees         Employee[]        @relation("Employee_hatchery")
+  tasks             Task[]            @relation("Task_hatchery")
+  stockLocations    StockLocation[]   @relation("StockLocation_hatchery")
+  hatcheryMachines  HatcheryMachine[] @relation("HatcheryMachine_hatchery")
+  eggLots           EggLot[]          @relation("EggLot_hatchery")
+  incubationBatches IncubationBatch[] @relation("IncubationBatch_hatchery")
+  chickBatches      ChickBatch[]      @relation("ChickBatch_hatchery")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, name])
+}
+
+model HatcheryMachine {
+  id                         String            @id @default(uuid(7)) @db.Uuid
+  tenantId                   String            @db.Uuid
+  farmId                     String            @db.Uuid
+  farm                       Farm              @relation("HatcheryMachine_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  hatcheryId                 String            @db.Uuid
+  hatchery                   Hatchery          @relation("HatcheryMachine_hatchery", fields: [tenantId, hatcheryId], references: [tenantId, id], onDelete: Restrict)
+  code                       String
+  type                       String
+  capacity                   Int
+  status                     String            @default("WORKING")
+  lastCalibrated             DateTime?         @db.Date
+  createdAt                  DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt                  DateTime          @updatedAt @db.Timestamptz(3)
+  incubationBatchesAsSetter  IncubationBatch[] @relation("IncubationBatch_setter")
+  incubationBatchesAsHatcher IncubationBatch[] @relation("IncubationBatch_hatcher")
+  hatcherTransfersAsSetter   HatcherTransfer[] @relation("HatcherTransfer_setter")
+  hatcherTransfersAsHatcher  HatcherTransfer[] @relation("HatcherTransfer_hatcher")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, hatcheryId, code])
+}
+
+model EggLot {
+  id                 String          @id @default(uuid(7)) @db.Uuid
+  tenantId           String          @db.Uuid
+  code               String
+  farmId             String          @db.Uuid
+  farm               Farm            @relation("EggLot_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  hatcheryId         String          @db.Uuid
+  hatchery           Hatchery        @relation("EggLot_hatchery", fields: [tenantId, hatcheryId], references: [tenantId, id], onDelete: Restrict)
+  sourceBatchId      String?         @db.Uuid
+  sourceBatch        Batch?          @relation("EggLot_sourceBatch", fields: [tenantId, sourceBatchId], references: [tenantId, id], onDelete: Restrict)
+  supplierId         String?         @db.Uuid
+  supplier           Supplier?       @relation("EggLot_supplier", fields: [tenantId, supplierId], references: [tenantId, id], onDelete: Restrict)
+  breedId            String?         @db.Uuid
+  breed              Breed?          @relation("EggLot_breed", fields: [tenantId, breedId], references: [tenantId, id], onDelete: Restrict)
+  collectionDate     DateTime        @db.Date
+  receivedDate       DateTime        @db.Date
+  received           Int
+  clean              Int
+  dirty              Int             @default(0)
+  damaged            Int             @default(0)
+  rejected           Int             @default(0)
+  available          Int
+  storageRoom        String?
+  storageTempC       Float?
+  storageHumidityPct Float?
+  shellColour        String?
+  unitCost           Decimal         @default(0) @db.Decimal(14, 4)
+  inspection         String?
+  userId             String?         @db.Uuid
+  createdAt          DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime        @updatedAt @db.Timestamptz(3)
+  eggMovements       EggMovement[]   @relation("EggMovement_eggLot")
+  incubationEggs     IncubationEgg[] @relation("IncubationEgg_eggLot")
+  sales              Sale[]          @relation("Sale_eggLot")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+}
+
+model EggMovement {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  tenantId  String   @db.Uuid
+  eggLotId  String   @db.Uuid
+  eggLot    EggLot   @relation("EggMovement_eggLot", fields: [tenantId, eggLotId], references: [tenantId, id], onDelete: Restrict)
+  date      DateTime @db.Date
+  type      String
+  quantity  Int
+  refType   String?
+  refId     String?
+  reason    String?
+  userId    String?  @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model IncubationBatch {
+  id                 String              @id @default(uuid(7)) @db.Uuid
+  tenantId           String              @db.Uuid
+  code               String
+  farmId             String              @db.Uuid
+  farm               Farm                @relation("IncubationBatch_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  hatcheryId         String              @db.Uuid
+  hatchery           Hatchery            @relation("IncubationBatch_hatchery", fields: [tenantId, hatcheryId], references: [tenantId, id], onDelete: Restrict)
+  setterId           String              @db.Uuid
+  setter             HatcheryMachine     @relation("IncubationBatch_setter", fields: [tenantId, setterId], references: [tenantId, id], onDelete: Restrict)
+  hatcherId          String?             @db.Uuid
+  hatcher            HatcheryMachine?    @relation("IncubationBatch_hatcher", fields: [tenantId, hatcherId], references: [tenantId, id], onDelete: Restrict)
+  setDate            DateTime            @db.Date
+  expectedHatchDate  DateTime            @db.Date
+  eggsSet            Int
+  programme          String
+  programmeSource    String
+  status             String              @default("SETTING")
+  operator           String?
+  createdAt          DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime            @updatedAt @db.Timestamptz(3)
+  incubationEggs     IncubationEgg[]     @relation("IncubationEgg_incubation")
+  incubationReadings IncubationReading[] @relation("IncubationReading_incubation")
+  candlings          Candling[]          @relation("Candling_incubation")
+  hatcherTransfers   HatcherTransfer[]   @relation("HatcherTransfer_incubation")
+  hatchResults       HatchResult[]       @relation("HatchResult_incubation")
+  chickBatches       ChickBatch[]        @relation("ChickBatch_incubation")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+}
+
+model IncubationEgg {
+  id           String          @id @default(uuid(7)) @db.Uuid
+  tenantId     String          @db.Uuid
+  incubationId String          @db.Uuid
+  incubation   IncubationBatch @relation("IncubationEgg_incubation", fields: [tenantId, incubationId], references: [tenantId, id], onDelete: Restrict)
+  eggLotId     String          @db.Uuid
+  eggLot       EggLot          @relation("IncubationEgg_eggLot", fields: [tenantId, eggLotId], references: [tenantId, id], onDelete: Restrict)
+  quantity     Int
+  createdAt    DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime        @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, incubationId, eggLotId])
+}
+
+model IncubationReading {
+  id           String          @id @default(uuid(7)) @db.Uuid
+  tenantId     String          @db.Uuid
+  farmId       String          @db.Uuid
+  farm         Farm            @relation("IncubationReading_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  incubationId String          @db.Uuid
+  incubation   IncubationBatch @relation("IncubationReading_incubation", fields: [tenantId, incubationId], references: [tenantId, id], onDelete: Restrict)
+  at           DateTime        @db.Timestamptz(3)
+  temperatureC Float?
+  humidityPct  Float?
+  turned       Boolean         @default(false)
+  ventilation  String?
+  note         String?
+  userId       String?         @db.Uuid
+  createdAt    DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime        @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model Candling {
+  id           String          @id @default(uuid(7)) @db.Uuid
+  tenantId     String          @db.Uuid
+  farmId       String          @db.Uuid
+  farm         Farm            @relation("Candling_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  incubationId String          @db.Uuid
+  incubation   IncubationBatch @relation("Candling_incubation", fields: [tenantId, incubationId], references: [tenantId, id], onDelete: Restrict)
+  date         DateTime        @db.Date
+  checked      Int
+  fertile      Int
+  clear        Int
+  deadEmbryos  Int
+  removed      Int
+  operator     String?
+  remarks      String?
+  createdAt    DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime        @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model HatcherTransfer {
+  id           String          @id @default(uuid(7)) @db.Uuid
+  tenantId     String          @db.Uuid
+  farmId       String          @db.Uuid
+  farm         Farm            @relation("HatcherTransfer_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  incubationId String          @db.Uuid
+  incubation   IncubationBatch @relation("HatcherTransfer_incubation", fields: [tenantId, incubationId], references: [tenantId, id], onDelete: Restrict)
+  date         DateTime        @db.Date
+  setterId     String          @db.Uuid
+  setter       HatcheryMachine @relation("HatcherTransfer_setter", fields: [tenantId, setterId], references: [tenantId, id], onDelete: Restrict)
+  hatcherId    String          @db.Uuid
+  hatcher      HatcheryMachine @relation("HatcherTransfer_hatcher", fields: [tenantId, hatcherId], references: [tenantId, id], onDelete: Restrict)
+  quantity     Int
+  checklist    Json?
+  userId       String?         @db.Uuid
+  createdAt    DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime        @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model HatchResult {
+  id           String          @id @default(uuid(7)) @db.Uuid
+  tenantId     String          @db.Uuid
+  farmId       String          @db.Uuid
+  farm         Farm            @relation("HatchResult_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  incubationId String          @db.Uuid
+  incubation   IncubationBatch @relation("HatchResult_incubation", fields: [tenantId, incubationId], references: [tenantId, id], onDelete: Restrict)
+  date         DateTime        @db.Date
+  hatched      Int
+  unhatched    Int
+  deadChicks   Int             @default(0)
+  weakChicks   Int             @default(0)
+  rejectChicks Int             @default(0)
+  goodChicks   Int
+  remarks      String?
+  createdAt    DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime        @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, incubationId])
+}
+
+model ChickBatch {
+  id            String          @id @default(uuid(7)) @db.Uuid
+  tenantId      String          @db.Uuid
+  code          String
+  farmId        String          @db.Uuid
+  farm          Farm            @relation("ChickBatch_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  hatcheryId    String          @db.Uuid
+  hatchery      Hatchery        @relation("ChickBatch_hatchery", fields: [tenantId, hatcheryId], references: [tenantId, id], onDelete: Restrict)
+  incubationId  String          @db.Uuid
+  incubation    IncubationBatch @relation("ChickBatch_incubation", fields: [tenantId, incubationId], references: [tenantId, id], onDelete: Restrict)
+  breedId       String?         @db.Uuid
+  breed         Breed?          @relation("ChickBatch_breed", fields: [tenantId, breedId], references: [tenantId, id], onDelete: Restrict)
+  hatchDate     DateTime        @db.Date
+  quantity      Int
+  available     Int
+  sex           String          @default("MIXED")
+  sampleWeightG Decimal?        @db.Decimal(14, 3)
+  quality       String?
+  vaccination   String?
+  createdAt     DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime        @updatedAt @db.Timestamptz(3)
+  batches       Batch[]         @relation("Batch_sourceChickBatch")
+  sales         Sale[]          @relation("Sale_chickBatch")
+  deliveries    Delivery[]      @relation("Delivery_chickBatch")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+}
+
+model Customer {
+  id          String     @id @default(uuid(7)) @db.Uuid
+  tenantId    String     @db.Uuid
+  name        String
+  phone       String?
+  address     String?
+  gstin       String?
+  creditLimit Decimal?   @db.Decimal(14, 2)
+  status      String     @default("ACTIVE")
+  createdAt   DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime   @updatedAt @db.Timestamptz(3)
+  sales       Sale[]     @relation("Sale_customer")
+  deliveries  Delivery[] @relation("Delivery_customer")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, name])
+}
+
+model Vehicle {
+  id                String     @id @default(uuid(7)) @db.Uuid
+  tenantId          String     @db.Uuid
+  number            String
+  type              String
+  capacity          String?
+  driverId          String?    @db.Uuid
+  driver            Employee?  @relation("Vehicle_driver", fields: [tenantId, driverId], references: [tenantId, id], onDelete: Restrict)
+  insuranceExpiry   DateTime?  @db.Date
+  permitExpiry      DateTime?  @db.Date
+  lastServiceDate   DateTime?  @db.Date
+  lastDisinfectedAt DateTime?  @db.Timestamptz(3)
+  status            String     @default("AVAILABLE")
+  createdAt         DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime   @updatedAt @db.Timestamptz(3)
+  deliveries        Delivery[] @relation("Delivery_vehicle")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, number])
+}
+
+model Sale {
+  id           String      @id @default(uuid(7)) @db.Uuid
+  tenantId     String      @db.Uuid
+  code         String
+  farmId       String      @db.Uuid
+  farm         Farm        @relation("Sale_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  customerId   String      @db.Uuid
+  customer     Customer    @relation("Sale_customer", fields: [tenantId, customerId], references: [tenantId, id], onDelete: Restrict)
+  batchId      String?     @db.Uuid
+  batch        Batch?      @relation("Sale_batch", fields: [tenantId, batchId], references: [tenantId, id], onDelete: Restrict)
+  chickBatchId String?     @db.Uuid
+  chickBatch   ChickBatch? @relation("Sale_chickBatch", fields: [tenantId, chickBatchId], references: [tenantId, id], onDelete: Restrict)
+  eggLotId     String?     @db.Uuid
+  eggLot       EggLot?     @relation("Sale_eggLot", fields: [tenantId, eggLotId], references: [tenantId, id], onDelete: Restrict)
+  type         String
+  date         DateTime    @db.Date
+  quantity     Decimal     @db.Decimal(14, 3)
+  unit         String
+  weightKg     Decimal?    @db.Decimal(14, 3)
+  pricePer     String
+  unitPrice    Decimal     @db.Decimal(14, 2)
+  subtotal     Decimal     @db.Decimal(14, 2)
+  taxRate      Float       @default(0)
+  tax          Decimal     @default(0) @db.Decimal(14, 2)
+  total        Decimal     @db.Decimal(14, 2)
+  paidAmount   Decimal     @default(0) @db.Decimal(14, 2)
+  status       String      @default("CONFIRMED")
+  notes        String?
+  createdAt    DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime    @updatedAt @db.Timestamptz(3)
+  deliveries   Delivery[]  @relation("Delivery_sale")
+  payments     Payment[]   @relation("Payment_sale")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+  @@index([tenantId, farmId, date])
+}
+
+model Delivery {
+  id                String            @id @default(uuid(7)) @db.Uuid
+  tenantId          String            @db.Uuid
+  code              String
+  farmId            String            @db.Uuid
+  farm              Farm              @relation("Delivery_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  direction         String
+  type              String
+  saleId            String?           @db.Uuid
+  sale              Sale?             @relation("Delivery_sale", fields: [tenantId, saleId], references: [tenantId, id], onDelete: Restrict)
+  customerId        String?           @db.Uuid
+  customer          Customer?         @relation("Delivery_customer", fields: [tenantId, customerId], references: [tenantId, id], onDelete: Restrict)
+  supplierId        String?           @db.Uuid
+  supplier          Supplier?         @relation("Delivery_supplier", fields: [tenantId, supplierId], references: [tenantId, id], onDelete: Restrict)
+  batchId           String?           @db.Uuid
+  batch             Batch?            @relation("Delivery_batch", fields: [tenantId, batchId], references: [tenantId, id], onDelete: Restrict)
+  chickBatchId      String?           @db.Uuid
+  chickBatch        ChickBatch?       @relation("Delivery_chickBatch", fields: [tenantId, chickBatchId], references: [tenantId, id], onDelete: Restrict)
+  vehicleId         String?           @db.Uuid
+  vehicle           Vehicle?          @relation("Delivery_vehicle", fields: [tenantId, vehicleId], references: [tenantId, id], onDelete: Restrict)
+  driverId          String?           @db.Uuid
+  driver            Employee?         @relation("Delivery_driver", fields: [tenantId, driverId], references: [tenantId, id], onDelete: Restrict)
+  source            String
+  destination       String
+  contactPhone      String?
+  quantity          Decimal           @db.Decimal(14, 3)
+  unit              String
+  boxes             Int?
+  plannedDispatch   DateTime          @db.Date
+  plannedArrival    DateTime?         @db.Date
+  dispatchedAt      DateTime?         @db.Timestamptz(3)
+  arrivedAt         DateTime?         @db.Timestamptz(3)
+  transportCost     Decimal           @default(0) @db.Decimal(14, 2)
+  receivedQty       Decimal?          @db.Decimal(14, 3)
+  rejectedQty       Decimal?          @db.Decimal(14, 3)
+  deadOnArrival     Int?
+  discrepancyNote   String?
+  status            String            @default("PLANNED")
+  createdAt         DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime          @updatedAt @db.Timestamptz(3)
+  deliveryEvents    DeliveryEvent[]   @relation("DeliveryEvent_delivery")
+  proofOfDeliveries ProofOfDelivery[] @relation("ProofOfDelivery_delivery")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+  @@index([tenantId, farmId, status])
+}
+
+model DeliveryEvent {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  tenantId   String   @db.Uuid
+  deliveryId String   @db.Uuid
+  delivery   Delivery @relation("DeliveryEvent_delivery", fields: [tenantId, deliveryId], references: [tenantId, id], onDelete: Restrict)
+  status     String
+  note       String?
+  userId     String?  @db.Uuid
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model ProofOfDelivery {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  tenantId     String   @db.Uuid
+  deliveryId   String   @db.Uuid
+  delivery     Delivery @relation("ProofOfDelivery_delivery", fields: [tenantId, deliveryId], references: [tenantId, id], onDelete: Restrict)
+  receiverName String
+  signature    String?  @db.Text
+  at           DateTime @db.Timestamptz(3)
+  deliveredQty Decimal  @db.Decimal(14, 3)
+  rejectedQty  Decimal  @default(0) @db.Decimal(14, 3)
+  remarks      String?
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, deliveryId])
+}
+
+model Payment {
+  id        String        @id @default(uuid(7)) @db.Uuid
+  tenantId  String        @db.Uuid
+  farmId    String        @db.Uuid
+  farm      Farm          @relation("Payment_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  direction String
+  saleId    String?       @db.Uuid
+  sale      Sale?         @relation("Payment_sale", fields: [tenantId, saleId], references: [tenantId, id], onDelete: Restrict)
+  receiptId String?       @db.Uuid
+  receipt   GoodsReceipt? @relation("Payment_receipt", fields: [tenantId, receiptId], references: [tenantId, id], onDelete: Restrict)
+  payslipId String?       @db.Uuid
+  payslip   Payslip?      @relation("Payment_payslip", fields: [tenantId, payslipId], references: [tenantId, id], onDelete: Restrict)
+  date      DateTime      @db.Date
+  amount    Decimal       @db.Decimal(14, 2)
+  method    String
+  reference String?
+  userId    String?       @db.Uuid
+  createdAt DateTime      @default(now()) @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model LedgerEntry {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  tenantId    String   @db.Uuid
+  farmId      String   @db.Uuid
+  farm        Farm     @relation("LedgerEntry_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  batchId     String?  @db.Uuid
+  batch       Batch?   @relation("LedgerEntry_batch", fields: [tenantId, batchId], references: [tenantId, id], onDelete: Restrict)
+  type        String
+  category    String
+  date        DateTime @db.Date
+  amount      Decimal  @db.Decimal(14, 2)
+  description String?
+  refType     String?
+  refId       String?
+  reversalOf  String?
+  userId      String?  @db.Uuid
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@index([tenantId, farmId, date])
+  @@index([tenantId, batchId])
+}
+
+model Notification {
+  id                     String                 @id @default(uuid(7)) @db.Uuid
+  tenantId               String                 @db.Uuid
+  userId                 String                 @db.Uuid
+  farmId                 String?                @db.Uuid
+  farm                   Farm?                  @relation("Notification_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  severity               String                 @default("INFO")
+  titleKey               String
+  params                 Json?
+  link                   String?
+  dedupeKey              String
+  readAt                 DateTime?              @db.Timestamptz(3)
+  createdAt              DateTime               @default(now()) @db.Timestamptz(3)
+  updatedAt              DateTime               @updatedAt @db.Timestamptz(3)
+  notificationDeliveries NotificationDelivery[] @relation("NotificationDelivery_notification")
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, userId, dedupeKey])
+}
+
+model NotificationDelivery {
+  id             String       @id @default(uuid(7)) @db.Uuid
+  tenantId       String       @db.Uuid
+  notificationId String       @db.Uuid
+  notification   Notification @relation("NotificationDelivery_notification", fields: [tenantId, notificationId], references: [tenantId, id], onDelete: Restrict)
+  channel        String
+  status         String       @default("PENDING")
+  attempts       Int          @default(0)
+  lastError      String?
+  sentAt         DateTime?    @db.Timestamptz(3)
+  createdAt      DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime     @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, notificationId, channel])
+}
+
+model PushSubscription {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  tenantId  String   @db.Uuid
+  userId    String   @db.Uuid
+  endpoint  String
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, endpoint])
+}
+
+model AiConversation {
+  id         String      @id @default(uuid(7)) @db.Uuid
+  tenantId   String      @db.Uuid
+  userId     String      @db.Uuid
+  farmId     String?     @db.Uuid
+  farm       Farm?       @relation("AiConversation_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  title      String
+  createdAt  DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime    @updatedAt @db.Timestamptz(3)
+  aiMessages AiMessage[] @relation("AiMessage_conversation")
+
+  @@unique([tenantId, id])
+}
+
+model AiMessage {
+  id                String             @id @default(uuid(7)) @db.Uuid
+  tenantId          String             @db.Uuid
+  conversationId    String             @db.Uuid
+  conversation      AiConversation     @relation("AiMessage_conversation", fields: [tenantId, conversationId], references: [tenantId, id], onDelete: Restrict)
+  role              String
+  content           String             @db.Text
+  facts             Json?
+  provider          String?
+  createdAt         DateTime           @default(now()) @db.Timestamptz(3)
+  aiRecommendations AiRecommendation[] @relation("AiRecommendation_message")
+
+  @@unique([tenantId, id])
+}
+
+model AiRecommendation {
+  id          String     @id @default(uuid(7)) @db.Uuid
+  tenantId    String     @db.Uuid
+  farmId      String     @db.Uuid
+  farm        Farm       @relation("AiRecommendation_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  batchId     String?    @db.Uuid
+  batch       Batch?     @relation("AiRecommendation_batch", fields: [tenantId, batchId], references: [tenantId, id], onDelete: Restrict)
+  messageId   String?    @db.Uuid
+  message     AiMessage? @relation("AiRecommendation_message", fields: [tenantId, messageId], references: [tenantId, id], onDelete: Restrict)
+  summary     String
+  priority    String
+  status      String     @default("OPEN")
+  decidedById String?    @db.Uuid
+  createdAt   DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime   @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}
+
+model SopDocument {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  tenantId   String    @db.Uuid
+  code       String
+  locale     String
+  title      String
+  objective  String    @db.Text
+  body       Json
+  kind       String    @default("SOP")
+  source     String
+  approvedBy String?
+  approvedAt DateTime? @db.Timestamptz(3)
+  status     String    @default("PUBLISHED")
+  searchText String    @db.Text
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code, locale])
+}
+
+model SopCompletion {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  tenantId  String   @db.Uuid
+  farmId    String   @db.Uuid
+  farm      Farm     @relation("SopCompletion_farm", fields: [tenantId, farmId], references: [tenantId, id], onDelete: Restrict)
+  code      String
+  date      DateTime @db.Date
+  checklist Json?
+  doneBy    String?
+  userId    String?  @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([tenantId, id])
+}

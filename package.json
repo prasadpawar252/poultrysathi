@@ -1,0 +1,24 @@
+{
+  "name": "poultrysaathi",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "npm@10.9.9",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @ps/shared && npm run build -w @ps/api && npm run build -w @ps/web",
+    "test": "npm test -w @ps/shared && npm test -w @ps/api",
+    "e2e": "npm run e2e -w @ps/web",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

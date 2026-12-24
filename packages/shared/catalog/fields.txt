@@ -1,0 +1,358 @@
+# Field labels
+f.name|Name|नाव|नाम
+f.notes|Notes|टीप|नोट
+f.ownerName|Owner name|मालकाचे नाव|मालिक का नाम
+f.phone|Phone|फोन|फोन
+f.village|Village|गाव|गांव
+f.taluka|Taluka|तालुका|तालुका
+f.district|District|जिल्हा|जिला
+f.state|State|राज्य|राज्य
+f.pinCode|PIN code|पिन कोड|पिन कोड
+f.address|Address|पत्ता|पता
+f.capacity|Capacity|क्षमता|क्षमता
+f.businessUnitId|Business unit|व्यवसाय विभाग|व्यवसाय इकाई
+f.registrationNo|Registration number|नोंदणी क्रमांक|पंजीकरण नंबर
+f.latitude|Latitude|अक्षांश|अक्षांश
+f.longitude|Longitude|रेखांश|देशांतर
+f.status|Status|स्थिती|स्थिति
+f.farmId|Farm|फार्म|फार्म
+f.farm|Farm|फार्म|फार्म
+f.code|Code|कोड|कोड
+f.lengthM|Length (m)|लांबी (मी)|लंबाई (मी)
+f.widthM|Width (m)|रुंदी (मी)|चौड़ाई (मी)
+f.ventilation|Ventilation|वायुवीजन|हवादारी
+f.coolingSystem|Cooling system|थंडावा यंत्रणा|कूलिंग सिस्टम
+f.heatingSystem|Heating system|उष्णता यंत्रणा|हीटिंग सिस्टम
+f.feeders|Feeders|खाद्याची भांडी|फीडर
+f.drinkers|Drinkers|पाण्याची भांडी|ड्रिंकर
+f.waterSystem|Water system|पाणी व्यवस्था|पानी की व्यवस्था
+f.shedId|Shed|शेड|शेड
+f.shed|Shed|शेड|शेड
+f.type|Type|प्रकार|प्रकार
+f.serialNo|Serial number|अनुक्रमांक|सीरियल नंबर
+f.purchaseDate|Purchase date|खरेदी तारीख|खरीद तारीख
+f.lastServiceDate|Last service|शेवटची सर्व्हिस|पिछली सर्विस
+f.nextServiceDate|Next service|पुढची सर्व्हिस|अगली सर्विस
+f.hatcheryId|Hatchery|हॅचरी|हैचरी
+f.hatchery|Hatchery|हॅचरी|हैचरी
+f.date|Date|तारीख|तारीख
+f.subject|Subject|विषय|विषय
+f.doneBy|Done by|कोणी केले|किसने किया
+f.passed|Done correctly|नीट झाले|ठीक से हुआ
+f.metric|Measure|मोजमाप|माप
+f.minValue|Lowest allowed|किमान मर्यादा|न्यूनतम सीमा
+f.maxValue|Highest allowed|कमाल मर्यादा|अधिकतम सीमा
+f.approvedBy|Approved by|मंजूर करणारे|मंज़ूरी देने वाले
+f.source|Source of this value|या माहितीचा स्रोत|इस जानकारी का स्रोत
+f.active|In use|वापरात|उपयोग में
+f.purpose|Purpose|उद्देश|उद्देश्य
+f.nameEn|Name in English|इंग्रजी नाव|अंग्रेज़ी नाम
+f.nameMr|Name in Marathi|मराठी नाव|मराठी नाम
+f.nameHi|Name in Hindi|हिंदी नाव|हिंदी नाम
+f.aliases|Local names|स्थानिक नावे|स्थानीय नाम
+f.localAlias|Local name|स्थानिक नाव|स्थानीय नाम
+f.eggShellColour|Egg shell colour|अंड्याचा रंग|अंडे का रंग
+f.defaultStage|Usual stage|नेहमीची अवस्था|सामान्य अवस्था
+f.defaultSex|Usual sex|नेहमीचे लिंग|सामान्य लिंग
+f.tracksEggs|Lays eggs|अंडी देते|अंडे देती है
+f.tracksHatchingEggs|Lays hatching eggs|उबवणीची अंडी देते|हैचिंग अंडे देती है
+f.tracksSex|Males and females counted separately|नर-मादी वेगळे मोजा|नर-मादा अलग गिनें
+f.marketsByWeight|Sold by weight|वजनावर विक्री|वजन पर बिक्री
+f.categoryId|Bird type|पक्ष्यांचा प्रकार|पक्षी का प्रकार
+f.category|Category|वर्ग|श्रेणी
+f.categories|Supplies|काय पुरवतात|क्या देते हैं
+f.manualSource|Breed manual|ब्रीड मॅन्युअल|ब्रीड मैनुअल
+f.breedId|Breed|जात (ब्रीड)|नस्ल
+f.ageDays|Age (days)|वय (दिवस)|उम्र (दिन)
+f.sex|Male or female|नर की मादी|नर या मादा
+f.value|Value|मूल्य|मूल्य
+f.position|Work|काम|काम
+f.email|Email|ईमेल|ईमेल
+f.emergencyContact|Emergency contact|आपत्कालीन संपर्क|आपातकालीन संपर्क
+f.managerId|Reports to|वरिष्ठ|वरिष्ठ
+f.department|Department|विभाग|विभाग
+f.joiningDate|Joining date|रुजू तारीख|जॉइनिंग तारीख
+f.employmentType|Employment type|नोकरीचा प्रकार|नौकरी का प्रकार
+f.annualLeaveDays|Paid leave days per year|वर्षातील पगारी रजा|साल की सवेतन छुट्टी
+f.payBasis|Paid by|पगाराची पद्धत|वेतन का तरीका
+f.payRate|Pay rate|पगार दर|वेतन दर
+f.overtimeRate|Overtime rate per hour|जादा तास दर|ओवरटाइम दर प्रति घंटा
+f.monthlyAllowance|Monthly allowance|मासिक भत्ता|मासिक भत्ता
+f.startTime|Start time|सुरू वेळ|शुरू समय
+f.endTime|End time|संपण्याची वेळ|समाप्ति समय
+f.employeeId|Employee|कर्मचारी|कर्मचारी
+f.employee|Employee|कर्मचारी|कर्मचारी
+f.shiftId|Shift|पाळी|शिफ्ट
+f.fromDate|From|पासून|से
+f.toDate|To|पर्यंत|तक
+f.startDate|Start date|सुरू तारीख|शुरू तारीख
+f.endDate|End date|शेवटची तारीख|अंतिम तारीख
+f.amount|Amount|रक्कम|राशि
+f.recovered|Recovered|वसूल|वसूल
+f.topic|Topic|विषय|विषय
+f.expiresOn|Expiry date|मुदत तारीख|एक्सपायरी तारीख
+f.trainer|Trainer|प्रशिक्षक|प्रशिक्षक
+f.completed|Completed|पूर्ण|पूरा
+f.title|Title|शीर्षक|शीर्षक
+f.instructions|Instructions|सूचना|निर्देश
+f.frequency|How often|किती वेळा|कितनी बार
+f.everyDays|Every how many days|किती दिवसांनी|कितने दिन पर
+f.fromAgeDays|From bird age (days)|पक्ष्याचे वय पासून (दिवस)|पक्षी की उम्र से (दिन)
+f.toAgeDays|To bird age (days)|पक्ष्याचे वय पर्यंत (दिवस)|पक्षी की उम्र तक (दिन)
+f.contactName|Contact person|संपर्क व्यक्ती|संपर्क व्यक्ति
+f.gstin|GSTIN|GSTIN|GSTIN
+f.paymentTerms|Payment terms|पैसे देण्याच्या अटी|भुगतान की शर्तें
+f.feedType|Feed type|खाद्याचा प्रकार|दाने का प्रकार
+f.unit|Unit|एकक|इकाई
+f.brand|Brand|ब्रँड|ब्रांड
+f.manufacturer|Manufacturer|उत्पादक|निर्माता
+f.supplierId|Supplier|पुरवठादार|सप्लायर
+f.supplier|Supplier|पुरवठादार|सप्लायर
+f.packSize|Pack size|पॅकचे प्रमाण|पैक की मात्रा
+f.reorderLevel|Order again when below|यापेक्षा कमी झाल्यास मागवा|इससे कम होने पर मंगाएं
+f.issueRule|Use which stock first|कोणता साठा आधी वापरायचा|कौन सा स्टॉक पहले
+f.purchasePrice|Usual price|नेहमीचा भाव|सामान्य भाव
+f.storageMinC|Label minimum °C|लेबल किमान °C|लेबल न्यूनतम °C
+f.storageMaxC|Label maximum °C|लेबल कमाल °C|लेबल अधिकतम °C
+f.withdrawalDays|Withdrawal days (from label)|प्रतीक्षा दिवस (लेबलवरून)|रोक के दिन (लेबल से)
+f.specification|Specification|तपशील|विवरण
+f.storageInstructions|Storage instructions|साठवण सूचना|भंडारण निर्देश
+f.minC|Minimum °C|किमान °C|न्यूनतम °C
+f.maxC|Maximum °C|कमाल °C|अधिकतम °C
+f.kind|Kind|प्रकार|प्रकार
+f.productId|Item|वस्तू|वस्तु
+f.product|Item|वस्तू|वस्तु
+f.route|How it is given|देण्याची पद्धत|देने का तरीका
+f.sourceProtocol|Protocol it comes from|कोणत्या कार्यक्रमातून|किस कार्यक्रम से
+f.authorizedByName|Authorized by|अधिकृत करणारे|अधिकृत करने वाले
+f.authorizedBy|Authorized by (veterinarian)|मंजुरी (पशुवैद्य)|मंज़ूरी (पशु चिकित्सक)
+f.administeredBy|Given by|कोणी दिले|किसने दिया
+f.batchId|Batch|बॅच|बैच
+f.batch|Batch|बॅच|बैच
+f.signs|What do you see?|काय दिसते?|क्या दिख रहा है?
+f.severity|How serious|किती गंभीर|कितना गंभीर
+f.affectedCount|Birds affected|बाधित पक्षी|प्रभावित पक्षी
+f.vetRequired|Veterinarian needed|पशुवैद्य हवे|पशु चिकित्सक चाहिए
+f.outcome|What happened after|पुढे काय झाले|आगे क्या हुआ
+f.location|Location|ठिकाण|जगह
+f.lastCalibrated|Last calibrated|शेवटचे कॅलिब्रेशन|पिछला कैलिब्रेशन
+f.creditLimit|Credit limit|उधारी मर्यादा|उधार सीमा
+f.number|Number|क्रमांक|नंबर
+f.driverId|Driver|ड्रायव्हर|ड्राइवर
+f.vehicleId|Vehicle|गाडी|गाड़ी
+f.insuranceExpiry|Insurance ends|विमा संपतो|बीमा समाप्ति
+f.permitExpiry|Permit ends|परवाना संपतो|परमिट समाप्ति
+f.placementDate|Placed on|सोडल्याची तारीख|छोड़ने की तारीख
+f.hatchDate|Hatched on|जन्म तारीख|जन्म तारीख
+f.liveCount|Live birds|जिवंत पक्षी|जीवित पक्षी
+f.liveBirds|Live birds|जिवंत पक्षी|जीवित पक्षी
+f.lotNumber|Lot number|लॉट नंबर|लॉट नंबर
+f.quantity|Quantity|प्रमाण|मात्रा
+f.unitCost|Cost per unit|प्रति एकक किंमत|प्रति इकाई लागत
+f.unitPrice|Price per unit|प्रति एकक भाव|प्रति इकाई भाव
+f.birdsTreated|Birds treated|किती पक्ष्यांना|कितने पक्षियों को
+f.withdrawalUntil|Do not sell until|या तारखेपर्यंत विकू नका|इस तारीख तक न बेचें
+f.activeBatches|Active batches|चालू बॅच|चालू बैच
+f.mortality|Deaths|मेलेले पक्षी|मरे पक्षी
+f.feedKg|Feed (kg)|खाद्य (किलो)|दाना (किलो)
+f.eggs|Eggs|अंडी|अंडे
+f.income|Income|उत्पन्न|आमदनी
+f.expense|Expense|खर्च|खर्च
+f.profit|Profit|नफा|मुनाफा
+f.birdsPlaced|Birds placed|सोडलेले पक्षी|छोड़े गए पक्षी
+f.livability|Livability %|जगण्याचे प्रमाण %|जीवित रहने का %
+f.averageWeight|Average weight (g)|सरासरी वजन (ग्रॅम)|औसत वजन (ग्राम)
+f.fcr|FCR|FCR|FCR
+f.closedOn|Closed on|बंद तारीख|बंद तारीख
+f.birdsSold|Birds sold|विकलेले पक्षी|बिके पक्षी
+f.weightKg|Weight (kg)|वजन (किलो)|वजन (किलो)
+f.missingFeedDays|Days without feed record|खाद्य नोंद नसलेले दिवस|बिना दाना रिकॉर्ड के दिन
+f.openingBirds|Birds in the morning|सकाळचे पक्षी|सुबह के पक्षी
+f.culls|Culled|छाटलेले पक्षी|छांटे गए पक्षी
+f.mortalityPct|Deaths %|मरतूक %|मृत्यु %
+f.mortalityReason|Reason of death|मृत्यूचे कारण|मौत का कारण
+f.feedPerBird|Feed per bird (kg)|प्रति पक्षी खाद्य (किलो)|प्रति पक्षी दाना (किलो)
+f.waterL|Water (litres)|पाणी (लिटर)|पानी (लीटर)
+f.sampleSize|Birds weighed|वजन केलेले पक्षी|तौले गए पक्षी
+f.uniformity|Uniformity %|समानता %|समानता %
+f.hatching|Hatching eggs|उबवणीची अंडी|हैचिंग अंडे
+f.broken|Broken eggs|फुटकी अंडी|टूटे अंडे
+f.dirty|Dirty eggs|घाण अंडी|गंदे अंडे
+f.reject|Rejected eggs|नाकारलेली अंडी|अस्वीकृत अंडे
+f.floor|Floor eggs|जमिनीवरची अंडी|ज़मीन के अंडे
+f.gradeLarge|Large eggs|मोठी अंडी|बड़े अंडे
+f.gradeMedium|Medium eggs|मध्यम अंडी|मध्यम अंडे
+f.gradeSmall|Small eggs|लहान अंडी|छोटे अंडे
+f.incubation|Incubation batch|उबवण बॅच|इनक्यूबेशन बैच
+f.setDate|Set on|सेट तारीख|सेट तारीख
+f.expectedHatchDate|Expected hatch date|अपेक्षित हॅच तारीख|अनुमानित हैच तारीख
+f.eggsSet|Eggs set|सेट केलेली अंडी|सेट किए अंडे
+f.fertility|Fertility %|फलन %|निषेचन %
+f.hatched|Chicks hatched|निघालेली पिल्ले|निकले चूजे
+f.goodChicks|Good chicks|चांगली पिल्ले|अच्छे चूजे
+f.weakChicks|Weak chicks|कमजोर पिल्ले|कमज़ोर चूजे
+f.rejectChicks|Rejected chicks|नाकारलेली पिल्ले|अस्वीकृत चूजे
+f.deadChicks|Dead chicks|मेलेली पिल्ले|मरे चूजे
+f.hatchOfSet|Hatch % of eggs set|सेट अंड्यांपैकी हॅच %|सेट अंडों में से हैच %
+f.hatchOfFertile|Hatch % of fertile eggs|फलित अंड्यांपैकी हॅच %|निषेचित अंडों में से हैच %
+f.checked|Eggs checked|तपासलेली अंडी|जांचे गए अंडे
+f.fertile|Fertile|फलित|निषेचित
+f.clear|Clear (not fertile)|रिकामी (अफलित)|खाली (अनिषेचित)
+f.deadEmbryos|Dead embryos|मृत भ्रूण|मृत भ्रूण
+f.removed|Eggs removed|काढलेली अंडी|हटाए गए अंडे
+f.unhatched|Did not hatch|न निघालेली|नहीं निकले
+f.hours|Hours|तास|घंटे
+f.overtimeHours|Overtime hours|जादा तास|ओवरटाइम घंटे
+f.correctionReason|Reason for change|बदलाचे कारण|बदलाव का कारण
+f.month|Month|महिना|महीना
+f.payableDays|Paid days|पगारी दिवस|वेतन के दिन
+f.basePay|Basic pay|मूळ पगार|मूल वेतन
+f.overtimePay|Overtime pay|जादा कामाचे पैसे|ओवरटाइम वेतन
+f.allowances|Allowances|भत्ते|भत्ते
+f.bonus|Bonus|बोनस|बोनस
+f.deductions|Deductions|कपात|कटौती
+f.advanceRecovery|Advance recovered|उचल वसुली|एडवांस वसूली
+f.netPay|To pay|देय पगार|देय वेतन
+f.paidAmount|Paid|दिलेले|चुकाया
+f.dueDate|Due date|शेवटची तारीख|नियत तारीख
+f.task|Task|काम|काम
+f.priority|Priority|प्राधान्य|प्राथमिकता
+f.completedAt|Completed on|पूर्ण तारीख|पूरा होने की तारीख
+f.invoiceNo|Bill number|बिल क्रमांक|बिल नंबर
+f.balance|Balance|बाकी|बाकी
+f.direction|In or out|आवक की जावक|आवक या जावक
+f.destination|Where to|कुठे|कहां
+f.receivedQty|Received|मिळाले|मिला
+f.rejectedQty|Rejected|नाकारले|लौटाया
+f.deadOnArrival|Dead on arrival|पोहोचताना मेलेले|पहुंचने पर मरे
+f.dispatchedAt|Left at|निघाली|निकली
+f.arrivedAt|Arrived at|पोहोचली|पहुंची
+f.customer|Customer|ग्राहक|ग्राहक
+f.customerId|Customer|ग्राहक|ग्राहक
+f.subtotal|Before tax|कराआधी|कर से पहले
+f.tax|Tax|कर|कर
+f.taxRate|Tax %|कर %|कर %
+f.total|Total|एकूण|कुल
+f.reason|Reason|कारण|कारण
+f.stage|Stage|अवस्था|अवस्था
+f.initialCount|Number of birds|पक्ष्यांची संख्या|पक्षियों की संख्या
+f.maleCount|Males|नर|नर
+f.femaleCount|Females|मादी|मादा
+f.purchaseCost|Total cost of birds|पक्ष्यांची एकूण किंमत|पक्षियों की कुल कीमत
+f.targetWeightG|Target sale weight (g)|विक्रीचे लक्ष्य वजन (ग्रॅम)|बिक्री का लक्ष्य वजन (ग्राम)
+f.temperatureC|Temperature °C|तापमान °C|तापमान °C
+f.tempMinC|Lowest temperature °C|किमान तापमान °C|न्यूनतम तापमान °C
+f.tempMaxC|Highest temperature °C|कमाल तापमान °C|अधिकतम तापमान °C
+f.humidityPct|Humidity %|आर्द्रता %|नमी %
+f.ammoniaPpm|Ammonia (ppm)|अमोनिया (ppm)|अमोनिया (ppm)
+f.litter|Litter condition|लिटरची स्थिती|लिटर की हालत
+f.health|Health observations|आरोग्य निरीक्षण|स्वास्थ्य अवलोकन
+f.remarks|Remarks|शेरा|टिप्पणी
+f.password|Password|पासवर्ड|पासवर्ड
+f.businessName|Farm or business name|फार्म किंवा व्यवसायाचे नाव|फार्म या व्यवसाय का नाम
+f.locationId|Store|गोदाम|गोदाम
+f.toLocationId|Move to|कुठे हलवायचे|कहां ले जाना है
+f.lotId|Lot|लॉट|लॉट
+f.counted|Counted quantity|मोजलेले प्रमाण|गिनी गई मात्रा
+f.orderDate|Order date|ऑर्डर तारीख|ऑर्डर तारीख
+f.expectedDate|Expected on|अपेक्षित तारीख|अनुमानित तारीख
+f.arrivalTempC|Temperature on arrival °C|पोहोचतानाचे तापमान °C|पहुंचने पर तापमान °C
+f.qualityOk|Quality is good|दर्जा चांगला आहे|गुणवत्ता अच्छी है
+f.manufacturerGuidance|What does the manufacturer say?|उत्पादक काय सांगतो?|निर्माता क्या कहता है?
+f.sourceBatchId|Parent flock|पालक कळप|पैरेंट झुंड
+f.collectionDate|Collected on|गोळा तारीख|इकट्ठा करने की तारीख
+f.receivedDate|Received on|मिळाल्याची तारीख|मिलने की तारीख
+f.received|Eggs received|मिळालेली अंडी|मिले अंडे
+f.damaged|Damaged eggs|खराब अंडी|खराब अंडे
+f.rejected|Rejected eggs|नाकारलेली अंडी|अस्वीकृत अंडे
+f.storageRoom|Storage room|साठवण खोली|भंडारण कमरा
+f.storageTempC|Storage temperature °C|साठवण तापमान °C|भंडारण तापमान °C
+f.storageHumidityPct|Storage humidity %|साठवण आर्द्रता %|भंडारण नमी %
+f.setterId|Setter|सेटर|सेटर
+f.hatcherId|Hatcher|हॅचर|हैचर
+f.eggLotId|Egg lot|अंडी लॉट|अंडा लॉट
+f.programme|Incubation programme|उबवण कार्यक्रम|इनक्यूबेशन कार्यक्रम
+f.programmeSource|Programme comes from|कार्यक्रमाचा स्रोत|कार्यक्रम का स्रोत
+f.operator|Operator|ऑपरेटर|ऑपरेटर
+f.turned|Eggs turned|अंडी फिरवली|अंडे घुमाए
+f.sampleWeightG|Average chick weight (g)|पिल्लाचे सरासरी वजन (ग्रॅम)|चूजे का औसत वजन (ग्राम)
+f.quality|Quality|दर्जा|गुणवत्ता
+f.vaccination|Vaccination done|केलेले लसीकरण|किया गया टीकाकरण
+f.pricePer|Price for each|भाव कशावर|भाव किस पर
+f.paidNow|Paid now|आत्ता मिळालेले|अभी मिला
+f.method|Payment method|पैसे देण्याची पद्धत|भुगतान का तरीका
+f.reference|Reference|संदर्भ|संदर्भ
+f.description|Description|वर्णन|विवरण
+f.saleId|Sale|विक्री|बिक्री
+f.chickBatchId|Chick batch|पिल्लांची बॅच|चूजा बैच
+f.boxes|Boxes|बॉक्स|डिब्बे
+f.plannedDispatch|Planned departure|नियोजित निघणे|तय निकलने की तारीख
+f.plannedArrival|Planned arrival|नियोजित पोहोचणे|तय पहुंचने की तारीख
+f.transportCost|Transport cost|वाहतूक खर्च|परिवहन खर्च
+f.sourcePlace|From where|कुठून|कहां से
+f.contactPhone|Contact phone|संपर्क फोन|संपर्क फोन
+f.receiverName|Received by|कोणी घेतले|किसने लिया
+f.deliveredQty|Delivered|दिले|दिया
+f.role|Role|भूमिका|भूमिका
+f.checklist|Checklist|तपासणी यादी|जांच सूची
+f.objective|Purpose|उद्देश|उद्देश्य
+f.body|Steps, one per line|पायऱ्या, एका ओळीत एक|चरण, एक लाइन में एक
+f.locale|Language|भाषा|भाषा
+f.currency|Currency|चलन|मुद्रा
+f.timezone|Time zone|वेळ क्षेत्र|समय क्षेत्र
+f.invoicePrefix|Invoice prefix|बिल उपसर्ग|बिल उपसर्ग
+f.defaultTaxRate|Default tax %|नेहमीचा कर %|सामान्य कर %
+f.maxAdvanceRecoveryPct|Most of a salary taken for advance %|उचलीसाठी जास्तीत जास्त कपात %|एडवांस के लिए अधिकतम कटौती %
+# Master data pages
+r.business-units|Business units|व्यवसाय विभाग|व्यवसाय इकाइयां
+r.farms|Farms|फार्म|फार्म
+r.sheds|Sheds|शेड|शेड
+r.equipment|Equipment|उपकरणे|उपकरण
+r.care-logs|Cleaning and biosecurity|स्वच्छता आणि जैवसुरक्षा|सफाई और जैव सुरक्षा
+r.alert-thresholds|Alert limits|सूचना मर्यादा|चेतावनी सीमाएं
+r.categories|Bird types|पक्ष्यांचे प्रकार|पक्षी के प्रकार
+r.breeds|Breeds|जाती (ब्रीड)|नस्लें
+r.breed-targets|Breed manual targets|ब्रीड मॅन्युअल लक्ष्ये|ब्रीड मैनुअल लक्ष्य
+r.employees|Employees|कर्मचारी|कर्मचारी
+r.pay-rates|Pay rates|पगार दर|वेतन दर
+r.shifts|Shifts|पाळ्या|शिफ्ट
+r.shift-assignments|Shift plan|पाळी नियोजन|शिफ्ट योजना
+r.holidays|Holidays|सुट्ट्या|छुट्टियां
+r.advances|Salary advances|पगाराची उचल|वेतन एडवांस
+r.trainings|Training|प्रशिक्षण|प्रशिक्षण
+r.reminder-rules|My reminders|माझी स्मरणपत्रे|मेरे रिमाइंडर
+r.suppliers|Suppliers|पुरवठादार|सप्लायर
+r.products|Item list|वस्तूंची यादी|वस्तु सूची
+r.locations|Stores and refrigerators|गोदाम आणि फ्रिज|गोदाम और फ्रिज
+r.health-programmes|Health programme|आरोग्य कार्यक्रम|स्वास्थ्य कार्यक्रम
+r.health-observations|Health observations|आरोग्य निरीक्षणे|स्वास्थ्य अवलोकन
+r.hatcheries|Hatcheries|हॅचरी|हैचरी
+r.machines|Setters and hatchers|सेटर आणि हॅचर|सेटर और हैचर
+r.customers|Customers|ग्राहक|ग्राहक
+r.vehicles|Vehicles|गाड्या|गाड़ियां
+r.batches|Batches|बॅच|बैच
+# Reports
+rep.farm-performance|Farm performance|फार्म कामगिरी|फार्म प्रदर्शन
+rep.batch-performance|Batch performance|बॅच कामगिरी|बैच प्रदर्शन
+rep.mortality|Daily mortality|रोजची मरतूक|रोज़ की मृत्यु
+rep.weight-growth|Weight growth|वजन वाढ|वजन वृद्धि
+rep.fcr|Feed conversion (FCR)|खाद्य रूपांतर (FCR)|दाना रूपांतरण (FCR)
+rep.feed-consumption|Feed used|वापरलेले खाद्य|इस्तेमाल दाना
+rep.feed-stock|Feed stock|खाद्य साठा|दाना स्टॉक
+rep.vaccine-stock|Vaccine stock|लस साठा|टीका स्टॉक
+rep.vaccine-usage|Vaccines given|दिलेल्या लसी|दिए गए टीके
+rep.medicine-history|Medicine history|औषध इतिहास|दवा इतिहास
+rep.hatchery-performance|Hatchery performance|हॅचरी कामगिरी|हैचरी प्रदर्शन
+rep.fertility|Fertility|फलन|निषेचन
+rep.hatchability|Hatchability|हॅच प्रमाण|हैच प्रतिशत
+rep.eggs|Egg production|अंडी उत्पादन|अंडा उत्पादन
+rep.attendance|Attendance|हजेरी|हाज़िरी
+rep.payroll|Payroll|पगार|वेतन
+rep.task-completion|Task completion|कामांची पूर्तता|काम पूरा होना
+rep.purchases|Purchases|खरेदी|खरीद
+rep.deliveries|Deliveries|डिलिव्हरी|डिलीवरी
+rep.sales|Sales|विक्री|बिक्री
+rep.profit-loss|Profit and loss|नफा-तोटा|लाभ-हानि
+rep.stock-movement|Stock movement|साठ्याची हालचाल|स्टॉक की आवाजाही
+rep.biosecurity|Biosecurity|जैवसुरक्षा|जैव सुरक्षा
+rep.batch-closure|Closed batches|बंद बॅच|बंद बैच

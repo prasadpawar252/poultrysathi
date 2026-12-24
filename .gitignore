@@ -1,0 +1,12 @@
+node_modules
+dist
+.next
+.env
+*.tsbuildinfo
+packages/shared/messages
+test-results
+playwright-report
+/storage
+apps/api/storage
+.DS_Store
+next-env.d.ts

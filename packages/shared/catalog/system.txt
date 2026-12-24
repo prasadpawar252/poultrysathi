@@ -1,0 +1,287 @@
+# Error messages: say what happened and what to do
+err.ACCOUNT_EXISTS|This phone or email already has an account. Please log in.|या फोन किंवा ईमेलवर आधीच खाते आहे. कृपया लॉगिन करा.|इस फोन या ईमेल पर पहले से खाता है. कृपया लॉगिन करें.
+err.ACCOUNT_LOCKED|Too many wrong passwords. Try again after 15 minutes.|अनेकदा चुकीचा पासवर्ड. १५ मिनिटांनी पुन्हा प्रयत्न करा.|कई बार गलत पासवर्ड. 15 मिनट बाद फिर कोशिश करें.
+err.WRONG_LOGIN|The phone, email or password is not correct.|फोन, ईमेल किंवा पासवर्ड बरोबर नाही.|फोन, ईमेल या पासवर्ड सही नहीं है.
+err.WRONG_PASSWORD|The current password is not correct.|सध्याचा पासवर्ड बरोबर नाही.|मौजूदा पासवर्ड सही नहीं है.
+err.UNAUTHENTICATED|Please log in again.|कृपया पुन्हा लॉगिन करा.|कृपया फिर से लॉगिन करें.
+err.RESET_LINK_EXPIRED|This link has expired. Ask for a new one.|ही लिंक संपली आहे. नवीन लिंक मागवा.|यह लिंक खत्म हो गई है. नई लिंक मांगें.
+err.LAST_OWNER|A business must keep at least one owner.|व्यवसायात किमान एक मालक असायलाच हवा.|व्यवसाय में कम से कम एक मालिक होना चाहिए.
+err.FORBIDDEN|You do not have permission for this. Ask the farm owner.|तुम्हाला याची परवानगी नाही. फार्म मालकाला विचारा.|आपको इसकी अनुमति नहीं है. फार्म मालिक से पूछें.
+err.NOT_FOUND|This record was not found.|ही नोंद सापडली नाही.|यह रिकॉर्ड नहीं मिला.
+err.VALIDATION|Please check the marked boxes.|कृपया लाल खूण असलेल्या जागा तपासा.|कृपया लाल निशान वाली जगह जांचें.
+err.INVALID_VALUE|This value is not correct.|ही माहिती बरोबर नाही.|यह जानकारी सही नहीं है.
+err.REQUIRED|Please fill this in.|कृपया हे भरा.|कृपया इसे भरें.
+err.WHOLE_NUMBER|Use a whole number.|पूर्ण संख्या लिहा.|पूरी संख्या लिखें.
+err.TOO_SMALL|This number is too small.|ही संख्या खूप कमी आहे.|यह संख्या बहुत कम है.
+err.TOO_LARGE|This number is too large.|ही संख्या खूप जास्त आहे.|यह संख्या बहुत बड़ी है.
+err.TOO_LONG|This text is too long.|हा मजकूर खूप मोठा आहे.|यह लेख बहुत लंबा है.
+err.INVALID_DATE|Please check the date.|कृपया तारीख तपासा.|कृपया तारीख जांचें.
+err.INVALID_TIME|Please check the time.|कृपया वेळ तपासा.|कृपया समय जांचें.
+err.INVALID_PHONE|Please check the phone number.|कृपया फोन नंबर तपासा.|कृपया फोन नंबर जांचें.
+err.INVALID_EMAIL|Please check the email.|कृपया ईमेल तपासा.|कृपया ईमेल जांचें.
+err.PHONE_OR_EMAIL|Enter a phone number or an email.|फोन नंबर किंवा ईमेल लिहा.|फोन नंबर या ईमेल लिखें.
+err.PASSWORD_TOO_SHORT|Use at least 8 letters or numbers.|किमान ८ अक्षरे किंवा अंक वापरा.|कम से कम 8 अक्षर या अंक लिखें.
+err.FUTURE_DATE|This date has not come yet.|ही तारीख अजून आलेली नाही.|यह तारीख अभी आई नहीं है.
+err.BEFORE_PLACEMENT|The birds were not on the farm on this date.|या तारखेला पक्षी फार्मवर नव्हते.|इस तारीख को पक्षी फार्म पर नहीं थे.
+err.PLACED_BEFORE_HATCH|Birds cannot be placed before they hatch.|जन्माआधी पक्षी सोडता येत नाहीत.|जन्म से पहले पक्षी नहीं छोड़े जा सकते.
+err.DUPLICATE|This already exists.|हे आधीच आहे.|यह पहले से मौजूद है.
+err.INVALID_REFERENCE|The selected item was not found.|निवडलेली नोंद सापडली नाही.|चुना हुआ रिकॉर्ड नहीं मिला.
+err.DIFFERENT_FARM|These belong to different farms.|या नोंदी वेगवेगळ्या फार्मच्या आहेत.|ये अलग-अलग फार्म के हैं.
+err.NOT_ENOUGH_BIRDS|There are not that many birds.|एवढे पक्षी नाहीत.|इतने पक्षी नहीं हैं.
+err.NOT_ENOUGH_STOCK|There is not enough stock.|पुरेसा साठा नाही.|पर्याप्त स्टॉक नहीं है.
+err.NOT_ENOUGH_EGGS|There are not that many eggs.|एवढी अंडी नाहीत.|इतने अंडे नहीं हैं.
+err.NOT_ENOUGH_CHICKS|There are not that many chicks.|एवढी पिल्ले नाहीत.|इतने चूजे नहीं हैं.
+err.NOT_ENOUGH_LEAVE|Not enough leave days remain.|पुरेशी रजा शिल्लक नाही.|पर्याप्त छुट्टी नहीं बची है.
+err.NOT_ENOUGH_BALANCE|This would make a balance less than zero.|यामुळे शिल्लक शून्यापेक्षा कमी होईल.|इससे शेष शून्य से कम हो जाएगा.
+err.STOCK_ON_HOLD|This stock is on hold. The veterinarian must check it first.|हा साठा थांबवला आहे. आधी पशुवैद्यांनी तपासायला हवा.|यह स्टॉक रोका गया है. पहले पशु चिकित्सक जांचें.
+err.STOCK_EXPIRED|This stock has expired. Do not use it.|या साठ्याची मुदत संपली आहे. वापरू नका.|यह स्टॉक एक्सपायर हो गया है. इस्तेमाल न करें.
+err.LOT_REQUIRED|Enter the lot number from the bag or box.|पोत्यावरील किंवा बॉक्सवरील लॉट नंबर लिहा.|बोरी या डिब्बे का लॉट नंबर लिखें.
+err.EXPIRY_REQUIRED|Enter the expiry date from the label.|लेबलवरील मुदत तारीख लिहा.|लेबल की एक्सपायरी तारीख लिखें.
+err.LOT_EXPIRY_MISMATCH|This lot was saved earlier with another expiry date.|हा लॉट आधी वेगळ्या मुदत तारखेने नोंदवला आहे.|यह लॉट पहले दूसरी एक्सपायरी तारीख से दर्ज है.
+err.USE_HEALTH_RECORD|Record vaccines and medicines on the Health page.|लस आणि औषध आरोग्य पानावर नोंदवा.|टीका और दवा स्वास्थ्य पेज पर दर्ज करें.
+err.SAME_LOCATION|Choose a different store.|वेगळे गोदाम निवडा.|दूसरा गोदाम चुनें.
+err.SAME_SHED|The birds are already in this shed.|पक्षी आधीच या शेडमध्ये आहेत.|पक्षी पहले से इस शेड में हैं.
+err.SHED_OVER_CAPACITY|This shed would hold more birds than its limit.|शेडमध्ये क्षमतेपेक्षा जास्त पक्षी होतील.|शेड में क्षमता से ज़्यादा पक्षी हो जाएंगे.
+err.BATCH_NOT_ACTIVE|This batch is not active.|ही बॅच चालू नाही.|यह बैच चालू नहीं है.
+err.BIRDS_REMAIN|Birds are still in this batch. Sell or move them first.|या बॅचमध्ये अजून पक्षी आहेत. आधी विका किंवा हलवा.|इस बैच में अभी पक्षी हैं. पहले बेचें या भेजें.
+err.STATUS_NOT_ALLOWED|This step is not possible now.|हा टप्पा आत्ता शक्य नाही.|यह कदम अभी संभव नहीं है.
+err.MALE_FEMALE_REQUIRED|Enter males and females separately.|नर आणि मादी वेगळे लिहा.|नर और मादा अलग लिखें.
+err.MALE_FEMALE_TOTAL|Males and females do not add up to the total.|नर आणि मादीची बेरीज एकूण संख्येशी जुळत नाही.|नर और मादा का जोड़ कुल से नहीं मिलता.
+err.MALE_HAS_NO_EGG_COLOUR|Male birds do not lay eggs, so there is no egg colour.|नर पक्षी अंडी देत नाहीत, म्हणून अंड्याचा रंग नसतो.|नर पक्षी अंडे नहीं देते, इसलिए अंडे का रंग नहीं होता.
+err.COCKEREL_MUST_BE_MALE|Cockerels are male birds.|कॉकरेल म्हणजे नर पक्षी.|कॉकरेल नर पक्षी होते हैं.
+err.PULLET_MUST_BE_FEMALE|Pullets are female birds.|पुलेट म्हणजे मादी पक्षी.|पुलेट मादा पक्षी होती हैं.
+err.SAMPLE_SIZE_REQUIRED|How many birds did you weigh?|किती पक्ष्यांचे वजन केले?|कितने पक्षी तौले?
+err.NO_EGGS_FOR_THIS_FLOCK|This batch does not lay eggs.|ही बॅच अंडी देत नाही.|यह बैच अंडे नहीं देता.
+err.EGG_TOTAL_MISMATCH|The egg numbers do not add up.|अंड्यांची बेरीज जुळत नाही.|अंडों का जोड़ नहीं मिलता.
+err.EGGS_ALREADY_USED|These eggs were already sold or sent.|ही अंडी आधीच विकली किंवा पाठवली आहेत.|ये अंडे पहले ही बिक या भेजे जा चुके हैं.
+err.RECORD_EXISTS|There is already a record for this day.|या दिवसाची नोंद आधीच आहे.|इस दिन का रिकॉर्ड पहले से है.
+err.CHANGED_BY_SOMEONE|Someone changed this record. Please look at it again.|कोणीतरी ही नोंद बदलली आहे. कृपया पुन्हा पाहा.|किसी ने यह रिकॉर्ड बदला है. कृपया फिर देखें.
+err.REASON_REQUIRED|Please write the reason.|कृपया कारण लिहा.|कृपया कारण लिखें.
+err.PAYROLL_LOCKED|Salary for this month is already approved.|या महिन्याचा पगार आधीच मंजूर आहे.|इस महीने का वेतन पहले ही मंज़ूर है.
+err.NOT_AN_EMPLOYEE|Your login is not linked to an employee. Ask the owner.|तुमचे लॉगिन कर्मचाऱ्याशी जोडलेले नाही. मालकाला सांगा.|आपका लॉगिन कर्मचारी से जुड़ा नहीं है. मालिक से कहें.
+err.ALREADY_CHECKED_IN|You are already marked in today.|आजची तुमची हजेरी आधीच झाली आहे.|आज आपकी हाज़िरी पहले ही लग चुकी है.
+err.CHECK_IN_FIRST|Mark yourself in first.|आधी आल्याची नोंद करा.|पहले आने की हाज़िरी लगाएं.
+err.LEAVE_OVERLAP|There is already leave on these days.|या दिवसांची रजा आधीच आहे.|इन दिनों की छुट्टी पहले से है.
+err.ALREADY_DECIDED|This is already decided.|यावर आधीच निर्णय झाला आहे.|इस पर फैसला हो चुका है.
+err.RECALCULATE_FIRST|The advance changed. Calculate the salary again.|उचल बदलली आहे. पगार पुन्हा मोजा.|एडवांस बदल गया है. वेतन फिर से गिनें.
+err.OVER_PAYMENT|This is more than the amount due.|ही रक्कम बाकीपेक्षा जास्त आहे.|यह राशि बाकी से ज़्यादा है.
+err.ORDER_NOT_APPROVED|This order is not approved yet.|ही ऑर्डर अजून मंजूर नाही.|यह ऑर्डर अभी मंज़ूर नहीं है.
+err.REJECTED_MORE_THAN_RECEIVED|Rejected cannot be more than received.|नाकारलेले मिळालेल्यापेक्षा जास्त असू शकत नाही.|लौटाया हुआ मिले हुए से ज़्यादा नहीं हो सकता.
+err.MORE_THAN_ORDERED|This is more than what was ordered.|हे ऑर्डरपेक्षा जास्त आहे.|यह ऑर्डर से ज़्यादा है.
+err.PROTOCOL_NOT_AUTHORIZED|A veterinarian must authorize this first.|आधी पशुवैद्यांनी याला मंजुरी द्यायला हवी.|पहले पशु चिकित्सक को इसे मंज़ूर करना होगा.
+err.WRONG_PRODUCT|This item does not match the programme.|ही वस्तू कार्यक्रमाशी जुळत नाही.|यह वस्तु कार्यक्रम से मेल नहीं खाती.
+err.ALREADY_RECORDED|This is already recorded for this batch.|या बॅचसाठी ही नोंद आधीच आहे.|इस बैच के लिए यह पहले से दर्ज है.
+err.ONE_EGG_SOURCE|Choose a parent flock or a supplier.|पालक कळप किंवा पुरवठादार निवडा.|पैरेंट झुंड या सप्लायर चुनें.
+err.NOT_A_BREEDER_FLOCK|This batch does not give hatching eggs.|ही बॅच उबवणीची अंडी देत नाही.|यह बैच हैचिंग अंडे नहीं देता.
+err.WRONG_MACHINE|This machine cannot be used here.|हे मशीन येथे वापरता येत नाही.|यह मशीन यहां इस्तेमाल नहीं हो सकती.
+err.MACHINE_NOT_WORKING|This machine is not working.|हे मशीन चालू नाही.|यह मशीन चालू नहीं है.
+err.MACHINE_FULL|The machine does not have enough space.|मशीनमध्ये पुरेशी जागा नाही.|मशीन में पर्याप्त जगह नहीं है.
+err.WRONG_HATCHERY|These eggs are in another hatchery.|ही अंडी दुसऱ्या हॅचरीत आहेत.|ये अंडे दूसरी हैचरी में हैं.
+err.MORE_THAN_EGGS_SET|This is more than the eggs in the machine.|ही संख्या मशीनमधील अंड्यांपेक्षा जास्त आहे.|यह मशीन के अंडों से ज़्यादा है.
+err.HATCH_TOTAL_MISMATCH|Chicks and unhatched eggs must equal the eggs moved to the hatcher.|पिल्ले आणि न निघालेली अंडी यांची बेरीज हॅचरमधील अंड्यांएवढी हवी.|चूजे और न निकले अंडे मिलाकर हैचर के अंडों के बराबर होने चाहिए.
+err.BATCH_REQUIRED|Choose the batch.|बॅच निवडा.|बैच चुनें.
+err.CHICK_BATCH_REQUIRED|Choose the chick batch.|पिल्लांची बॅच निवडा.|चूजा बैच चुनें.
+err.WEIGHT_REQUIRED|Enter the weight in kg.|वजन किलोमध्ये लिहा.|वजन किलो में लिखें.
+err.WITHDRAWAL_PERIOD|Do not sell yet. Medicine was given and the waiting period is not over.|अजून विकू नका. औषध दिले आहे आणि प्रतीक्षा काळ संपलेला नाही.|अभी न बेचें. दवा दी गई है और रोक अवधि खत्म नहीं हुई है.
+err.SALE_HAS_PAYMENTS|Money was already received for this sale.|या विक्रीचे पैसे आधीच मिळाले आहेत.|इस बिक्री का पैसा पहले ही मिल चुका है.
+err.ALREADY_DISPATCHED|The goods have already left.|माल आधीच निघाला आहे.|माल पहले ही निकल चुका है.
+err.REVERSE_SOURCE_DOCUMENT|Cancel this from its own page.|हे त्याच्या मूळ पानावरून रद्द करा.|इसे उसके मूल पेज से रद्द करें.
+err.PROOF_REQUIRED|Record the delivery proof to finish.|पूर्ण करण्यासाठी डिलिव्हरीचा पुरावा नोंदवा.|पूरा करने के लिए डिलीवरी का सबूत दर्ज करें.
+err.VEHICLE_REQUIRED|Choose the vehicle.|गाडी निवडा.|गाड़ी चुनें.
+err.BOXES_REQUIRED|Enter the number of boxes.|बॉक्सची संख्या लिहा.|डिब्बों की संख्या लिखें.
+err.MORE_THAN_DISPATCHED|This is more than what was sent.|हे पाठवलेल्यापेक्षा जास्त आहे.|यह भेजे हुए से ज़्यादा है.
+err.TOO_MANY_REQUESTS|Too many tries. Wait one minute.|खूप वेळा प्रयत्न झाले. एक मिनिट थांबा.|बहुत बार कोशिश हुई. एक मिनट रुकें.
+err.CLIENT_ID_REUSED|This entry was already used.|ही नोंद आधीच वापरली आहे.|यह प्रविष्टि पहले इस्तेमाल हो चुकी है.
+err.FARM_LOCATION_MISSING|Add the farm location first to see weather.|हवामानासाठी आधी फार्मचे ठिकाण जोडा.|मौसम के लिए पहले फार्म की जगह जोड़ें.
+err.WEATHER_UNAVAILABLE|Weather is not available now.|हवामान आत्ता उपलब्ध नाही.|मौसम अभी उपलब्ध नहीं है.
+err.FILE_REQUIRED|Choose a file.|फाइल निवडा.|फ़ाइल चुनें.
+err.FILE_TYPE|Only photos and PDF files are allowed.|फक्त फोटो आणि PDF चालतात.|सिर्फ फोटो और PDF चलते हैं.
+err.FILE_TOO_LARGE|The file is larger than 8 MB.|फाइल ८ MB पेक्षा मोठी आहे.|फ़ाइल 8 MB से बड़ी है.
+err.BAD_REQUEST|This could not be understood. Try again.|हे समजले नाही. पुन्हा प्रयत्न करा.|यह समझ नहीं आया. फिर कोशिश करें.
+err.SERVER_ERROR|Something went wrong. Your entry is not saved. Try again.|काहीतरी चुकले. तुमची नोंद सेव्ह झाली नाही. पुन्हा प्रयत्न करा.|कुछ गलत हुआ. आपकी प्रविष्टि सेव नहीं हुई. फिर कोशिश करें.
+err.OFFLINE|No internet. Connect and try again.|इंटरनेट नाही. जोडून पुन्हा प्रयत्न करा.|इंटरनेट नहीं है. जोड़कर फिर कोशिश करें.
+# Notifications
+n.healthAlert|Birds may be sick: {signs}. Call the veterinarian.|पक्षी आजारी असू शकतात: {signs}. पशुवैद्यांना बोलवा.|पक्षी बीमार हो सकते हैं: {signs}. पशु चिकित्सक को बुलाएं.
+n.highMortality|{count} birds died in {batch} ({pct}%). This is above your limit.|{batch} मध्ये {count} पक्षी मेले ({pct}%). हे तुमच्या मर्यादेपेक्षा जास्त आहे.|{batch} में {count} पक्षी मरे ({pct}%). यह आपकी सीमा से ज़्यादा है.
+n.leaveRequest|{name} asks for {days} days of leave.|{name} यांनी {days} दिवसांची रजा मागितली आहे.|{name} ने {days} दिन की छुट्टी मांगी है.
+n.leaveApproved|Your leave is approved.|तुमची रजा मंजूर झाली.|आपकी छुट्टी मंज़ूर हो गई.
+n.leaveRejected|Your leave is not approved.|तुमची रजा मंजूर झाली नाही.|आपकी छुट्टी मंज़ूर नहीं हुई.
+n.taskAssigned|New work for you: {task}|तुमच्यासाठी नवीन काम: {task}|आपके लिए नया काम: {task}
+n.stockOnHold|{product} (lot {lot}) is on hold. Do not use it until the veterinarian decides.|{product} (लॉट {lot}) थांबवले आहे. पशुवैद्य निर्णय देईपर्यंत वापरू नका.|{product} (लॉट {lot}) रोका गया है. पशु चिकित्सक के फैसले तक इस्तेमाल न करें.
+n.deliveryDelayed|Delivery {code} is delayed.|डिलिव्हरी {code} ला उशीर होत आहे.|डिलीवरी {code} में देरी हो रही है.
+n.vaccineMissing|{name} is due for {batch}, but there is no usable stock.|{batch} साठी {name} ची वेळ आली आहे, पण वापरण्यायोग्य साठा नाही.|{batch} के लिए {name} का समय है, पर उपयोगी स्टॉक नहीं है.
+n.insuranceExpiry|Insurance of {vehicle} ends on {date}.|{vehicle} चा विमा {date} ला संपतो.|{vehicle} का बीमा {date} को खत्म होगा.
+n.permitExpiry|Permit of {vehicle} ends on {date}.|{vehicle} चा परवाना {date} ला संपतो.|{vehicle} का परमिट {date} को खत्म होगा.
+n.expired|{product} (lot {lot}) expired on {date}. Remove it.|{product} (लॉट {lot}) ची मुदत {date} ला संपली. काढून टाका.|{product} (लॉट {lot}) {date} को एक्सपायर हो गया. हटा दें.
+n.expiring|{product} (lot {lot}) will expire on {date}.|{product} (लॉट {lot}) ची मुदत {date} ला संपेल.|{product} (लॉट {lot}) {date} को एक्सपायर होगा.
+n.lowStock|{product} is low: {quantity} left.|{product} कमी आहे: {quantity} शिल्लक.|{product} कम है: {quantity} बचा है.
+n.overdue|{count} tasks are overdue.|{count} कामे थकीत आहेत.|{count} काम बकाया हैं.
+n.hotDay|Hot day: {max}°C outside, your limit is {limit}°C. Check water and fans.|आज उष्णता: बाहेर {max}°C, तुमची मर्यादा {limit}°C. पाणी आणि पंखे तपासा.|आज गर्मी: बाहर {max}°C, आपकी सीमा {limit}°C. पानी और पंखे जांचें.
+n.shedReading|{shed}: reading {value} is outside your limit.|{shed}: रीडिंग {value} मर्यादेबाहेर आहे.|{shed}: रीडिंग {value} सीमा से बाहर है.
+# Problems on the home screen
+p.noRecordToday|{batch}: today is not recorded yet|{batch}: आजची नोंद बाकी आहे|{batch}: आज का रिकॉर्ड बाकी है
+p.overdue|{count} tasks are overdue|{count} कामे थकीत आहेत|{count} काम बकाया हैं
+p.onHold|{product} is on hold. Do not use it.|{product} थांबवले आहे. वापरू नका.|{product} रोका गया है. इस्तेमाल न करें.
+p.expired|{product} has expired|{product} ची मुदत संपली आहे|{product} एक्सपायर हो गया है
+p.low|{product} is low: {quantity} left|{product} कमी आहे: {quantity} शिल्लक|{product} कम है: {quantity} बचा है
+p.expiring|{product} will expire within 30 days|{product} ची मुदत ३० दिवसांत संपेल|{product} 30 दिन में एक्सपायर होगा
+p.overCapacity|{shed} has {birds} birds, limit is {capacity}|{shed} मध्ये {birds} पक्षी, मर्यादा {capacity}|{shed} में {birds} पक्षी, सीमा {capacity}
+p.mortalityUp|{batch}: {today} birds died today, yesterday {yesterday}|{batch}: आज {today} पक्षी मेले, काल {yesterday}|{batch}: आज {today} पक्षी मरे, कल {yesterday}
+p.vet|{count} health cases need a veterinarian|{count} आरोग्य समस्यांसाठी पशुवैद्य हवे|{count} मामलों में पशु चिकित्सक चाहिए
+# Automatic work
+act.DAILY_RECORD|Fill today’s record|आजची नोंद भरा|आज का रिकॉर्ड भरें
+act.CHICK_PLACEMENT|Place the chicks|पिल्ले शेडमध्ये सोडा|चूजे शेड में छोड़ें
+act.BROODING_CHECK|Check warmth of chicks|पिल्लांची ऊब तपासा|चूजों की गर्मी जांचें
+act.WATER_CHECK|Check water lines|पाण्याच्या पाइप तपासा|पानी के पाइप जांचें
+act.WEIGHING|Weigh sample birds|नमुना पक्ष्यांचे वजन करा|नमूना पक्षी तौलें
+act.WEIGHING_MONTHLY|Weigh sample birds|नमुना पक्ष्यांचे वजन करा|नमूना पक्षी तौलें
+act.LITTER_CHECK|Check litter|लिटर तपासा|लिटर जांचें
+act.VENTILATION_CHECK|Check fans and air|पंखे आणि हवा तपासा|पंखे और हवा जांचें
+act.MORTALITY_REVIEW|Review deaths of the week|आठवड्याची मरतूक पाहा|हफ्ते की मृत्यु देखें
+act.FEED_STOCK_CHECK|Check feed stock|खाद्य साठा तपासा|दाना स्टॉक जांचें
+act.SHED_CLEANING|Clean the shed|शेड स्वच्छ करा|शेड साफ करें
+act.MARKET_PLANNING|Plan the sale|विक्रीचे नियोजन करा|बिक्री की योजना बनाएं
+act.UNIFORMITY_REVIEW|Check if birds are even in size|पक्षी समान आकाराचे आहेत का तपासा|पक्षी बराबर आकार के हैं या नहीं जांचें
+act.LAY_TRANSITION|Prepare for egg laying|अंडी देण्याची तयारी करा|अंडे देने की तैयारी करें
+act.EGG_COLLECTION|Collect eggs|अंडी गोळा करा|अंडे इकट्ठा करें
+act.EGG_QUALITY|Check egg quality|अंड्यांचा दर्जा तपासा|अंडों की गुणवत्ता जांचें
+act.MALE_FEMALE_REVIEW|Check males and females|नर-मादी प्रमाण तपासा|नर-मादा अनुपात जांचें
+act.FERTILITY_REVIEW|Review fertility|फलन प्रमाण पाहा|निषेचन प्रतिशत देखें
+act.HEALTH|{name}|{name}|{name}
+act.INCUBATION_READING|Read incubator temperature|इन्क्युबेटरचे तापमान नोंदवा|इनक्यूबेटर का तापमान दर्ज करें
+act.HATCH_DUE|Chicks are due. Record the hatch.|पिल्ले निघण्याची वेळ. हॅच नोंदवा.|चूजे निकलने का समय. हैच दर्ज करें.
+why.DAILY_RECORD|Daily records show problems early.|रोजच्या नोंदीमुळे समस्या लवकर कळते.|रोज़ के रिकॉर्ड से समस्या जल्दी पता चलती है.
+why.CHICK_PLACEMENT|Chicks need water and warmth at once.|पिल्लांना लगेच पाणी आणि ऊब हवी.|चूजों को तुरंत पानी और गर्मी चाहिए.
+why.BROODING_CHECK|Young chicks cannot keep themselves warm.|लहान पिल्ले स्वतः ऊब ठेवू शकत नाहीत.|छोटे चूजे खुद गर्म नहीं रह सकते.
+why.WATER_CHECK|Birds eat less when water is blocked.|पाणी बंद झाल्यास पक्षी कमी खातात.|पानी बंद हो तो पक्षी कम खाते हैं.
+why.WEIGHING|Weight shows if the birds are growing well.|वजनावरून वाढ नीट आहे का ते कळते.|वजन से पता चलता है कि बढ़त ठीक है या नहीं.
+why.WEIGHING_MONTHLY|Weight affects egg laying.|वजनाचा अंडी देण्यावर परिणाम होतो.|वजन का अंडे देने पर असर होता है.
+why.LITTER_CHECK|Wet litter causes gas and sick birds.|ओल्या लिटरमुळे वायू आणि आजार होतो.|गीले लिटर से गैस और बीमारी होती है.
+why.VENTILATION_CHECK|Birds need fresh air all day.|पक्ष्यांना दिवसभर ताजी हवा हवी.|पक्षियों को दिन भर ताज़ी हवा चाहिए.
+why.MORTALITY_REVIEW|A weekly look shows if deaths are rising.|आठवड्याला पाहिल्यास मरतूक वाढते का कळते.|हफ्ते में देखने से पता चलता है कि मृत्यु बढ़ रही है या नहीं.
+why.FEED_STOCK_CHECK|Feed must not run out.|खाद्य संपू नये.|दाना खत्म नहीं होना चाहिए.
+why.SHED_CLEANING|A clean shed keeps disease away.|स्वच्छ शेड रोग दूर ठेवते.|साफ शेड बीमारी दूर रखता है.
+why.MARKET_PLANNING|Good planning gets a better price.|चांगल्या नियोजनाने चांगला भाव मिळतो.|अच्छी योजना से बेहतर भाव मिलता है.
+why.UNIFORMITY_REVIEW|Even birds start laying together.|समान पक्षी एकत्र अंडी द्यायला लागतात.|बराबर पक्षी एक साथ अंडे देना शुरू करते हैं.
+why.LAY_TRANSITION|Birds near laying age need feed and light changes from your programme.|अंडी वयाजवळ कार्यक्रमाप्रमाणे खाद्य आणि उजेड बदलावा लागतो.|अंडे की उम्र के पास कार्यक्रम के अनुसार दाना और रोशनी बदलनी होती है.
+why.EGG_COLLECTION|Frequent collection means fewer broken eggs.|वारंवार गोळा केल्यास कमी अंडी फुटतात.|बार-बार उठाने से कम अंडे टूटते हैं.
+why.EGG_QUALITY|Shell problems show feed or health trouble.|कवचातील दोष खाद्य किंवा आरोग्याची समस्या दाखवतात.|छिलके की खराबी दाने या स्वास्थ्य की समस्या दिखाती है.
+why.MALE_FEMALE_REVIEW|The right number of males gives fertile eggs.|योग्य नर संख्येमुळे फलित अंडी मिळतात.|सही नर संख्या से निषेचित अंडे मिलते हैं.
+why.FERTILITY_REVIEW|Low fertility means fewer chicks.|कमी फलन म्हणजे कमी पिल्ले.|कम निषेचन मतलब कम चूजे.
+why.HEALTH|Authorized by your veterinarian: {source}|तुमच्या पशुवैद्यांनी मंजूर: {source}|आपके पशु चिकित्सक द्वारा मंज़ूर: {source}
+why.INCUBATION_READING|Eggs need steady temperature.|अंड्यांना स्थिर तापमान हवे.|अंडों को स्थिर तापमान चाहिए.
+why.HATCH_DUE|The expected hatch date has come.|अपेक्षित हॅच तारीख आली आहे.|अनुमानित हैच तारीख आ गई है.
+# Advisor
+ai.birds|You have {count} live birds.|तुमच्याकडे {count} जिवंत पक्षी आहेत.|आपके पास {count} जीवित पक्षी हैं.
+ai.birdsBatch|{batch} in {shed}: {count} birds.|{batch}, {shed}: {count} पक्षी.|{batch}, {shed}: {count} पक्षी.
+ai.tasksToday|{count} tasks remain today. {done} are done.|आज {count} कामे बाकी आहेत. {done} झाली.|आज {count} काम बाकी हैं. {done} हो गए.
+ai.task|{task} {batch}|{task} {batch}|{task} {batch}
+ai.overdue|Finish {count} overdue tasks first.|आधी {count} थकीत कामे पूर्ण करा.|पहले {count} बकाया काम पूरे करें.
+ai.overdueCount|{count} tasks are overdue.|{count} कामे थकीत आहेत.|{count} काम बकाया हैं.
+ai.people|{total} employees: {present} present, {absent} absent, {leave} on leave.|{total} कर्मचारी: {present} हजर, {absent} गैरहजर, {leave} रजेवर.|{total} कर्मचारी: {present} हाज़िर, {absent} गैरहाज़िर, {leave} छुट्टी पर.
+ai.personPending|{name} has {count} tasks to finish.|{name} यांची {count} कामे बाकी आहेत.|{name} के {count} काम बाकी हैं.
+ai.markAttendance|Mark attendance for {count} employees.|{count} कर्मचाऱ्यांची हजेरी लावा.|{count} कर्मचारियों की हाज़िरी लगाएं.
+ai.eggsToday|{count} eggs were collected today.|आज {count} अंडी गोळा झाली.|आज {count} अंडे इकट्ठे हुए.
+ai.henDay|{batch}: {pct}% of hens laid an egg on the last recorded day.|{batch}: शेवटच्या नोंदीच्या दिवशी {pct}% कोंबड्यांनी अंडी दिली.|{batch}: पिछले दर्ज दिन {pct}% मुर्गियों ने अंडे दिए.
+ai.benchHenDay|Your breed manual target is {value}% ({source}).|तुमच्या ब्रीड मॅन्युअलचे लक्ष्य {value}% आहे ({source}).|आपके ब्रीड मैनुअल का लक्ष्य {value}% है ({source}).
+ai.hatchOfSet|{pct}% of all eggs set gave chicks.|सेट केलेल्या अंड्यांपैकी {pct}% मधून पिल्ले निघाली.|सेट किए अंडों में से {pct}% से चूजे निकले.
+ai.hatchOfFertile|{pct}% of fertile eggs gave chicks.|फलित अंड्यांपैकी {pct}% मधून पिल्ले निघाली.|निषेचित अंडों में से {pct}% से चूजे निकले.
+ai.fertility|{pct}% of checked eggs were fertile.|तपासलेल्या अंड्यांपैकी {pct}% फलित होती.|जांचे गए अंडों में {pct}% निषेचित थे.
+ai.incubating|{count} batches are in the machines now.|आत्ता {count} बॅच मशीनमध्ये आहेत.|अभी {count} बैच मशीन में हैं.
+ai.feedStock|You have {kg} kg of usable feed.|तुमच्याकडे {kg} किलो वापरण्यायोग्य खाद्य आहे.|आपके पास {kg} किलो उपयोगी दाना है.
+ai.feedDays|At the present use it will last about {days} days.|सध्याच्या वापराने सुमारे {days} दिवस पुरेल.|अभी के इस्तेमाल से करीब {days} दिन चलेगा.
+ai.orderFeed|Order feed now. Only about {days} days remain.|आत्ताच खाद्य मागवा. फक्त सुमारे {days} दिवस पुरेल.|अभी दाना मंगाएं. सिर्फ करीब {days} दिन बचे हैं.
+ai.nothingExpiring|Nothing expires in the next 30 days.|पुढच्या ३० दिवसांत कशाचीही मुदत संपत नाही.|अगले 30 दिन में कुछ एक्सपायर नहीं होगा.
+ai.expiring|{product}, lot {lot}: {quantity} {unit}, expiry {date}.|{product}, लॉट {lot}: {quantity} {unit}, मुदत {date}.|{product}, लॉट {lot}: {quantity} {unit}, एक्सपायरी {date}.
+ai.useFirst|Use the earliest expiry first and remove expired stock.|आधी मुदत संपणारे आधी वापरा आणि मुदत संपलेले काढा.|पहले एक्सपायर होने वाला पहले इस्तेमाल करें और एक्सपायर हटाएं.
+ai.monthMoney|This month: income ₹{income}, expense ₹{expense}, profit ₹{profit}.|या महिन्यात: उत्पन्न ₹{income}, खर्च ₹{expense}, नफा ₹{profit}.|इस महीने: आमदनी ₹{income}, खर्च ₹{expense}, मुनाफा ₹{profit}.
+ai.batchMoney|{batch}: income ₹{income}, expense ₹{expense}, profit ₹{profit}.|{batch}: उत्पन्न ₹{income}, खर्च ₹{expense}, नफा ₹{profit}.|{batch}: आमदनी ₹{income}, खर्च ₹{expense}, मुनाफा ₹{profit}.
+ai.costPerKg|{batch}: each kg has cost ₹{value} so far.|{batch}: आतापर्यंत प्रति किलो खर्च ₹{value}.|{batch}: अब तक प्रति किलो खर्च ₹{value}.
+ai.noSalesYet|{batch} has no sales yet, so the profit is not final.|{batch} ची अजून विक्री नाही, म्हणून नफा अंतिम नाही.|{batch} की अभी बिक्री नहीं हुई, इसलिए मुनाफा अंतिम नहीं है.
+ai.noPrevious|There is no earlier batch of this type to compare.|तुलनेसाठी या प्रकारची आधीची बॅच नाही.|तुलना के लिए इस प्रकार का पुराना बैच नहीं है.
+ai.compareLine|{batch} (age {age} days): alive {livability}%, FCR {fcr}, weight {weight} g, profit ₹{profit}.|{batch} (वय {age} दिवस): जिवंत {livability}%, FCR {fcr}, वजन {weight} ग्रॅम, नफा ₹{profit}.|{batch} (उम्र {age} दिन): जीवित {livability}%, FCR {fcr}, वजन {weight} ग्राम, मुनाफा ₹{profit}.
+ai.compareAge|The batches may differ in age, so compare with care.|बॅचचे वय वेगळे असू शकते, म्हणून काळजीपूर्वक तुलना करा.|बैच की उम्र अलग हो सकती है, इसलिए ध्यान से तुलना करें.
+ai.batchNow|{batch}: {count} birds, {age} days old, week {week}.|{batch}: {count} पक्षी, वय {age} दिवस, आठवडा {week}.|{batch}: {count} पक्षी, उम्र {age} दिन, हफ्ता {week}.
+ai.deaths|{total} birds have died so far ({pct}%).|आतापर्यंत {total} पक्षी मेले ({pct}%).|अब तक {total} पक्षी मरे ({pct}%).
+ai.deathsUp|Deaths are rising: {now} a day now, {before} a day before.|मरतूक वाढत आहे: आता रोज {now}, आधी रोज {before}.|मृत्यु बढ़ रही है: अब रोज़ {now}, पहले रोज़ {before}.
+ai.deathsNotUp|Deaths are not rising: {now} a day now, {before} a day before.|मरतूक वाढत नाही: आता रोज {now}, आधी रोज {before}.|मृत्यु नहीं बढ़ रही: अब रोज़ {now}, पहले रोज़ {before}.
+ai.waterDown|Birds are drinking less: from {from} to {to} litres.|पक्षी कमी पाणी पीत आहेत: {from} वरून {to} लिटर.|पक्षी कम पानी पी रहे हैं: {from} से {to} लीटर.
+ai.deathsVet|Records cannot tell the cause. Call your veterinarian and show a few birds.|नोंदींवरून कारण कळत नाही. पशुवैद्यांना बोलवा आणि काही पक्षी दाखवा.|रिकॉर्ड से कारण पता नहीं चलता. पशु चिकित्सक को बुलाएं और कुछ पक्षी दिखाएं.
+ai.inspectShed|Check water, air, litter and warmth in the shed of {batch} now.|{batch} च्या शेडमधील पाणी, हवा, लिटर आणि ऊब आत्ता तपासा.|{batch} के शेड में पानी, हवा, लिटर और गर्मी अभी जांचें.
+ai.benchLivability|Your breed manual expects {value}% alive ({source}).|ब्रीड मॅन्युअलप्रमाणे {value}% जिवंत असावेत ({source}).|ब्रीड मैनुअल के अनुसार {value}% जीवित होने चाहिए ({source}).
+ai.weight|Average weight is {grams} g.|सरासरी वजन {grams} ग्रॅम आहे.|औसत वजन {grams} ग्राम है.
+ai.weightOk|This meets your breed manual target of {target} g ({source}).|हे ब्रीड मॅन्युअलच्या {target} ग्रॅम लक्ष्याएवढे आहे ({source}).|यह ब्रीड मैनुअल के {target} ग्राम लक्ष्य के बराबर है ({source}).
+ai.weightLow|This is below your breed manual target of {target} g ({source}).|हे ब्रीड मॅन्युअलच्या {target} ग्रॅम लक्ष्यापेक्षा कमी आहे ({source}).|यह ब्रीड मैनुअल के {target} ग्राम लक्ष्य से कम है ({source}).
+ai.noBreedTarget|Add the weight targets from your breed manual to compare.|तुलनेसाठी ब्रीड मॅन्युअलमधील वजन लक्ष्ये भरा.|तुलना के लिए ब्रीड मैनुअल के वजन लक्ष्य भरें.
+ai.gain|Birds gain about {grams} g a day.|पक्षी रोज सुमारे {grams} ग्रॅम वाढतात.|पक्षी रोज़ करीब {grams} ग्राम बढ़ते हैं.
+ai.fcr|FCR is {value}. A lower number is better.|FCR {value} आहे. कमी संख्या चांगली.|FCR {value} है. कम संख्या बेहतर है.
+ai.fcrPartial|FCR is about {value}, but some records are missing.|FCR सुमारे {value}, पण काही नोंदी नाहीत.|FCR करीब {value}, पर कुछ रिकॉर्ड नहीं हैं.
+ai.feedDaysMissing|Feed is not recorded for {count} days.|{count} दिवसांची खाद्य नोंद नाही.|{count} दिन का दाना दर्ज नहीं है.
+ai.noBatches|There is no active batch yet. Add your birds first.|अजून चालू बॅच नाही. आधी पक्षी जोडा.|अभी कोई चालू बैच नहीं है. पहले पक्षी जोड़ें.
+ai.noMedicine|I cannot suggest medicine or dose. Please call your veterinarian.|मी औषध किंवा डोस सांगू शकत नाही. कृपया पशुवैद्यांना बोलवा.|मैं दवा या खुराक नहीं बता सकता. कृपया पशु चिकित्सक को बुलाएं.
+ai.healthDue|Approved programme: {name} for {batch} on {date}.|मंजूर कार्यक्रम: {batch} साठी {name}, {date}.|मंज़ूर कार्यक्रम: {batch} के लिए {name}, {date}.
+ai.source|Read more: {title} ({source})|अधिक वाचा: {title} ({source})|और पढ़ें: {title} ({source})
+miss.eggs|Egg count is missing. Record eggs.|अंड्यांची नोंद नाही. अंडी नोंदवा.|अंडों का रिकॉर्ड नहीं है. अंडे दर्ज करें.
+miss.hens|Number of hens is missing.|कोंबड्यांची संख्या नाही.|मुर्गियों की संख्या नहीं है.
+miss.hensHoused|Number of hens at the start of laying is missing.|अंडी सुरू होतानाची कोंबड्यांची संख्या नाही.|अंडे शुरू होते समय की संख्या नहीं है.
+miss.averageWeight|Weight is missing. Weigh some birds.|वजनाची नोंद नाही. काही पक्ष्यांचे वजन करा.|वजन दर्ज नहीं है. कुछ पक्षी तौलें.
+miss.feedKg|Feed is not recorded.|खाद्याची नोंद नाही.|दाना दर्ज नहीं है.
+miss.feedDays|Feed is missing for some days.|काही दिवसांची खाद्य नोंद नाही.|कुछ दिन का दाना दर्ज नहीं है.
+miss.feedUse|Record daily feed to know how long it will last.|किती दिवस पुरेल ते कळण्यासाठी रोजचे खाद्य नोंदवा.|कितने दिन चलेगा जानने के लिए रोज़ का दाना दर्ज करें.
+miss.fourDays|At least 4 days of records are needed to see a change.|बदल कळण्यासाठी किमान ४ दिवसांच्या नोंदी हव्या.|बदलाव जानने के लिए कम से कम 4 दिन के रिकॉर्ड चाहिए.
+miss.twoWeighings|Weigh the birds at least twice.|किमान दोनदा वजन करा.|कम से कम दो बार तौलें.
+miss.thirtyWeights|Enter weights of at least 30 birds.|किमान ३० पक्ष्यांचे वजन भरा.|कम से कम 30 पक्षियों का वजन भरें.
+miss.waterL|Water is not recorded.|पाण्याची नोंद नाही.|पानी दर्ज नहीं है.
+miss.mortality|Deaths are not recorded.|मरतुकीची नोंद नाही.|मृत्यु दर्ज नहीं है.
+miss.openingBirds|Morning bird count is missing.|सकाळची पक्षी संख्या नाही.|सुबह की पक्षी संख्या नहीं है.
+miss.birdsPlaced|Birds are not placed yet.|पक्षी अजून सोडलेले नाहीत.|पक्षी अभी छोड़े नहीं गए.
+miss.liveBirds|There are no live birds.|जिवंत पक्षी नाहीत.|जीवित पक्षी नहीं हैं.
+miss.weightGain|There is no weight gain yet.|अजून वजन वाढ नाही.|अभी वजन नहीं बढ़ा है.
+miss.females|There are no females.|मादी नाहीत.|मादा नहीं हैं.
+miss.fertileEggs|Fertile eggs are not recorded. Candle the eggs.|फलित अंड्यांची नोंद नाही. अंडी तपासा.|निषेचित अंडे दर्ज नहीं हैं. अंडे जांचें.
+miss.eggsChecked|Eggs are not candled yet.|अंडी अजून तपासली नाहीत.|अंडे अभी जांचे नहीं गए.
+miss.chicksHatched|No hatch is recorded yet.|अजून हॅचची नोंद नाही.|अभी हैच दर्ज नहीं है.
+miss.eggsSet|No eggs are set yet.|अजून अंडी सेट केली नाहीत.|अभी अंडे सेट नहीं किए गए.
+miss.cost|Cost is not recorded.|खर्चाची नोंद नाही.|खर्च दर्ज नहीं है.
+miss.kg|Weight in kg is not known yet.|वजन किलोमध्ये अजून माहीत नाही.|वजन किलो में अभी पता नहीं है.
+miss.birds|Bird count is missing.|पक्षी संख्या नाही.|पक्षी संख्या नहीं है.
+miss.stock|Stock is not recorded.|साठ्याची नोंद नाही.|स्टॉक दर्ज नहीं है.
+miss.weights|Weights are missing.|वजने नाहीत.|वजन नहीं हैं.
+# Guide vocabulary
+g.BROOM|Broom|झाडू|झाड़ू
+g.DISINFECTANT|Disinfectant|जंतुनाशक|कीटाणुनाशक
+g.LITTER|Fresh litter|ताजे लिटर|ताज़ा लिटर
+g.HEATER|Heater|हीटर|हीटर
+g.WEIGHING_SCALE|Weighing scale|वजन काटा|तराज़ू
+g.RECORD_BOOK|This app|हे अॅप|यह ऐप
+g.WATER|Clean water|स्वच्छ पाणी|साफ पानी
+g.FEED|Feed|खाद्य|दाना
+g.TORCH|Torch|टॉर्च|टॉर्च
+g.PALLET|Wooden pallet|लाकडी फळी|लकड़ी का पटरा
+g.BUCKET|Bucket|बादली|बाल्टी
+g.BRUSH|Brush|ब्रश|ब्रश
+g.GLOVES_ITEM|Gloves|हातमोजे|दस्ताने
+g.CATCH_FRAME|Catching frame|पक्षी पकडण्याची जाळी|पक्षी पकड़ने का जाल
+g.EGG_TRAYS|Egg trays|अंडी ट्रे|अंडा ट्रे
+g.THERMOMETER|Thermometer|थर्मामीटर|थर्मामीटर
+g.ICE_BOX|Ice box|आइस बॉक्स|आइस बॉक्स
+g.BOOTS|Farm boots|फार्मचे बूट|फार्म के जूते
+g.CHICK_BOXES|Chick boxes|पिल्लांचे बॉक्स|चूजा डिब्बे
+g.CRATES|Crates|क्रेट|क्रेट
+g.CAMERA|Phone camera|फोन कॅमेरा|फोन कैमरा
+g.s_MASK|Wear a mask against dust.|धुळीसाठी मास्क लावा.|धूल से बचने के लिए मास्क लगाएं.
+g.s_GLOVES|Wear gloves.|हातमोजे घाला.|दस्ताने पहनें.
+g.s_FOOTBATH|Step in the footbath before and after.|आधी आणि नंतर फूटबाथमध्ये पाय बुडवा.|पहले और बाद में फुटबाथ में पैर डुबोएं.
+g.s_HANDWASH|Wash your hands with soap before and after.|आधी आणि नंतर साबणाने हात धुवा.|पहले और बाद में साबुन से हाथ धोएं.
+g.s_LIFTING|Bend your knees when lifting. Ask for help with heavy loads.|उचलताना गुडघे वाकवा. जड वजनासाठी मदत घ्या.|उठाते समय घुटने मोड़ें. भारी वजन में मदद लें.
+g.s_GENTLE|Handle gently.|हळुवार हाताळा.|धीरे से संभालें.
+g.s_CHEMICAL|Never mix chemicals. Read the label.|रसायने कधीही एकत्र करू नका. लेबल वाचा.|रसायन कभी न मिलाएं. लेबल पढ़ें.
+g.x_VET|If birds look sick or many die, stop and call the veterinarian.|पक्षी आजारी दिसले किंवा जास्त मेले तर थांबा आणि पशुवैद्यांना बोलवा.|पक्षी बीमार दिखें या ज़्यादा मरें तो रुकें और पशु चिकित्सक को बुलाएं.
+g.x_MANAGER|If something is wrong or missing, tell the manager at once.|काही चुकले किंवा कमी असेल तर लगेच व्यवस्थापकाला सांगा.|कुछ गलत या कम हो तो तुरंत मैनेजर को बताएं.
+g.a_BIRDS|Birds|पक्षी|पक्षी
+g.a_FEED|Feed and water|खाद्य आणि पाणी|दाना और पानी
+g.a_EGGS|Eggs|अंडी|अंडे
+g.a_HEALTH|Vaccines|लस|टीका
+g.a_HATCHERY|Hatchery|हॅचरी|हैचरी
+g.a_DELIVERY|Delivery|डिलिव्हरी|डिलीवरी
+g.a_CLEAN|Cleaning|स्वच्छता|सफाई
