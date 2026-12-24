@@ -6,7 +6,7 @@ import { GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3
 import Anthropic from '@anthropic-ai/sdk';
 import { Logger } from '@nestjs/common';
 import nodemailer from 'nodemailer';
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import { config } from '../core/config.js';
 
 const log = new Logger('Adapters');
