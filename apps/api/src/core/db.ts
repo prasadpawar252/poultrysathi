@@ -8,6 +8,9 @@ import { config } from './config.js';
 export type Tx = Prisma.TransactionClient;
 const { PrismaClient } = prismaPkg;
 
+/** The time zone of the business whose request or job is running. */
+const zone = new AsyncLocalStorage<string>();
+
 /** All data access goes through `db.tx`, the transaction of the current request, which has row-level security applied. */
 @Injectable()
 export class Db implements OnModuleDestroy {
@@ -31,7 +34,12 @@ export class Db implements OnModuleDestroy {
     after.forEach((f) => f());
     return out;
   }
-  tenant<T>(tenantId: string, fn: () => Promise<T>) { return this.run('app.tenant_id', tenantId, fn); }
+  tenant<T>(tenantId: string, fn: () => Promise<T>) {
+    return this.run('app.tenant_id', tenantId, async () => {
+      const t = await this.tx.tenant.findUnique({ where: { id: tenantId }, select: { timezone: true } });
+      return zone.run(t?.timezone ?? 'Asia/Kolkata', fn);
+    });
+  }
   /** Sign-in and scheduled jobs only: reads across tenants before a tenant is known. */
   system<T>(fn: () => Promise<T>) { return this.run('app.system', 'on', fn); }
   onModuleDestroy() { return this.client.$disconnect(); }
@@ -40,5 +48,6 @@ export class Db implements OnModuleDestroy {
 export const day = (s: string | Date) => new Date((typeof s === 'string' ? s : s.toISOString()).slice(0, 10) + 'T00:00:00.000Z');
 export const iso = (d: Date) => d.toISOString().slice(0, 10);
 export const addDays = (d: Date, n: number) => new Date(d.getTime() + n * 86_400_000);
-export const todayIn = (tz = 'Asia/Kolkata') => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+/** Today's date for the business (or for the given zone). */
+export const todayIn = (tz = zone.getStore() ?? 'Asia/Kolkata') => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 export const num = (d: unknown): number => (d == null ? 0 : Number(d));

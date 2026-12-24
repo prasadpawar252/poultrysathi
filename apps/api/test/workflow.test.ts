@@ -136,4 +136,10 @@ describe('money, transfer, closure', () => {
     const names = await c.get('/reports'); expect(names.length).toBe(24); for (const n of names) for (const [format, sig] of [['csv', '\ufeff'], ['xlsx', 'PK'], ['pdf', '%PDF']]) { const r = await c.raw('get', `/reports/${n}?format=${format}&locale=mr`).buffer(true).parse((res, cb) => { const x: Buffer[] = []; res.on('data', (d) => x.push(d)); res.on('end', () => cb(null, Buffer.concat(x))); }); expect(r.status, n).toBe(200); expect((r.body as Buffer).toString('utf8', 0, 8).startsWith(sig), `${n} ${format}`).toBe(true); }
     const j = await c.get('/reports/mortality?locale=mr'); expect(j.head[0]).toBe('तारीख'); expect(JSON.stringify(j)).not.toMatch(/"[fe]\.\w+"/);
   }, 90_000);
+  it('uses the business time zone for today', async () => {
+    const inZone = (timeZone: string) => new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    // These two places never share a calendar date, so one of them always differs from India.
+    for (const timezone of ['Pacific/Kiritimati', 'Pacific/Pago_Pago']) { await c.patch('/tenant', { timezone }); expect((await c.get('/home')).today).toBe(inZone(timezone)); }
+    await c.patch('/tenant', { timezone: 'Asia/Kolkata' }); expect((await c.get('/home')).today).toBe(today);
+  });
 });
