@@ -23,7 +23,7 @@ Voice was tested with simulated speech results, not with recordings of real farm
 ## Not proven yet
 These could not be tried where the software was built. Do them in staging.
 1. **Pods running on a real cluster.** The chart was accepted, but automatic scaling, network rules, TLS and rollback have not run on a live cluster.
-2. **The GitHub pipeline.** The files pass a checker, but the pipeline has never run, because there is no repository yet.
+2. **Automatic deployment.** On GitHub the checks, image builds, browser tests, security scan and image upload have run and passed. The steps that deploy to a cluster have not run, because no cluster is connected.
 3. **Real providers.** Email, SMS, WhatsApp, web push, S3, live weather and the language model have adapters but have not been called with real accounts.
 4. **Load.** There was no test with thousands of users.
 5. **Real phones.** Tests used Chrome at phone size. Try cheap Android phones and Safari.
