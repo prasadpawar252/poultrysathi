@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { clsx, type ClassValue } from 'clsx';
 import { CircleAlert, CircleCheck, CloudOff, Info, LoaderCircle, RefreshCw, TriangleAlert, Volume2, X } from 'lucide-react';
 import { Dialog as D, Slot, Tabs as RTabs } from 'radix-ui';
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode, type MouseEvent } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { ApiError, OFFLINE } from '@/lib/api';
 import { useFmt, useT } from '@/lib/i18n';
@@ -112,15 +112,17 @@ export interface Col<R> { key: string; head: ReactNode; cell: (r: R) => ReactNod
 /** A table on wide screens and a list of cards on phones, from one description. */
 export function DataTable<R>({ cols, rows, id, onRow, actions, caption }: { cols: Col<R>[]; rows: R[]; id: (r: R, i: number) => string; onRow?: (r: R) => void; actions?: (r: R) => ReactNode; caption: string }) {
   const t = useT(); const main = cols.find((c) => c.main) ?? cols[0]; const rest = cols.filter((c) => c !== main);
+  // The whole row opens with a tap. The name stays a real button for keyboards and screen readers.
+  const tap = (r: R) => (onRow ? { onClick: (e: MouseEvent<HTMLElement>) => { if (!(e.target as HTMLElement).closest('a,button,input,label') && !getSelection()?.toString()) onRow(r); } } : {}); const over = onRow && 'cursor-pointer hover:border-brand';
   return (
     <>
-      <ul aria-label={caption} className="space-y-3 md:hidden">{rows.map((r, i) => <li key={id(r, i)} className="rounded-2xl border border-line bg-surface p-4">
+      <ul aria-label={caption} className="space-y-3 md:hidden">{rows.map((r, i) => <li key={id(r, i)} {...tap(r)} className={cn('rounded-2xl border border-line bg-surface p-4', over)}>
         {onRow ? <button type="button" className="block w-full text-left text-lg font-semibold text-brand-text" onClick={() => onRow(r)}>{main.cell(r)}</button> : <div className="text-lg font-semibold">{main.cell(r)}</div>}
         <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5">{rest.map((c) => { const v = c.cell(r); return v === null || v === undefined || v === '' || v === '–' ? null : <div key={c.key} className="min-w-0"><dt className="text-sm text-muted">{c.head}</dt><dd className="break-words">{v}</dd></div>; })}</dl>
         {actions && <div className="mt-3 flex flex-wrap gap-2 empty:hidden">{actions(r)}</div>}</li>)}</ul>
       <div tabIndex={0} role="region" aria-label={caption} className="hidden overflow-x-auto rounded-2xl border border-line bg-surface md:block"><table className="w-full text-left"><caption className="sr-only">{caption}</caption>
         <thead><tr className="border-b border-line bg-sunken text-sm text-muted">{cols.map((c) => <th key={c.key} scope="col" className={cn('whitespace-nowrap px-3 py-2.5 font-medium', c.num && 'text-right')}>{c.head}</th>)}{actions && <th scope="col" className="px-3"><span className="sr-only">{t('ui.actions')}</span></th>}</tr></thead>
-        <tbody>{rows.map((r, i) => <tr key={id(r, i)} className="border-b border-line last:border-0">{cols.map((c) => <td key={c.key} className={cn('px-3 py-2.5 align-middle', c.num && 'text-right')}>{onRow && c === main ? <button type="button" className="min-h-6 text-left font-semibold text-brand-text underline-offset-4 hover:underline" onClick={() => onRow(r)}>{c.cell(r)}</button> : (c.cell(r) ?? '–')}</td>)}{actions && <td className="px-3 py-1.5"><div className="flex justify-end gap-2">{actions(r)}</div></td>}</tr>)}</tbody></table></div>
+        <tbody>{rows.map((r, i) => <tr key={id(r, i)} {...tap(r)} className={cn('border-b border-line last:border-0', onRow && 'cursor-pointer hover:bg-sunken')}>{cols.map((c) => <td key={c.key} className={cn('px-3 py-2.5 align-middle', c.num && 'text-right')}>{onRow && c === main ? <button type="button" className="min-h-6 text-left font-semibold text-brand-text underline-offset-4 hover:underline" onClick={() => onRow(r)}>{c.cell(r)}</button> : (c.cell(r) ?? '–')}</td>)}{actions && <td className="px-3 py-1.5"><div className="flex justify-end gap-2">{actions(r)}</div></td>}</tr>)}</tbody></table></div>
     </>
   );
 }

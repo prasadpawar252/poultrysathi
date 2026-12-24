@@ -69,17 +69,24 @@ export class ResourceService {
   }
   async create(ctx: Ctx, key: string, body: unknown) {
     const r = this.get(key); if (r.create === false) throw notFound();
-    const data = await this.prepare(ctx, r, body, null);
+    const data = await this.prepare(ctx, r, body, null); const auto = r.fields.find((x) => x.auto);
+    if (auto && !data[auto.name]) data[auto.name] = await this.nextCode(ctx, r, auto.auto!);
     const row = await this.table(r).create({ data: { ...data, tenantId: ctx.tenantId } });
     if (key === 'advances') await this.db.tx.payment.create({ data: { tenantId: ctx.tenantId, farmId: row.farmId, direction: 'OUT', date: row.date, amount: num(row.amount), method: 'CASH', reference: `ADVANCE ${row.id}`, userId: ctx.userId } });
     if (key === 'health-observations' && (row.vetRequired || row.severity === 'HIGH')) await this.books.notify(ctx.tenantId, await this.books.listeners(ctx.tenantId, row.farmId, ['BUSINESS_OWNER', 'FARM_OWNER', 'FARM_MANAGER', 'VETERINARIAN']), { titleKey: 'n.healthAlert', severity: 'HIGH', farmId: row.farmId, link: `/app/batches/${row.batchId}`, params: { signs: row.signs.slice(0, 80) }, dedupeKey: `health:${row.id}` });
     await this.books.audit(ctx, 'CREATE', r.model, row.id, null, data);
     return (await this.present(r, [row]))[0];
   }
+  /** S-1, S-2, … so that nobody has to invent a code. */
+  private async nextCode(ctx: Ctx, r: Resource, prefix: string) {
+    await this.db.tx.$executeRaw`select pg_advisory_xact_lock(hashtext(${ctx.tenantId + r.model}))`;
+    const rows: { code: string }[] = await this.table(r).findMany({ where: { code: { startsWith: `${prefix}-` } }, select: { code: true } });
+    return `${prefix}-${Math.max(0, ...rows.map((x) => Number(x.code.slice(prefix.length + 1)) || 0)) + 1}`;
+  }
   async update(ctx: Ctx, key: string, id: string, body: unknown) {
     const r = this.get(key); if (r.update === false) throw notFound();
     const current = await this.table(r).findFirst({ where: { AND: [{ id }, this.scope(ctx, r)] } }); if (!current) throw notFound();
-    const data = await this.prepare(ctx, r, body, current);
+    const data = await this.prepare(ctx, r, body, current); for (const x of r.fields) if (x.auto && !data[x.name]) delete data[x.name];
     // Any edit to a health protocol withdraws its approval until a veterinarian looks again.
     if (key === 'health-programmes') Object.assign(data, { status: 'DRAFT', authorizedById: null, authorizedByName: null, authorizedAt: null });
     const row = await this.table(r).update({ where: { id }, data });

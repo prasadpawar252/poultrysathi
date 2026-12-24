@@ -10,3 +10,4 @@ playwright-report
 apps/api/storage
 .DS_Store
 next-env.d.ts
+dump.rdb

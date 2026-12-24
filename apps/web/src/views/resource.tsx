@@ -19,8 +19,8 @@ export default function ResourcePage({ path }: { path: string[] }) {
 }
 const back = (k: string) => HOME[k] ?? `/app/r/${k}`;
 function New({ k }: { k: string }) {
-  const t = useT(); const { farmId } = useSession(); const from = useQuery1('back');
-  return <div className="mx-auto max-w-2xl"><PageHead back={from ?? back(k)} title={t('ui.addTo', { name: t(`r.${k}`) })} /><Card><Form fields={resourceFields(RESOURCES[k])} values={{ farmId }} submit={post(`r/${k}`)} onDone={() => go(from ?? back(k), true)} /></Card></div>;
+  const t = useT(); const { farmId, simple } = useSession(); const from = useQuery1('back');
+  return <div className="mx-auto max-w-2xl"><PageHead back={from ?? back(k)} title={t('ui.addTo', { name: t(`r.${k}`) })} /><Card><Form fields={resourceFields(RESOURCES[k], simple)} values={{ farmId }} submit={post(`r/${k}`)} onDone={() => go(from ?? back(k), true)} /></Card></div>;
 }
 function Edit({ k, id }: { k: string; id: string }) {
   const t = useT(); const { can } = useSession(); const r = RESOURCES[k]; const q = useData(`r/${k}/${id}`, { farm: false }); const write = can(`${r.module}:write`) && r.update !== false; const entity = ({ farms: 'farm', employees: 'employee' } as Record<string, string>)[k]; const users = useData<any[]>(k === 'employees' && can('admin:write') ? 'users' : null, { farm: false }); const [user, setUser] = useState('');

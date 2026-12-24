@@ -34,6 +34,8 @@ function Voice({ onClose }: { onClose: () => void }) {
     setError(null); setHeard(''); speechOut.stop(); if (!speechIn.available()) { setError('NO_SPEECH'); return; }
     setState('LISTEN'); try { const s = speechIn.listen(f.locale, setHeard); session.current = s; understand(await s.result); } catch (e) { setError((e as Error).message); setState('IDLE'); }
   };
+  // Speech can finish before the list of batches has loaded.
+  useEffect(() => { if (state === 'CHECK' && !batch && batches.length === 1) setBatch(batches[0].id); }, [state, batch, batches]);
   const b = batches.find((x) => x.id === batch); const both = b?.liveMale > 0 && b?.liveFemale > 0; const needSex = both && ['MORTALITY', 'CULLS'].includes(kind); const k = KINDS.find((x) => x.kind === kind); const today = home.data?.today ?? f.today(); const n = Number(qty);
   const ready = k && batch && n > 0 && (!k.int || Number.isInteger(n)) && (!needSex || sex) && (kind !== 'WEIGHT' || Number(sample) > 0);
   const sentence = k && qty && b ? t('voice.confirm', { what: t(`entry.${kind}`), qty: n, unit: t(`e.${k.unit}`), batch: b.code, day: t(`voice.${day}`) }) : '';

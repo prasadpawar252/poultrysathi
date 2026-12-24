@@ -31,7 +31,7 @@ const mail = z.string().trim().toLowerCase().pipe(z.email('INVALID_EMAIL'));
 const locale = z.enum(LOCALES);
 const opt = <T extends z.ZodType>(s: T) => z.preprocess((v) => (v === '' || v === null ? undefined : v), s.optional());
 const contact = { phone: opt(phone), email: opt(mail) };
-const Register = z.object({ name: z.string().trim().min(1, 'REQUIRED').max(120), businessName: z.string().trim().min(1, 'REQUIRED').max(160), ...contact, password, locale }).refine((x) => x.phone || x.email, { message: 'PHONE_OR_EMAIL', path: ['phone'] });
+const Register = z.object({ name: z.string().trim().min(1, 'REQUIRED').max(120), businessName: z.string().trim().max(160).nullish(), ...contact, password, locale }).refine((x) => x.phone || x.email, { message: 'PHONE_OR_EMAIL', path: ['phone'] });
 const Login = z.object({ identifier: z.string().trim().min(3, 'REQUIRED').max(200), password: z.string().min(1, 'REQUIRED').max(200), locale: locale.optional() });
 const Forgot = z.object({ identifier: z.string().trim().min(3, 'REQUIRED').max(200) });
 const Reset = z.object({ token: z.string().min(20).max(200), password });
@@ -65,7 +65,7 @@ export class AuthService {
     return this.db.system(async () => {
       const tx = this.db.tx;
       if (await tx.user.findFirst({ where: { OR: [...(b.phone ? [{ phone: b.phone }] : []), ...(b.email ? [{ email: b.email }] : [])] } })) throw new AppError('ACCOUNT_EXISTS', 409);
-      const t = await tx.tenant.create({ data: { name: b.businessName, locale: b.locale } });
+      const t = await tx.tenant.create({ data: { name: b.businessName || b.name, locale: b.locale } });
       const u = await tx.user.create({ data: { name: b.name, phone: b.phone, email: b.email, passwordHash, locale: b.locale } });
       await tx.membership.create({ data: { tenantId: t.id, userId: u.id, role: 'BUSINESS_OWNER' } });
       await tx.poultryCategory.createMany({ data: DEFAULT_CATEGORIES.map((c) => ({ ...c, tenantId: t.id })) });
