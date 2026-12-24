@@ -1,0 +1,19 @@
+# A cluster administrator applies this once per environment:
+#   kubectl -n poultrysaathi-staging apply -f deployer-rbac.yaml
+# CI signs in as this account. It can release this app in this namespace and nothing else in the cluster.
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: poultrysaathi-deployer }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: poultrysaathi-deployer }
+rules:
+  - { apiGroups: ["", apps, batch, autoscaling, policy, networking.k8s.io, monitoring.coreos.com], resources: [configmaps, secrets, services, serviceaccounts, persistentvolumeclaims, deployments, jobs, cronjobs, horizontalpodautoscalers, poddisruptionbudgets, ingresses, networkpolicies, podmonitors, prometheusrules], verbs: [get, list, watch, create, update, patch, delete] }
+  - { apiGroups: ["", apps], resources: [pods, pods/log, replicasets, events], verbs: [get, list, watch] }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: poultrysaathi-deployer }
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: poultrysaathi-deployer }
+subjects: [{ kind: ServiceAccount, name: poultrysaathi-deployer }]

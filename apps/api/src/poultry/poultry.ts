@@ -4,7 +4,7 @@ import * as S from '@ps/shared';
 import { z } from 'zod';
 import { Books } from '../core/books.js';
 import { Ctx, Me } from '../core/context.js';
-import { Db, addDays, day, iso, num, todayIn } from '../core/db.js';
+import { Db, day, iso, num, todayIn } from '../core/db.js';
 import { AppError, notFound } from '../core/errors.js';
 import { ZBody, ZQuery } from '../core/http.js';
 
@@ -31,7 +31,6 @@ const BatchQuery = z.object({ farmId: z.uuid().optional(), shedId: z.uuid().opti
 type DayIn = z.infer<typeof DayBody>;
 
 const FLOW: Record<string, string[]> = { PLANNED: ['ORDERED', 'RECEIVED', 'ACTIVE', 'ARCHIVED'], ORDERED: ['RECEIVED', 'ACTIVE', 'ARCHIVED'], RECEIVED: ['ACTIVE'], ACTIVE: ['COMPLETED', 'SOLD', 'CLOSED'], TRANSFERRED: ['CLOSED'], COMPLETED: ['CLOSED', 'ACTIVE'], SOLD: ['CLOSED'], CLOSED: ['ARCHIVED'], ARCHIVED: [] };
-const OUT = ['MORTALITY', 'CULL', 'SALE', 'TRANSFER_OUT'];
 
 @Injectable()
 export class PoultryService {

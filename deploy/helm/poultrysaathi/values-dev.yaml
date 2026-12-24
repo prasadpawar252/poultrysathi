@@ -1,0 +1,7 @@
+# A single-node test cluster such as kind or k3s
+host: poultrysaathi.localhost
+config: { STORAGE_DRIVER: local, API_DOCS: "true" }
+files: { size: 1Gi, accessMode: ReadWriteOnce }
+api: { replicas: 1, autoscaling: { enabled: false } }
+web: { replicas: 1, autoscaling: { enabled: false } }
+ingress: { tlsSecret: "", annotations: {} }

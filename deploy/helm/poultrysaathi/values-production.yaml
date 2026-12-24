@@ -1,0 +1,4 @@
+host: farm.example.com
+api: { autoscaling: { enabled: true, min: 3, max: 10, cpu: 65 } }
+web: { autoscaling: { enabled: true, min: 2, max: 8, cpu: 65 } }
+monitoring: { enabled: true }

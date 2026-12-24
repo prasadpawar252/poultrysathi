@@ -1,0 +1,33 @@
+{{- if .Values.networkPolicy.enabled }}
+{{- $n := .Values.networkPolicy }}
+{{- $mine := printf "app.kubernetes.io/instance: %s" .Release.Name }}
+# Nothing reaches these pods, and they reach nothing, except what the policies below allow.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: {{ .Release.Name }}-default, labels: {{ include "ps.labels" . | fromYaml | toJson }} }
+spec:
+  podSelector: { matchLabels: { {{ $mine }}, app.kubernetes.io/name: poultrysaathi } }
+  policyTypes: [Ingress, Egress]
+  egress: [{ ports: [{ port: 53, protocol: UDP }, { port: 53, protocol: TCP }] }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: {{ .Release.Name }}-web, labels: {{ include "ps.labels" . | fromYaml | toJson }} }
+spec:
+  podSelector: { matchLabels: {{ include "ps.pick" (dict "root" . "part" "web") | fromYaml | toJson }} }
+  policyTypes: [Ingress, Egress]
+  ingress: [{ from: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: {{ $n.ingressNamespace }} } } }], ports: [{ port: 3000 }] }]
+  egress: [{ to: [{ podSelector: { matchLabels: {{ include "ps.pick" (dict "root" . "part" "api") | fromYaml | toJson }} } }], ports: [{ port: 4000 }] }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: {{ .Release.Name }}-server, labels: {{ include "ps.labels" . | fromYaml | toJson }} }
+spec:
+  podSelector: { matchLabels: { {{ $mine }} }, matchExpressions: [{ key: app.kubernetes.io/component, operator: In, values: [api, worker] }] }
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - { from: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: {{ $n.ingressNamespace }} } } }, { podSelector: { matchLabels: {{ include "ps.pick" (dict "root" . "part" "web") | fromYaml | toJson }} } }], ports: [{ port: 4000 }] }
+    - { from: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: {{ $n.monitoringNamespace }} } } }], ports: [{ port: 9464 }] }
+  # Database, Redis, and HTTPS or mail services outside
+  egress: [{ ports: [{ port: {{ $n.databasePort }} }, { port: {{ $n.redisPort }} }, { port: 443 }, { port: 465 }, { port: 587 }, { port: 4318 }] }]
+{{- end }}

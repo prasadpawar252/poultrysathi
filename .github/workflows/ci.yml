@@ -1,0 +1,112 @@
+name: CI and release
+on:
+  pull_request:
+  push: { branches: [main], tags: ["v*"] }
+permissions: { contents: read }
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: "${{ github.event_name == 'pull_request' }}" }
+env: { REGISTRY: "ghcr.io/${{ github.repository }}" }
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build -w @ps/shared && npx -w @ps/api prisma generate
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test -w @ps/shared
+      - run: npm audit --omit=dev --audit-level=critical
+
+  integration:   # real PostgreSQL and Redis: business flows, calculations, security, separation of businesses
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16.12-alpine
+        env: { POSTGRES_USER: ps_owner, POSTGRES_PASSWORD: ps_owner, POSTGRES_DB: poultrysaathi_test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U ps_owner" --health-interval 3s --health-retries 20
+      redis: { image: "redis:7.4-alpine", ports: ["6379:6379"] }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build -w @ps/shared && npx -w @ps/api prisma generate
+      - run: npm run build -w @ps/api && npm test -w @ps/api
+
+  chart:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          curl -sSfL https://github.com/yannh/kubeconform/releases/download/v0.7.0/kubeconform-linux-amd64.tar.gz | tar xz -C /tmp kubeconform
+          for e in dev staging production; do
+            helm lint --strict deploy/helm/poultrysaathi -f deploy/helm/poultrysaathi/values-$e.yaml
+            helm template ps deploy/helm/poultrysaathi -f deploy/helm/poultrysaathi/values-$e.yaml --set backup.enabled=true | /tmp/kubeconform -strict -summary -skip PodMonitor,PrometheusRule
+          done
+
+  images:   # build once; the same image is tested in the browser, scanned, and then released
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    needs: [check, integration, chart]
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - name: Build
+        run: |
+          for t in api web migrate; do
+            docker buildx build --load --target $t -f deploy/docker/Dockerfile -t poultrysaathi/$t:dev --cache-from type=gha --cache-to type=gha,mode=max .
+          done
+      - name: Start the whole system
+        run: docker compose up -d --no-build --wait --wait-timeout 180
+        env: { LOGIN_ATTEMPTS_PER_MINUTE: "1000", REQUESTS_PER_MINUTE: "100000" }
+      - run: npm ci && npm run build -w @ps/shared && npx -w @ps/web playwright install --with-deps chromium
+      - name: Browser tests
+        run: npm run e2e
+      - if: failure()
+        run: docker compose logs --tail 200
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: browser-tests, path: apps/web/test-results }
+      - name: Scan for known security problems
+        run: |
+          for t in api web migrate; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/.trivyignore:/.trivyignore:ro" -v trivy:/root/.cache aquasec/trivy:0.67.2 \
+              image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --ignorefile /.trivyignore poultrysaathi/$t:dev
+          done
+      - name: Push
+        if: github.event_name == 'push'
+        env: { TOKEN: "${{ github.token }}", WHO: "${{ github.actor }}" }
+        run: |
+          repo="${REGISTRY,,}"
+          echo "$TOKEN" | docker login ghcr.io -u "$WHO" --password-stdin
+          for t in api web migrate; do docker tag poultrysaathi/$t:dev "$repo/$t:$GITHUB_SHA"; docker push "$repo/$t:$GITHUB_SHA"; done
+
+  # main goes to dev, then staging. A tag such as v1.2.0 goes to production.
+  # Each GitHub environment holds KUBE_CONFIG (secret) and HOST (variable). Give "production" a required reviewer.
+  dev:
+    if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    needs: images
+    uses: ./.github/workflows/deploy.yml
+    with: { environment: dev }
+    secrets: inherit
+  staging:
+    if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    needs: dev
+    uses: ./.github/workflows/deploy.yml
+    with: { environment: staging }
+    secrets: inherit
+  production:
+    if: startsWith(github.ref, 'refs/tags/v') && vars.DEPLOY_ENABLED == 'true'
+    needs: images
+    uses: ./.github/workflows/deploy.yml
+    with: { environment: production }
+    secrets: inherit

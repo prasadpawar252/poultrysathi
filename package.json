@@ -14,11 +14,23 @@
     "build": "npm run build -w @ps/shared && npm run build -w @ps/api && npm run build -w @ps/web",
     "test": "npm test -w @ps/shared && npm test -w @ps/api",
     "e2e": "npm run e2e -w @ps/web",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint ."
   },
   "devDependencies": {
     "@types/node": "22.20.8",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
     "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0",
     "vitest": "5.1.2"
+  },
+  "overrides": {
+    "prisma": {
+      "mysql2": "3.25.0"
+    },
+    "@prisma/config": {
+      "effect": "3.22.1"
+    }
   }
 }

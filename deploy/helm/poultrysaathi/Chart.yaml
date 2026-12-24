@@ -1,0 +1,7 @@
+apiVersion: v2
+name: poultrysaathi
+description: PoultrySaathi farm management. PostgreSQL and Redis are provided from outside the chart.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+kubeVersion: ">=1.27.0-0"

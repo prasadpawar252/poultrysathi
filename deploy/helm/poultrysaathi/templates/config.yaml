@@ -1,0 +1,27 @@
+{{- if and (eq .Values.config.STORAGE_DRIVER "local") (ne .Values.files.accessMode "ReadWriteMany") (or .Values.api.autoscaling.enabled (gt (int .Values.api.replicas) 1)) }}
+{{- fail "Photos on a ReadWriteOnce volume work with one API replica only. Use S3, or a ReadWriteMany storage class." }}
+{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: {{ .Release.Name }}-config, labels: {{ include "ps.labels" . | fromYaml | toJson }} }
+data:
+  NODE_ENV: production
+  TZ: {{ .Values.timezone }}
+  PUBLIC_URL: https://{{ .Values.host }}
+  STORAGE_DIR: /data
+  OTEL_EXPORTER_OTLP_ENDPOINT: {{ .Values.tracing.endpoint | quote }}
+  {{- range $k, $v := .Values.config }}
+  {{ $k }}: {{ $v | quote }}
+  {{- end }}
+{{- if eq .Values.config.STORAGE_DRIVER "local" }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: {{ .Release.Name }}-files, annotations: { helm.sh/resource-policy: keep }, labels: {{ include "ps.labels" . | fromYaml | toJson }} }
+spec:
+  accessModes: [{{ .Values.files.accessMode }}]
+  {{- with .Values.files.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+  resources: { requests: { storage: {{ .Values.files.size }} } }
+{{- end }}

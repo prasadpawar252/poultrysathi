@@ -1,0 +1,66 @@
+# Safe defaults. Environment differences live in values-staging.yaml and values-production.yaml.
+image:
+  registry: ghcr.io/CHANGE_ME/poultrysaathi   # CI sets this
+  tag: ""                                      # CI sets the commit; empty uses the chart's appVersion
+  pullPolicy: IfNotPresent
+  pullSecrets: []
+host: farm.example.com
+timezone: Asia/Kolkata
+
+# A Secret with: DATABASE_URL, MIGRATION_DATABASE_URL, APP_DB_PASSWORD, JWT_SECRET, REDIS_URL
+# and, when used: SMTP_URL, MESSAGE_WEBHOOK_TOKEN, VAPID_PRIVATE_KEY, ANTHROPIC_API_KEY, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
+existingSecret: poultrysaathi
+
+# Settings that are not secret. See .env.example for all names.
+config:
+  STORAGE_DRIVER: s3
+  S3_BUCKET: ""
+  S3_REGION: ap-south-1
+  LLM_PROVIDER: none
+  API_DOCS: "false"
+  TRUST_PROXY_HOPS: "1"
+  LOGIN_ATTEMPTS_PER_MINUTE: "10"
+  REQUESTS_PER_MINUTE: "600"
+  DB_POOL: "10"
+# Only for STORAGE_DRIVER=local. With more than one replica the storage class must support ReadWriteMany.
+files: { size: 20Gi, storageClass: "", accessMode: ReadWriteMany }
+
+api:
+  replicas: 2
+  resources: { requests: { cpu: 200m, memory: 320Mi }, limits: { cpu: "1", memory: 768Mi } }
+  autoscaling: { enabled: true, min: 2, max: 6, cpu: 70 }
+  annotations: {}            # for example a cloud role for S3
+web:
+  replicas: 2
+  resources: { requests: { cpu: 100m, memory: 192Mi }, limits: { cpu: 500m, memory: 512Mi } }
+  autoscaling: { enabled: true, min: 2, max: 6, cpu: 70 }
+worker:
+  replicas: 1
+  resources: { requests: { cpu: 100m, memory: 256Mi }, limits: { cpu: 500m, memory: 640Mi } }
+migrate:
+  resources: { requests: { cpu: 100m, memory: 256Mi }, limits: { cpu: "1", memory: 768Mi } }
+
+ingress:
+  className: nginx
+  tlsSecret: poultrysaathi-tls
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    nginx.ingress.kubernetes.io/proxy-body-size: 12m
+networkPolicy:
+  enabled: true
+  ingressNamespace: ingress-nginx
+  monitoringNamespace: monitoring
+  databasePort: 5432
+  redisPort: 6379
+backup:
+  enabled: false             # daily pg_dump to a volume; managed databases have their own point-in-time recovery
+  schedule: "30 20 * * *"    # 02:00 in India
+  keepDays: 14
+  image: postgres:16.12-alpine
+  size: 20Gi
+  storageClass: ""
+monitoring:
+  enabled: false             # needs the Prometheus Operator
+  labels: { release: prometheus }
+  dashboards: true
+tracing: { endpoint: "" }    # http://otel-collector.monitoring:4318

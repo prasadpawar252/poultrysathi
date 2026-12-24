@@ -7,7 +7,7 @@ import { Controller, FormProvider, useFieldArray, useForm, useFormContext, useWa
 import { z } from 'zod';
 import { ApiError, OFFLINE, api } from '@/lib/api';
 import { useFmt, useT } from '@/lib/i18n';
-import { reload, useData, useSession } from '@/lib/session';
+import { reload, reloaded, useData, useSession } from '@/lib/session';
 import { Button, Dialog, Notice, cn, errorText, useToast } from './ui';
 
 export interface Choice { value: string; label: string; hint?: string }
@@ -114,7 +114,7 @@ export function Form({ fields, values, submit, onDone, button: label, confirm, s
   const watched = useWatch({ control: form.control }) as Vals; const main = fields.filter((f) => !f.more), extra = fields.filter((f) => f.more);
   const send = async (v: Vals) => {
     setBusy(true); setError(null);
-    try { const r = await submit({ ...clean(fields, { ...form.getValues(), ...v }), ...flags.current }, cid.current); cid.current = crypto.randomUUID(); if (success !== null) toast(r?.synced === false ? t('ui.savedOnDevice') : success ?? t('ui.saved'), r?.synced === false ? 'warn' : 'good'); void reload(); onDone?.(r?.data ?? r); }
+    try { const r = await submit({ ...clean(fields, { ...form.getValues(), ...v }), ...flags.current }, cid.current); cid.current = crypto.randomUUID(); if (success !== null) toast(r?.synced === false ? t('ui.savedOnDevice') : success ?? t('ui.saved'), r?.synced === false ? 'warn' : 'good'); if (r?.synced === false) void reload(); else await reloaded(); onDone?.(r?.data ?? r); }
     catch (e) {
       const x = e instanceof ApiError ? e : new ApiError(500, 'INTERNAL'); if (x.code !== OFFLINE) cid.current = crypto.randomUUID();
       setReview(null); setError(x); for (const [k, c] of Object.entries(x.fields)) { form.setError(k, { message: c }); if (extra.some((f) => f.name === k)) setMore(true); }
@@ -150,7 +150,7 @@ export function FormDialog({ open, onClose, title, description, ...p }: FormProp
 export const post = (path: string) => (v: Vals, id: string) => api(path, 'POST', v, { 'x-client-id': id });
 export function ActionButton({ path, body, children, confirm, method = 'POST', success, onDone, ...p }: { path: string; body?: any; confirm?: string; method?: string; success?: string; onDone?: (r: any) => void } & Omit<Parameters<typeof Button>[0], 'onClick'>) {
   const t = useT(); const toast = useToast(); const [busy, setBusy] = useState(false); const [ask, setAsk] = useState(false);
-  const run = async () => { setBusy(true); try { const r = await api(path, method, body ?? {}, method === 'POST' ? { 'x-client-id': crypto.randomUUID() } : {}); toast(success ?? t('ui.saved')); void reload(); setAsk(false); onDone?.(r); } catch (e) { toast(errorText(t, e), 'bad'); } finally { setBusy(false); } };
+  const run = async () => { setBusy(true); try { const r = await api(path, method, body ?? {}, method === 'POST' ? { 'x-client-id': crypto.randomUUID() } : {}); toast(success ?? t('ui.saved')); await reloaded(); setAsk(false); onDone?.(r); } catch (e) { toast(errorText(t, e), 'bad'); } finally { setBusy(false); } };
   return <><Button {...p} busy={busy && !ask} onClick={() => (confirm ? setAsk(true) : run())}>{children}</Button>{confirm && <Dialog open={ask} onClose={() => setAsk(false)} title={confirm}><div className="mt-4 flex gap-3"><Button kind="outline" size="lg" className="flex-1" onClick={() => setAsk(false)}>{t('ui.cancel')}</Button><Button size="lg" className="flex-1" kind={p.kind === 'danger' ? 'danger' : 'primary'} busy={busy} onClick={run}>{t('ui.yesContinue')}</Button></div></Dialog>}</>;
 }
 /** The browser draws dates in the phone's own format. The farm's format (24/12/2026) is shown over it until the field is being typed in. */

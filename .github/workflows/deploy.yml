@@ -1,0 +1,32 @@
+name: Deploy
+on:
+  workflow_call:
+    inputs: { environment: { required: true, type: string } }
+permissions: { contents: read }
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: ${{ inputs.environment }}
+    concurrency: { group: "deploy-${{ inputs.environment }}", cancel-in-progress: false }
+    env: { ENVIRONMENT: "${{ inputs.environment }}", NS: "poultrysaathi-${{ inputs.environment }}", HOST: "${{ vars.HOST }}", REGISTRY: "ghcr.io/${{ github.repository }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - name: Sign in to the cluster
+        env: { KUBE_CONFIG: "${{ secrets.KUBE_CONFIG }}" }
+        run: |
+          install -m 700 -d ~/.kube && umask 077 && printf '%s' "$KUBE_CONFIG" > ~/.kube/config
+          echo "BEFORE=$(helm -n "$NS" history poultrysaathi --max 20 -o json 2>/dev/null | jq -r '[.[]|select(.status=="deployed")]|last|.revision // empty')" >> "$GITHUB_ENV"
+      - name: Release (Helm undoes it by itself if a part does not become ready)
+        run: |
+          helm -n "$NS" upgrade --install poultrysaathi deploy/helm/poultrysaathi -f "deploy/helm/poultrysaathi/values-$ENVIRONMENT.yaml" \
+            --set image.registry="${REGISTRY,,}" --set image.tag="$GITHUB_SHA" --set host="$HOST" --atomic --wait --timeout 12m
+      - name: Verify the rollout
+        run: for p in api web worker; do kubectl -n "$NS" rollout status "deploy/poultrysaathi-$p" --timeout=180s; done
+      - name: Smoke test
+        run: deploy/scripts/smoke.sh "https://$HOST"
+      - name: Undo when a check fails
+        if: failure() && env.BEFORE != ''
+        run: |
+          now=$(helm -n "$NS" history poultrysaathi --max 20 -o json | jq -r '[.[]|select(.status=="deployed")]|last|.revision // empty')
+          if [ "$now" != "$BEFORE" ]; then helm -n "$NS" rollback poultrysaathi "$BEFORE" --wait --timeout 8m; else echo "The earlier version is already running."; fi

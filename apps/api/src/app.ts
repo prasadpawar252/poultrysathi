@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { Controller, Get, Module, Res } from '@nestjs/common';
+import { ConsoleLogger, Controller, Get, Module, Res } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
@@ -42,7 +42,7 @@ export class CoreModule {}
 export class AppModule {}
 
 export async function createApp() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, { logger: config.prod ? ['log', 'warn', 'error'] : ['warn', 'error'], bodyParser: false });
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, { logger: new ConsoleLogger({ json: config.prod, logLevels: ['warn', 'error'] }), bodyParser: false });
   app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS ?? 1));
   app.useBodyParser('json', { limit: '1mb' }); app.use(helmet()); app.use(cookieParser()); connectRedis();
   app.use((req: Request & { id?: string }, res: Response, next: NextFunction) => {

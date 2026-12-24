@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/.next
+**/test-results
+**/playwright-report
+**/*.tsbuildinfo
+.git
+.env*
+docs
+deploy
+storage
+apps/api/storage
+apps/api/test
+apps/web/e2e

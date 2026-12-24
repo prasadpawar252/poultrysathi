@@ -1,0 +1,59 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: {{ .Release.Name }}-web, labels: {{ include "ps.labels" . | fromYaml | toJson }} }
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: {{ .Release.Name }}-web, labels: {{ include "ps.labels" . | fromYaml | toJson }} }
+spec:
+  {{- if not .Values.web.autoscaling.enabled }}
+  replicas: {{ .Values.web.replicas }}
+  {{- end }}
+  revisionHistoryLimit: 5
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector: { matchLabels: {{ include "ps.pick" (dict "root" . "part" "web") | fromYaml | toJson }} }
+  template:
+    metadata: { labels: {{ include "ps.pick" (dict "root" . "part" "web") | fromYaml | toJson }} }
+    spec:
+      serviceAccountName: {{ .Release.Name }}-web
+      automountServiceAccountToken: false
+      {{- include "ps.pullSecrets" . | nindent 6 }}
+      securityContext: {{- include "ps.podSecurity" . | nindent 8 }}
+      {{- include "ps.spread" (dict "root" . "part" "web") | nindent 6 }}
+      containers:
+        - name: web
+          image: {{ include "ps.image" (dict "root" . "name" "web") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext: {{- include "ps.containerSecurity" . | nindent 12 }}
+          env: [{ name: API_URL, value: "http://{{ .Release.Name }}-api:4000" }]
+          ports: [{ name: http, containerPort: 3000 }]
+          startupProbe: { httpGet: { path: /healthz, port: http }, periodSeconds: 3, failureThreshold: 20 }
+          livenessProbe: { httpGet: { path: /healthz, port: http }, periodSeconds: 15, timeoutSeconds: 4, failureThreshold: 4 }
+          readinessProbe: { httpGet: { path: /healthz, port: http }, periodSeconds: 8, timeoutSeconds: 4 }
+          lifecycle: { preStop: { exec: { command: ["node", "-e", "setTimeout(()=>{},5000)"] } } }
+          resources: {{- toYaml .Values.web.resources | nindent 12 }}
+          volumeMounts: [{ name: tmp, mountPath: /tmp }, { name: cache, mountPath: /repo/apps/web/.next/cache }]
+      volumes: [{ name: tmp, emptyDir: {} }, { name: cache, emptyDir: {} }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: {{ .Release.Name }}-web, labels: {{ include "ps.labels" . | fromYaml | toJson }} }
+spec:
+  selector: {{ include "ps.pick" (dict "root" . "part" "web") | fromYaml | toJson }}
+  ports: [{ name: http, port: 3000, targetPort: http }]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: { name: {{ .Release.Name }}, labels: {{ include "ps.labels" . | fromYaml | toJson }}, annotations: {{ toJson .Values.ingress.annotations }} }
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  {{- with .Values.ingress.tlsSecret }}
+  tls: [{ hosts: [{{ $.Values.host }}], secretName: {{ . }} }]
+  {{- end }}
+  rules:
+    - host: {{ .Values.host }}
+      http:
+        paths:
+          - { path: /api, pathType: Prefix, backend: { service: { name: {{ .Release.Name }}-api, port: { name: http } } } }
+          - { path: /, pathType: Prefix, backend: { service: { name: {{ .Release.Name }}-web, port: { name: http } } } }

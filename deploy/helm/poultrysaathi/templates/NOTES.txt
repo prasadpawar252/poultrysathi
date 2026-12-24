@@ -1,0 +1,3 @@
+PoultrySaathi {{ .Chart.AppVersion }} is released at https://{{ .Values.host }}
+Check:     kubectl -n {{ .Release.Namespace }} rollout status deploy/{{ .Release.Name }}-api
+Undo:      helm -n {{ .Release.Namespace }} rollback {{ .Release.Name }}   (database changes stay; they are written to work with the previous version)

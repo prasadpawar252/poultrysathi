@@ -1,0 +1,23 @@
+{{- if .Values.monitoring.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata: { name: {{ .Release.Name }}, labels: {{ merge (include "ps.labels" . | fromYaml) .Values.monitoring.labels | toJson }} }
+spec:
+  selector: { matchLabels: { app.kubernetes.io/instance: {{ .Release.Name }} }, matchExpressions: [{ key: app.kubernetes.io/component, operator: In, values: [api, worker] }] }
+  podTargetLabels: [app.kubernetes.io/component]
+  podMetricsEndpoints: [{ port: metrics, interval: 30s, path: /metrics }]
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata: { name: {{ .Release.Name }}, labels: {{ merge (include "ps.labels" . | fromYaml) .Values.monitoring.labels | toJson }} }
+spec:
+{{ .Files.Get "files/alerts.yml" | indent 2 }}
+{{- if .Values.monitoring.dashboards }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: {{ .Release.Name }}-dashboard, labels: {{ merge (include "ps.labels" . | fromYaml) (dict "grafana_dashboard" "1") | toJson }} }
+data:
+  poultrysaathi.json: {{ .Files.Get "files/dashboard.json" | toJson }}
+{{- end }}
+{{- end }}

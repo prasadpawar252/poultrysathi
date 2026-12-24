@@ -1,7 +1,7 @@
 'use client';
 import { parseVoice, type VoiceDraft, type VoiceIntent } from '@ps/shared';
 import { Mic, Square } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { addDays, useFmt, useT } from '@/lib/i18n';
 import { go } from '@/lib/nav';
 import { save } from '@/lib/offline';
@@ -21,7 +21,7 @@ export function VoiceSheet({ open, onClose }: { open: boolean; onClose: () => vo
   return <Dialog open={open} onClose={() => { speechOut.stop(); onClose(); }} title={t('voice.title')}>{open && <Voice onClose={onClose} />}</Dialog>;
 }
 function Voice({ onClose }: { onClose: () => void }) {
-  const t = useT(); const f = useFmt(); const { can } = useSession(); const home = useData('home'); const batches: any[] = home.data?.batches ?? [];
+  const t = useT(); const f = useFmt(); const { can } = useSession(); const home = useData('home'); const batches: any[] = useMemo(() => home.data?.batches ?? [], [home.data]);
   const [state, setState] = useState<'IDLE' | 'LISTEN' | 'CHECK' | 'DONE'>('IDLE'); const [heard, setHeard] = useState(''); const [error, setError] = useState<string | null>(null); const [typed, setTyped] = useState('');
   const [d, setD] = useState<VoiceDraft | null>(null); const [kind, setKind] = useState(''); const [qty, setQty] = useState(''); const [batch, setBatch] = useState(''); const [day, setDay] = useState<'TODAY' | 'YESTERDAY'>('TODAY'); const [sex, setSex] = useState(''); const [sample, setSample] = useState(''); const [busy, setBusy] = useState(false); const [synced, setSynced] = useState(true);
   const session = useRef<{ stop: () => void } | null>(null); useEffect(() => () => { session.current?.stop(); speechOut.stop(); }, []);

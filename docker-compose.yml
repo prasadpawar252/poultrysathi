@@ -1,0 +1,84 @@
+# Whole system on one computer:  docker compose up --build      Demo farm:  docker compose --profile demo run --rm demo
+# The passwords here are for a developer's computer only. Production uses the Helm chart and its own secrets.
+name: poultrysaathi
+x-api: &api
+  image: poultrysaathi/api:dev
+  build: { context: ., dockerfile: deploy/docker/Dockerfile, target: api }
+  environment: &env
+    DATABASE_URL: postgresql://ps_app:dev-app-password@postgres:5432/poultrysaathi
+    REDIS_URL: redis://redis:6379
+    JWT_SECRET: ${JWT_SECRET:-local-development-secret-not-for-production-use}
+    PUBLIC_URL: http://localhost:3000
+    SECURE_COOKIES: "false"
+    API_DOCS: "true"
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+    VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+    LOGIN_ATTEMPTS_PER_MINUTE: ${LOGIN_ATTEMPTS_PER_MINUTE:-30}
+    REQUESTS_PER_MINUTE: ${REQUESTS_PER_MINUTE:-600}
+    OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+  volumes: [files:/data]
+  restart: unless-stopped
+services:
+  postgres:
+    image: postgres:16.12-alpine
+    environment: { POSTGRES_USER: ps_owner, POSTGRES_PASSWORD: dev-owner-password, POSTGRES_DB: poultrysaathi }
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U ps_owner -d poultrysaathi"], interval: 3s, timeout: 3s, retries: 20 }
+    restart: unless-stopped
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes: [redis:/data]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 3s, timeout: 3s, retries: 20 }
+    restart: unless-stopped
+  migrate:
+    image: poultrysaathi/migrate:dev
+    build: { context: ., dockerfile: deploy/docker/Dockerfile, target: migrate }
+    environment: { MIGRATION_DATABASE_URL: "postgresql://ps_owner:dev-owner-password@postgres:5432/poultrysaathi", APP_DB_PASSWORD: dev-app-password }
+    depends_on: { postgres: { condition: service_healthy } }
+  api:
+    <<: *api
+    ports: ["4000:4000"]
+    depends_on: { migrate: { condition: service_completed_successfully }, redis: { condition: service_healthy } }
+  worker:
+    <<: *api
+    command: ["node", "--import", "./dist/tracing.js", "dist/worker.js"]
+    healthcheck: { test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9465/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"], interval: 15s, timeout: 4s, start_period: 20s }
+    depends_on: { migrate: { condition: service_completed_successfully }, redis: { condition: service_healthy } }
+  web:
+    image: poultrysaathi/web:dev
+    build: { context: ., dockerfile: deploy/docker/Dockerfile, target: web }
+    environment: { API_URL: http://api:4000 }
+    ports: ["3000:3000"]
+    depends_on: { api: { condition: service_healthy } }
+    restart: unless-stopped
+  demo:
+    <<: *api
+    profiles: [demo]
+    restart: "no"
+    command: ["node", "dist/db/seed.js"]
+    environment: { <<: *env, ALLOW_DEMO_SEED: "true" }
+    depends_on: { api: { condition: service_healthy } }
+  # Monitoring:  OTEL_EXPORTER_OTLP_ENDPOINT=http://otel:4318 docker compose --profile monitoring up -d      Grafana: http://localhost:3001
+  prometheus:
+    image: prom/prometheus:v3.7.3
+    profiles: [monitoring]
+    volumes: [./deploy/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro, ./deploy/helm/poultrysaathi/files/alerts.yml:/etc/prometheus/alerts.yml:ro]
+    ports: ["127.0.0.1:9090:9090"]
+  otel:
+    image: otel/opentelemetry-collector:0.139.0
+    profiles: [monitoring]
+    volumes: [./deploy/monitoring/otel-collector.yml:/etc/otelcol/config.yaml:ro]
+  tempo:
+    image: grafana/tempo:2.9.0
+    profiles: [monitoring]
+    command: ["-config.file=/etc/tempo.yml"]
+    volumes: [./deploy/monitoring/tempo.yml:/etc/tempo.yml:ro]
+  grafana:
+    image: grafana/grafana:12.2.1
+    profiles: [monitoring]
+    environment: { GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_PASSWORD:-local-only}", GF_ANALYTICS_REPORTING_ENABLED: "false", GF_ANALYTICS_CHECK_FOR_UPDATES: "false" }
+    volumes: [./deploy/monitoring/grafana/datasources:/etc/grafana/provisioning/datasources:ro, ./deploy/monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards:ro, ./deploy/helm/poultrysaathi/files/dashboard.json:/var/lib/grafana/dashboards/poultrysaathi.json:ro]
+    ports: ["127.0.0.1:3001:3000"]
+volumes: { db: {}, redis: {}, files: {} }

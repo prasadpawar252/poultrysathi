@@ -1,0 +1,35 @@
+groups:
+  - name: poultrysaathi
+    rules:
+      - alert: ApiDown
+        expr: absent(ps_process_start_time_seconds{app_kubernetes_io_component="api"})
+        for: 3m
+        labels: { severity: critical }
+        annotations: { summary: No API server is reporting. Farmers can still record on their phones; entries will sync later. }
+      - alert: ApiErrors
+        expr: sum(rate(ps_http_request_seconds_count{status=~"5.."}[5m])) / sum(rate(ps_http_request_seconds_count[5m])) > 0.02
+        for: 10m
+        labels: { severity: critical }
+        annotations: { summary: More than 2% of requests fail on the server }
+      - alert: ApiSlow
+        expr: histogram_quantile(0.95, sum by (le) (rate(ps_http_request_seconds_bucket{route!~".*reports.*"}[10m]))) > 1.5
+        for: 15m
+        labels: { severity: warning }
+        annotations: { summary: 1 in 20 requests takes longer than 1.5 seconds }
+      - alert: OfflineEntriesRejected
+        expr: sum(increase(ps_offline_sync_total{result!="ok"}[1h])) > 20
+        labels: { severity: warning }
+        annotations: { summary: Many entries sent from phones are being rejected. Check for a wrong rule or an old app version. }
+      - alert: BackgroundJobsFailing
+        expr: sum by (job) (increase(ps_jobs_total{result="failed"}[1h])) > 2
+        labels: { severity: warning }
+        annotations: { summary: "Background job {{ $labels.job }} keeps failing" }
+      - alert: RemindersStopped
+        expr: absent(ps_jobs_total{result="ok"}) or sum(increase(ps_jobs_total{result="ok"}[30m])) == 0
+        for: 30m
+        labels: { severity: critical }
+        annotations: { summary: The worker has finished no jobs for 30 minutes. Reminders and messages are not going out. }
+      - alert: MessagesFailing
+        expr: sum by (channel) (increase(ps_notification_deliveries_total{result="FAILED"}[1h])) > 10
+        labels: { severity: warning }
+        annotations: { summary: "Messages by {{ $labels.channel }} are failing" }

@@ -1,0 +1,76 @@
+{{- /* The API and the worker share one image and one configuration. Neither gets the owner's database password. */ -}}
+{{- range $part := list "api" "worker" }}
+{{- $v := index $.Values $part }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: {{ $.Release.Name }}-{{ $part }}, labels: {{ include "ps.labels" $ | fromYaml | toJson }}, annotations: {{ toJson ($.Values.api.annotations | default dict) }} }
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: {{ $.Release.Name }}-{{ $part }}, labels: {{ include "ps.labels" $ | fromYaml | toJson }} }
+spec:
+  {{- if not (and $v.autoscaling $v.autoscaling.enabled) }}
+  replicas: {{ $v.replicas }}
+  {{- end }}
+  revisionHistoryLimit: 5
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector: { matchLabels: {{ include "ps.pick" (dict "root" $ "part" $part) | fromYaml | toJson }} }
+  template:
+    metadata:
+      labels: {{ include "ps.pick" (dict "root" $ "part" $part) | fromYaml | toJson }}
+      annotations: { checksum/config: {{ include (print $.Template.BasePath "/config.yaml") $ | sha256sum }} }
+    spec:
+      serviceAccountName: {{ $.Release.Name }}-{{ $part }}
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 40
+      {{- include "ps.pullSecrets" $ | nindent 6 }}
+      securityContext: {{- include "ps.podSecurity" $ | nindent 8 }}
+      {{- include "ps.spread" (dict "root" $ "part" $part) | nindent 6 }}
+      containers:
+        - name: {{ $part }}
+          image: {{ include "ps.image" (dict "root" $ "name" "api") }}
+          imagePullPolicy: {{ $.Values.image.pullPolicy }}
+          command: ["node", "--import", "./dist/tracing.js", "dist/{{ eq $part "api" | ternary "main" "worker" }}.js"]
+          securityContext: {{- include "ps.containerSecurity" $ | nindent 12 }}
+          envFrom: [{ configMapRef: { name: {{ $.Release.Name }}-config } }]
+          env:
+            - { name: OTEL_SERVICE_NAME, value: poultrysaathi-{{ $part }} }
+            - { name: METRICS_PORT, value: "9464" }
+            {{- range $k := list "DATABASE_URL" "REDIS_URL" "JWT_SECRET" }}
+            - { name: {{ $k }}, valueFrom: { secretKeyRef: { name: {{ $.Values.existingSecret }}, key: {{ $k }} } } }
+            {{- end }}
+            {{- range $k := list "SMTP_URL" "MESSAGE_WEBHOOK_TOKEN" "VAPID_PRIVATE_KEY" "ANTHROPIC_API_KEY" "AWS_ACCESS_KEY_ID" "AWS_SECRET_ACCESS_KEY" }}
+            - { name: {{ $k }}, valueFrom: { secretKeyRef: { name: {{ $.Values.existingSecret }}, key: {{ $k }}, optional: true } } }
+            {{- end }}
+          {{- if eq $part "api" }}
+          ports: [{ name: http, containerPort: 4000 }, { name: metrics, containerPort: 9464 }]
+          startupProbe: { httpGet: { path: /api/v1/health/live, port: http }, periodSeconds: 3, failureThreshold: 30 }
+          livenessProbe: { httpGet: { path: /api/v1/health/live, port: http }, periodSeconds: 15, timeoutSeconds: 4, failureThreshold: 4 }
+          readinessProbe: { httpGet: { path: /api/v1/health/ready, port: http }, periodSeconds: 8, timeoutSeconds: 4 }
+          lifecycle: { preStop: { exec: { command: ["node", "-e", "setTimeout(()=>{},5000)"] } } }   # lets the load balancer stop sending first
+          {{- else }}
+          ports: [{ name: metrics, containerPort: 9464 }]
+          startupProbe: { httpGet: { path: /, port: metrics }, periodSeconds: 3, failureThreshold: 30 }
+          livenessProbe: { httpGet: { path: /, port: metrics }, periodSeconds: 20, timeoutSeconds: 4, failureThreshold: 4 }
+          readinessProbe: { httpGet: { path: /, port: metrics }, periodSeconds: 10, timeoutSeconds: 4 }
+          {{- end }}
+          resources: {{- toYaml $v.resources | nindent 12 }}
+          volumeMounts: [{ name: tmp, mountPath: /tmp }, { name: files, mountPath: /data }]
+      volumes:
+        - { name: tmp, emptyDir: {} }
+        - name: files
+          {{- if eq $part "api" }}
+          {{ include "ps.files" $ }}
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+{{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: {{ .Release.Name }}-api, labels: {{ include "ps.labels" . | fromYaml | toJson }} }
+spec:
+  selector: {{ include "ps.pick" (dict "root" . "part" "api") | fromYaml | toJson }}
+  ports: [{ name: http, port: 4000, targetPort: http }]

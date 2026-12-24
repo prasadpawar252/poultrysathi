@@ -6,9 +6,8 @@ import { ChoiceBox, FieldShell, Form, NumberBox, type FormField, DateInput } fro
 import { Photos } from '@/components/photos';
 import { Async, Badge, Button, Card, Dialog, Empty, H2, LinkButton, Notice, PageHead, Speak, cn, errorText } from '@/components/ui';
 import { KINDS, VoiceSheet } from '@/components/voice';
-import { api } from '@/lib/api';
 import { addDays, useFmt, useT } from '@/lib/i18n';
-import { go, setLeaveGuard, useQuery1 } from '@/lib/nav';
+import { setLeaveGuard, useQuery1 } from '@/lib/nav';
 import { save } from '@/lib/offline';
 import { reload, useData, useSession } from '@/lib/session';
 

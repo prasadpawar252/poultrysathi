@@ -20,6 +20,8 @@ export function useData<T = any>(path: string | null, o: { farm?: boolean; refet
   return useQuery<T, ApiError>({ queryKey: [full], queryFn: () => read<T>(full!), enabled: !!full, refetchInterval: o.refetch });
 }
 export const reload = () => queryClient.invalidateQueries();
+/** Waits for the screen to show the new numbers, so the next step never starts from old ones. Slow internet stops the wait after 8 seconds. */
+export const reloaded = () => Promise.race([reload(), new Promise((r) => setTimeout(r, 8000))]);
 
 export function setTheme(t: 'light' | 'dark' | 'system') {
   localStorage.setItem('ps_theme', t); document.cookie = `ps_theme=${t};path=/;max-age=31536000;samesite=lax`;

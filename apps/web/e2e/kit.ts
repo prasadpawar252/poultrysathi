@@ -32,7 +32,7 @@ export async function farm(c: Owner, kind = 'BROILER', birds: any = { initialCou
 /** A form field by its visible label. */
 export const field = (at: Page | Locator, label: string) => at.getByLabel(label, { exact: false }).first();
 export async function pick(at: Page | Locator, page: Page, group: string, choice: string | RegExp) {
-  const g = at.getByRole('group', { name: group }).first(); const radio = g.getByRole('radio', { name: choice }).first(); const button = g.getByRole('button').first(); await expect(radio.or(button).first()).toBeVisible();
+  const g = at.getByRole('group', { name: group }).first(); await expect(g).toBeVisible(); await expect(g.getByText(w('ui.loading'))).toHaveCount(0); const radio = g.getByRole('radio', { name: choice }).first(); const button = g.getByRole('button').first(); await expect(radio.or(button).first()).toBeVisible();
   if (await radio.count()) await g.locator('label').filter({ has: page.getByRole('radio', { name: choice }) }).first().click(); else { await button.click(); await page.getByRole('dialog', { name: w('ui.choose') }).getByRole('button', { name: choice }).first().click(); }
 }
 /** Simple Mode asks "Is this correct?" before saving; Professional Mode saves at once. */
