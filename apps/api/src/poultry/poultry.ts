@@ -32,6 +32,9 @@ type DayIn = z.infer<typeof DayBody>;
 
 const FLOW: Record<string, string[]> = { PLANNED: ['ORDERED', 'RECEIVED', 'ACTIVE', 'ARCHIVED'], ORDERED: ['RECEIVED', 'ACTIVE', 'ARCHIVED'], RECEIVED: ['ACTIVE'], ACTIVE: ['COMPLETED', 'SOLD', 'CLOSED'], TRANSFERRED: ['CLOSED'], COMPLETED: ['CLOSED', 'ACTIVE'], SOLD: ['CLOSED'], CLOSED: ['ARCHIVED'], ARCHIVED: [] };
 
+/** A day where nobody counted deaths shows as empty, never as zero. */
+const counted = (r: { deathsCounted: boolean; mortality: number; openingBirds: number }) => (r.deathsCounted ? { mortality: r.mortality, mortalityPct: S.dailyMortalityPct(r.mortality, r.openingBirds).value } : { mortality: null, mortalityMale: null, mortalityFemale: null, mortalityPct: null });
+
 @Injectable()
 export class PoultryService {
   constructor(private db: Db, private books: Books) {}
@@ -135,7 +138,7 @@ export class PoultryService {
     const opening = await this.openingOn(b.id, d);
     if (dead.t + cull.t > opening) throw new AppError('NOT_ENOUGH_BIRDS', 409, { available: opening });
     const feedKg = x.feedMaleKg != null || x.feedFemaleKg != null ? S.round((x.feedMaleKg ?? 0) + (x.feedFemaleKg ?? 0), 3) : x.feedKg ?? null;
-    const data = { openingBirds: opening, ageDays: S.birdAgeDays(b.hatchDate, dt), mortality: dead.t, mortalityMale: dead.m, mortalityFemale: dead.f, culls: cull.t, cullsMale: cull.m, cullsFemale: cull.f, mortalityReason: x.mortalityReason, feedKg, feedMaleKg: x.feedMaleKg, feedFemaleKg: x.feedFemaleKg, waterL: x.waterL, tempMinC: x.tempMinC, tempMaxC: x.tempMaxC, humidityPct: x.humidityPct, litter: x.litter, health: x.health, remarks: x.remarks };
+    const data = { openingBirds: opening, ageDays: S.birdAgeDays(b.hatchDate, dt), mortality: dead.t, mortalityMale: dead.m, mortalityFemale: dead.f, deathsCounted: x.mortality != null || x.mortalityMale != null || x.mortalityFemale != null, culls: cull.t, cullsMale: cull.m, cullsFemale: cull.f, mortalityReason: x.mortalityReason, feedKg, feedMaleKg: x.feedMaleKg, feedFemaleKg: x.feedFemaleKg, waterL: x.waterL, tempMinC: x.tempMinC, tempMaxC: x.tempMaxC, humidityPct: x.humidityPct, litter: x.litter, health: x.health, remarks: x.remarks };
     const rec = existing ? await this.db.tx.dailyRecord.update({ where: { id: existing.id }, data: { ...data, version: { increment: 1 } } })
       : await this.db.tx.dailyRecord.create({ data: { ...data, tenantId: ctx.tenantId, farmId: b.farmId, batchId: b.id, date: d, source, createdById: ctx.userId } });
     for (const [type, now, was] of [['MORTALITY', dead, { t: existing?.mortality ?? 0, m: existing?.mortalityMale, f: existing?.mortalityFemale }], ['CULL', cull, { t: existing?.culls ?? 0, m: existing?.cullsMale, f: existing?.cullsFemale }]] as const) {
@@ -203,7 +206,7 @@ export class PoultryService {
     if (['MORTALITY', 'CULLS', 'EGGS'].includes(x.kind) && !Number.isInteger(x.quantity)) throw new AppError('VALIDATION', 422, [{ field: 'quantity', code: 'WHOLE_NUMBER' }]);
     const d = day(x.date); const key = { tenantId: ctx.tenantId, batchId: b.id, date: d };
     const old = await this.db.tx.dailyRecord.findUnique({ where: { tenantId_batchId_date: key } });
-    const cur: DayIn = old ? { mortality: old.mortality, mortalityMale: old.mortalityMale, mortalityFemale: old.mortalityFemale, culls: old.culls, cullsMale: old.cullsMale, cullsFemale: old.cullsFemale, mortalityReason: old.mortalityReason, feedKg: old.feedKg === null ? null : num(old.feedKg), feedMaleKg: old.feedMaleKg === null ? null : num(old.feedMaleKg), feedFemaleKg: old.feedFemaleKg === null ? null : num(old.feedFemaleKg), waterL: old.waterL === null ? null : num(old.waterL), tempMinC: old.tempMinC, tempMaxC: old.tempMaxC, humidityPct: old.humidityPct, litter: old.litter, health: old.health, remarks: old.remarks } : {};
+    const cur: DayIn = old ? { ...(old.deathsCounted ? { mortality: old.mortality, mortalityMale: old.mortalityMale, mortalityFemale: old.mortalityFemale } : {}), culls: old.culls, cullsMale: old.cullsMale, cullsFemale: old.cullsFemale, mortalityReason: old.mortalityReason, feedKg: old.feedKg === null ? null : num(old.feedKg), feedMaleKg: old.feedMaleKg === null ? null : num(old.feedMaleKg), feedFemaleKg: old.feedFemaleKg === null ? null : num(old.feedFemaleKg), waterL: old.waterL === null ? null : num(old.waterL), tempMinC: old.tempMinC, tempMaxC: old.tempMaxC, humidityPct: old.humidityPct, litter: old.litter, health: old.health, remarks: old.remarks } : {};
     const add = (a: string, m: string, f: string, dp = 0) => {
       const c = cur as any; const both = b.liveMale > 0 && b.liveFemale > 0;
       if (both && !x.sex) throw new AppError('MALE_FEMALE_REQUIRED', 422);
@@ -225,14 +228,14 @@ export class PoultryService {
     const r = await this.db.tx.dailyRecord.findUniqueOrThrow({ where: { id: rid }, include: { batch: { select: { code: true } } } });
     const w = { batchId: r.batchId, date: r.date };
     const weighings = await this.db.tx.weightSample.findMany({ where: w }); const eggs = await this.db.tx.eggCollection.findFirst({ where: w });
-    return { ...r, closingBirds: S.birdBalance({ opening: r.openingBirds, mortality: r.mortality, culls: r.culls }), mortalityPct: S.dailyMortalityPct(r.mortality, r.openingBirds).value, weighings, eggs };
+    return { ...r, ...counted(r), closingBirds: S.birdBalance({ opening: r.openingBirds, mortality: r.mortality, culls: r.culls }), weighings, eggs };
   }
   async days(ctx: Ctx, bid: string, dt?: string) {
     const b = await this.db.tx.batch.findUnique({ where: { id: bid } }); if (!b) throw notFound('BATCH_NOT_FOUND'); ctx.need('daily:read', b.farmId);
     const rows = await this.db.tx.dailyRecord.findMany({ where: { batchId: bid, ...(dt ? { date: day(dt) } : {}) }, orderBy: { date: 'desc' }, take: 400 });
     if (dt) return rows.length ? [await this.dayView(rows[0].id)] : [];
     const w = await this.db.tx.weightSample.findMany({ where: { batchId: bid } }); const e = await this.db.tx.eggCollection.findMany({ where: { batchId: bid } });
-    return rows.map((r) => ({ ...r, mortalityPct: S.dailyMortalityPct(r.mortality, r.openingBirds).value, averageG: num(w.find((x) => +x.date === +r.date)?.averageG) || null, eggs: e.find((x) => +x.date === +r.date)?.total ?? null }));
+    return rows.map((r) => ({ ...r, ...counted(r), averageG: num(w.find((x) => +x.date === +r.date)?.averageG) || null, eggs: e.find((x) => +x.date === +r.date)?.total ?? null }));
   }
 
   /** Every measure of a batch, each with the names of inputs that are missing. */
@@ -275,7 +278,7 @@ export class PoultryService {
       batch: { ...b, ageDays: age, week: S.birdWeek(age) }, today,
       measures: {
         liveBirds: { value: b.liveCount, missing: [] }, birdsIn: { value: birdsIn, missing: [] }, deaths: { value: deaths, missing: [] }, culls: { value: culls, missing: [] },
-        dailyMortality: S.dailyMortalityPct(rec.at(-1)?.mortality, rec.at(-1)?.openingBirds), cumulativeMortality: S.cumulativeMortalityPct(deaths, birdsIn), livability: S.livabilityPct(deaths, culls, birdsIn),
+        dailyMortality: S.dailyMortalityPct(rec.findLast((r) => r.deathsCounted)?.mortality, rec.findLast((r) => r.deathsCounted)?.openingBirds), cumulativeMortality: S.cumulativeMortalityPct(deaths, birdsIn), livability: S.livabilityPct(deaths, culls, birdsIn),
         averageWeight: lastW ? { value: lastW.averageG, missing: [] } : { value: null, missing: ['averageWeight'] }, dailyGain: S.averageDailyGain(first, lastW),
         uniformity: S.uniformityPct(lastSamples.length === 1 ? (lastSamples[0].weightsG as number[] | null) : null), feedKg: feedDays.length ? { value: feedKg, missing: missingFeedDays ? ['feedDays'] : [] } : { value: null, missing: ['feedKg'] },
         feedPerBird: S.feedPerBird(feedKg || null, b.liveCount || birdsIn), waterL: { value: waterL || null, missing: waterL ? [] : ['waterL'] }, fcr,
@@ -285,7 +288,7 @@ export class PoultryService {
       missingFeedDays, feedIssuedKg: S.round(issued, 3), feedAtShedKg: S.round(issued - feedKg, 3), sold: { birds: soldBirds, kg: soldKg },
       benchmarks: { bodyWeight: lastW ? target('BODY_WEIGHT_G', lastW.ageDays) : null, fcr: target('FCR'), livability: target('LIVABILITY_PCT'), henDay: target('HEN_DAY_PCT') },
       money: canMoney ? { income, expense, profit: S.round(income - expense), byCategory, costPerBird: S.costPer(expense, birdsIn, 'birds'), costPerKg: S.costPer(expense, liveKg + soldKg || null, 'kg'), costPerEgg: b.category.tracksEggs ? S.costPer(expense, totalEggs, 'eggs') : null, feedCostPerBird: S.costPer(feedCost, birdsIn, 'birds'), feedCostPerKg: S.costPer(feedCost, liveKg + soldKg || null, 'kg'), feedCostPerEgg: b.category.tracksEggs ? S.costPer(feedCost, totalEggs, 'eggs') : null } : null,
-      weights: points, days: rec.map((r) => ({ date: iso(r.date), ageDays: r.ageDays, mortality: r.mortality, culls: r.culls, feedKg: r.feedKg, waterL: r.waterL, opening: r.openingBirds, eggs: eggs.find((e) => +e.date === +r.date)?.total ?? null })),
+      weights: points, days: rec.map((r) => ({ date: iso(r.date), ageDays: r.ageDays, mortality: counted(r).mortality, culls: r.culls, feedKg: r.feedKg, waterL: r.waterL, opening: r.openingBirds, eggs: eggs.find((e) => +e.date === +r.date)?.total ?? null })),
     };
   }
   async timeline(ctx: Ctx, bid: string) {

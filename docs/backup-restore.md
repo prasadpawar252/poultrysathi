@@ -27,4 +27,4 @@ RESTORE_DATABASE_URL='postgresql://ps_owner:…/poultrysaathi_restored' deploy/s
 4. Run `deploy/scripts/smoke.sh`, sign in, and check one farm. Keep the old database until you are sure.
 
 ## Drill
-Do this every three months and write down the time it took. A drill on 24/12/2026 with the demo farm (77 tables) restored every row that was in the backup, kept row security on all tables, and refused a second restore into the same database.
+Do this every three months and write down the time it took. A drill on 24/12/2026 with demonstration and test farms gave back every row of all 77 tables unchanged (compared by checksum), kept row security on all of them, and refused a second restore into the same database.

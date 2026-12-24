@@ -80,6 +80,7 @@ The full description, with request fields, is in [openapi.json](openapi.json). W
 | GET | `/api/v1/attendance` |
 | POST | `/api/v1/attendance` |
 | GET | `/api/v1/attendance/month` |
+| GET | `/api/v1/attendance/mine` |
 | POST | `/api/v1/attendance/check` |
 | GET | `/api/v1/leaves` |
 | POST | `/api/v1/leaves` |

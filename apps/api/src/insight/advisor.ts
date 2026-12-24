@@ -67,7 +67,7 @@ export class AdvisorService {
       default: for (const b of list.slice(0, 4)) {
         const v = await view(b.id); const m = v.measures; add('ACTUAL', 'batchNow', { batch: b.code, count: b.liveCount, age: b.ageDays, week: b.week });
         if (topic === 'MORTALITY' || topic === 'PERFORMANCE') {
-          add('ACTUAL', 'deaths', { total: m.deaths.value, pct: m.cumulativeMortality.value ?? 0 }); const r = v.days.slice(-7); const avg = (a: any[]) => S.round(a.reduce((t, d) => t + d.mortality, 0) / a.length, 1);
+          add('ACTUAL', 'deaths', { total: m.deaths.value, pct: m.cumulativeMortality.value ?? 0 }); const r = v.days.filter((d: any) => d.mortality !== null).slice(-7); const avg = (a: any[]) => S.round(a.reduce((t, d) => t + d.mortality, 0) / a.length, 1);
           if (r.length >= 4) { const now = avg(r.slice(-3)), before = avg(r.slice(0, -3)); add('ACTUAL', now > before ? 'deathsUp' : 'deathsNotUp', { now, before }); if (now > before && topic === 'MORTALITY') { const water = r.filter((d: any) => d.waterL != null); if (water.length >= 2 && water.at(-1).waterL < water[0].waterL * 0.9) add('ACTUAL', 'waterDown', { from: water[0].waterL, to: water.at(-1).waterL }); add('VET', 'deathsVet'); add('ACTION', 'inspectShed', { batch: b.code }, { priority: 'HIGH', link: '/app/guides/DAILY_INSPECTION' }); } } else miss.push('fourDays');
           if (v.benchmarks.livability) add('BENCHMARK', 'benchLivability', { value: v.benchmarks.livability.value, source: v.benchmarks.livability.source });
         }

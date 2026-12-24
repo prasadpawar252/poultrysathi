@@ -509,6 +509,7 @@ model DailyRecord {
   mortality       Int      @default(0)
   mortalityMale   Int?
   mortalityFemale Int?
+  deathsCounted   Boolean  @default(true)
   culls           Int      @default(0)
   cullsMale       Int?
   cullsFemale     Int?

@@ -314,6 +314,7 @@ erDiagram
     Int mortality
     Int mortalityMale
     Int mortalityFemale
+    Boolean deathsCounted
     Int culls
     Int cullsMale
     Int cullsFemale

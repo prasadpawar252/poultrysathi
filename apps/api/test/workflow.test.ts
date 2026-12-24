@@ -142,4 +142,11 @@ describe('money, transfer, closure', () => {
     for (const timezone of ['Pacific/Kiritimati', 'Pacific/Pago_Pago']) { await c.patch('/tenant', { timezone }); expect((await c.get('/home')).today).toBe(inZone(timezone)); }
     await c.patch('/tenant', { timezone: 'Asia/Kolkata' }); expect((await c.get('/home')).today).toBe(today);
   });
+  it('never shows zero deaths when nobody counted them', async () => {
+    const b = await c.post('/batches', { farmId: f.farm.id, categoryId: f.cat('BROILER'), hatchDate: ago(5), placementDate: ago(5), initialCount: 200 });
+    const mine = async () => (await c.get('/home')).batches.find((x: any) => x.id === b.id); const dayOf = async () => (await c.get(`/batches/${b.id}`)).days.at(-1);
+    await c.post('/quick-entries', { batchId: b.id, date: today, kind: 'FEED', quantity: 10 }); expect((await dayOf()).mortality).toBeNull(); expect((await mine()).recordedToday).toBe(false); expect((await c.get(`/batches/${b.id}`)).measures.dailyMortality.value).toBeNull();
+    await c.post('/quick-entries', { batchId: b.id, date: today, kind: 'MORTALITY', quantity: 2 }); await c.post('/quick-entries', { batchId: b.id, date: today, kind: 'WATER', quantity: 30 });
+    expect(await dayOf()).toMatchObject({ mortality: 2, feedKg: 10, waterL: 30 }); expect(await mine()).toMatchObject({ recordedToday: true, liveCount: 198 });
+  });
 });
