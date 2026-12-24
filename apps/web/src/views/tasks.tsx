@@ -1,0 +1,40 @@
+'use client';
+import { Check, Plus } from 'lucide-react';
+import { useState } from 'react';
+import { ActionButton, ChoiceBox, FieldShell, FormDialog, post, useRefChoices } from '@/components/form';
+import { Photos } from '@/components/photos';
+import { Async, Badge, Button, Dialog, Empty, LinkButton, Notice, PageHead, Speak, Status, Tabs, cn, errorText, useToast } from '@/components/ui';
+import { useFmt, useT } from '@/lib/i18n';
+import { setQuery, useQuery1 } from '@/lib/nav';
+import { save } from '@/lib/offline';
+import { reload, useData, useSession } from '@/lib/session';
+import { taskText } from './home';
+
+const TABS = ['TODAY', 'OVERDUE', 'UPCOMING', 'DONE'] as const;
+export default function Tasks() {
+  const t = useT(); const { can, farmId } = useSession(); const tab = (useQuery1('tab') ?? 'TODAY') as (typeof TABS)[number]; const q = useData<any[]>(`tasks?status=${tab}`); const [add, setAdd] = useState(false); const [open, setOpen] = useState<any>(null); const boss = can('task:write');
+  return <div><PageHead art="calendar" title={t('nav.tasks')} actions={<>{q.data && <Speak text={() => q.data!.filter((x) => x.status === 'PENDING').map((x) => taskText(t, x)).join('. ') || t('home.allDone')} />}{boss && <><ActionButton kind="outline" path="tasks/plan">{t('task.refresh')}</ActionButton><Button onClick={() => setAdd(true)}><Plus aria-hidden />{t('task.new')}</Button></>}</>} />
+    <Tabs label={t('nav.tasks')} value={tab} onChange={(v) => setQuery({ tab: v })} tabs={TABS.map((k) => [k, t(`e.${k}`)])} />
+    <Async q={q} empty={<Empty art="hen" title={t(tab === 'TODAY' ? 'home.allDone' : 'task.none')} />}>{(list) => <ul className="space-y-3">{list.map((x) => <Task key={x.id} x={x} boss={boss} open={() => setOpen(x)} />)}</ul>}</Async>
+    <FormDialog open={add} onClose={() => setAdd(false)} title={t('task.new')} values={{ farmId }} submit={(v, id) => post('tasks')({ ...v, checklist: v.checklist ? String(v.checklist).split('\n').map((s) => s.trim()).filter(Boolean) : null }, id)} fields={[{ name: 'farmId', type: 'ref', ref: 'farms', required: true }, { name: 'title', type: 'text', required: true, label: t('task.what') }, { name: 'employeeId', type: 'ref', ref: 'employees' }, { name: 'dueDate', type: 'date', required: true, default: new Date().toISOString().slice(0, 10) }, { name: 'priority', type: 'enum', options: ['LOW', 'NORMAL', 'HIGH'], default: 'NORMAL', required: true, more: true }, { name: 'batchId', type: 'ref', ref: 'batches', more: true }, { name: 'shedId', type: 'ref', ref: 'sheds', more: true }, { name: 'instructions', type: 'long', more: true }, { name: 'checklist', type: 'long', more: true, hint: t('task.checklistHint') }, { name: 'requiresApproval', type: 'bool', label: t('task.needsApproval'), more: true }]} />
+    {open && <Detail x={open} boss={boss} close={() => setOpen(null)} />}</div>;
+}
+function useComplete() {
+  const t = useT(); const toast = useToast();
+  return async (x: any, body: any = {}) => { try { const r = await save(`tasks/${x.id}/act`, { action: 'COMPLETE', ...body }, 'task.doneLabel', { task: taskText(t, x) }); toast(t(r.synced ? 'task.done' : 'ui.savedOnDevice'), r.synced ? 'good' : 'warn'); void reload(); return true; } catch (e) { toast(errorText(t, e), 'bad'); return false; } };
+}
+function Task({ x, boss, open }: { x: any; boss: boolean; open: () => void }) {
+  const t = useT(); const f = useFmt(); const complete = useComplete(); const [busy, setBusy] = useState(false); const pending = x.status === 'PENDING'; const link = x.titleKey === 'act.DAILY_RECORD' || x.titleKey === 'act.EGG_COLLECTION' || x.titleKey?.startsWith('act.WEIGHING') ? `/app/entry?batch=${x.batchId}` : x.titleKey === 'act.HEALTH' ? '/app/health' : x.titleKey === 'act.INCUBATION_READING' || x.titleKey === 'act.HATCH_DUE' ? '/app/hatchery?tab=incubation' : null;
+  return <li className={cn('flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-line bg-surface p-4 shadow-card', !pending && 'opacity-80')}><button type="button" onClick={open} className="min-w-0 flex-1 basis-56 text-left"><span className={cn('block text-lg font-semibold', x.status === 'DONE' && 'line-through')}>{taskText(t, x)}</span><span className="block text-muted">{[x.batch?.code, x.shed?.name, x.employee?.name ?? t('task.anyone'), f.date(x.dueDate)].filter(Boolean).join(' · ')}</span></button>
+    {x.priority === 'HIGH' && pending && <Badge tone="warn">{t('e.HIGH')}</Badge>}{!pending && <Status v={x.status} />}
+    <div className="flex gap-2 max-sm:w-full">{pending && link && <LinkButton kind="outline" className="flex-1" href={link}>{t('task.open')}</LinkButton>}{pending && !x.checklist && <Button className="flex-1" busy={busy} onClick={async () => { setBusy(true); await complete(x); setBusy(false); }}><Check aria-hidden />{t('task.markDone')}</Button>}{pending && x.checklist && <Button className="flex-1" onClick={open}>{t('task.checklist')}</Button>}{boss && x.status === 'AWAITING_APPROVAL' && <><ActionButton path={`tasks/${x.id}/act`} body={{ action: 'APPROVE' }}>{t('ui.approve')}</ActionButton><ActionButton kind="outline" path={`tasks/${x.id}/act`} body={{ action: 'REJECT' }}>{t('task.redo')}</ActionButton></>}</div></li>;
+}
+function Detail({ x, boss, close }: { x: any; boss: boolean; close: () => void }) {
+  const t = useT(); const f = useFmt(); const complete = useComplete(); const [list, setList] = useState<{ text: string; done: boolean }[]>(x.checklist ?? []); const [remarks, setRemarks] = useState(''); const [who, setWho] = useState(x.employeeId ?? ''); const people = useRefChoices(boss ? 'employees' : undefined, { farmId: x.farmId }); const pending = x.status === 'PENDING'; const guide = x.sopCode && `/app/guides/${x.sopCode}`;
+  return <Dialog open onClose={close} title={taskText(t, x)}><div className="space-y-5"><p className="text-muted">{[x.farm?.name, x.batch?.code, x.shed?.name, f.date(x.dueDate)].filter(Boolean).join(' · ')}</p>{x.reason && t.has(x.reason) && <Notice tone="plain"><strong>{t('task.why')}</strong> {t(x.reason, x.params)}</Notice>}{x.instructions && <p className="whitespace-pre-wrap">{x.instructions}</p>}{x.remarks && <p>{t('f.remarks')}: {x.remarks}</p>}
+    {guide && <LinkButton kind="soft" href={guide}>{t('task.showHow')}</LinkButton>}{list.length > 0 && <fieldset><legend className="mb-2 font-medium">{t('f.checklist')}</legend>{list.map((c, i) => <label key={i} className="flex min-h-12 items-center gap-3"><input type="checkbox" disabled={!pending} checked={c.done} onChange={() => setList(list.map((y, n) => (n === i ? { ...y, done: !y.done } : y)))} className="size-7 accent-brand" />{c.text}</label>)}</fieldset>}
+    <Photos entity="task" id={x.id} canAdd={pending} />
+    {pending && <><FieldShell id="tr" label={t('f.remarks')} optional><textarea id="tr" rows={2} value={remarks} onChange={(e) => setRemarks(e.target.value)} className="w-full rounded-xl border border-field bg-surface p-3" /></FieldShell><Button size="lg" className="w-full" disabled={list.some((c) => !c.done)} onClick={async () => { if (await complete(x, { remarks: remarks || null, checklist: list.length ? list : null })) close(); }}><Check aria-hidden />{t('task.markDone')}</Button></>}
+    {boss && pending && <div className="space-y-3 border-t border-line pt-4"><FieldShell id="tw" group label={t('task.giveTo')}><ChoiceBox id="tw" labelledBy="tw-l" value={who} onChange={setWho} choices={people.choices} loading={people.loading} /></FieldShell><div className="flex gap-3"><ActionButton kind="soft" disabled={!who || who === x.employeeId} path={`tasks/${x.id}/act`} body={{ action: 'ASSIGN', employeeId: who }} onDone={close}>{t('task.assign')}</ActionButton><ActionButton kind="ghost" className="text-danger-ink" confirm={t('task.cancelSure')} path={`tasks/${x.id}/act`} body={{ action: 'CANCEL' }} onDone={close}>{t('task.cancel')}</ActionButton></div></div>}
+    {boss && x.status === 'DONE' && <ActionButton kind="outline" path={`tasks/${x.id}/act`} body={{ action: 'REOPEN' }} onDone={close}>{t('task.reopen')}</ActionButton>}</div></Dialog>;
+}

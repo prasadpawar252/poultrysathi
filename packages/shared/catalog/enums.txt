@@ -126,7 +126,7 @@ e.HEALTH_CHECK|Health check|आरोग्य तपासणी|स्वा�
 e.LOW|Low|कमी|कम
 e.MEDIUM|Medium|मध्यम|मध्यम
 e.NORMAL|Normal|सामान्य|सामान्य
-e.HIGH|High|जास्त|ज़्यादा
+e.HIGH|Important|महत्त्वाचे|ज़रूरी
 e.OPEN|Open|सुरू|खुला
 e.VET_INFORMED|Veterinarian informed|पशुवैद्यांना कळवले|पशु चिकित्सक को बताया
 e.RESOLVED|Solved|सुटले|हल हुआ

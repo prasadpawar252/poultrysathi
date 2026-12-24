@@ -1,0 +1,25 @@
+'use client';
+import { Table2 } from 'lucide-react';
+import { useState } from 'react';
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { useFmt, useT } from '@/lib/i18n';
+import { Card } from './ui';
+
+export interface Series { key: string; label: string }
+const COLORS = ['var(--s1)', 'var(--s2)', 'var(--s3)'];
+/** One measure scale per chart, a table behind every chart, and gaps where a day was not recorded. */
+export function Chart({ title, sub, data, x, series, kind = 'line', unit = '', money, xLabel, target }: { title: string; sub?: string; data: Record<string, any>[]; x: string; series: Series[]; kind?: 'line' | 'area' | 'bar'; unit?: string; money?: boolean; xLabel?: (v: any) => string; target?: { value: number; label: string } }) {
+  const t = useT(); const f = useFmt(); const [table, setTable] = useState(false); const lx = xLabel ?? ((v: any) => (/^\d{4}-\d\d-\d\d/.test(String(v)) ? f.short(v) : String(v))); const val = (v: any) => (v == null ? '–' : money ? f.money(v) : `${f.num(v)}${unit}`);
+  const has = data.some((d) => series.some((s) => d[s.key] != null)); const C: any = kind === 'bar' ? BarChart : kind === 'area' ? AreaChart : LineChart; const big = Math.max(0, ...data.flatMap((d) => series.map((s) => Math.abs(Number(d[s.key]) || 0)))) >= 10_000;
+  return (
+    <Card className="min-w-0"><div className="mb-3 flex items-start gap-2"><div className="flex-1"><h3 className="text-lg">{title}</h3>{sub && <p className="text-sm text-muted">{sub}</p>}</div>{has && <button type="button" aria-pressed={table} onClick={() => setTable(!table)} className="inline-flex min-h-9 items-center gap-1 rounded-lg px-2 text-sm text-muted hover:bg-sunken"><Table2 className="size-4" aria-hidden />{table ? t('ui.showChart') : t('ui.showTable')}</button>}</div>
+      {!has ? <p className="py-10 text-center text-muted">{t('c.noData')}</p> : table ? <div className="max-h-64 overflow-auto" tabIndex={0} role="region" aria-label={title}><table className="w-full text-sm"><thead><tr className="border-b border-line text-left text-muted"><th scope="col" className="py-1">{t('ui.when')}</th>{series.map((s) => <th key={s.key} scope="col" className="text-right">{s.label}</th>)}</tr></thead><tbody>{data.map((d, i) => <tr key={i} className="border-b border-line"><td className="py-1">{lx(d[x])}</td>{series.map((s) => <td key={s.key} className="text-right">{val(d[s.key])}</td>)}</tr>)}</tbody></table></div>
+      : <><figure role="img" aria-label={`${title}. ${series.map((s) => { const l = data.findLast((d) => d[s.key] != null); return `${s.label}: ${l ? val(l[s.key]) : '–'}`; }).join(', ')}`} className="h-56"><ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 400, height: 224 }}><C data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }} barGap={2} accessibilityLayer={false}>
+        <CartesianGrid vertical={false} stroke="var(--grid)" /><XAxis dataKey={x} tickFormatter={lx} tick={{ fill: 'var(--muted)', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'var(--grid)' }} minTickGap={24} /><YAxis width={48} tickFormatter={(v: number) => (big ? f.compact(v) : f.num(v))} tick={{ fill: 'var(--muted)', fontSize: 12 }} tickLine={false} axisLine={false} domain={kind === 'line' ? ['auto', 'auto'] : [0, 'auto']} />
+        <Tooltip cursor={{ stroke: 'var(--muted)', fill: 'var(--sunken)', strokeWidth: 1 }} content={({ active, payload, label }: any) => active && payload?.length ? <div className="rounded-lg border border-line bg-surface px-3 py-2 text-sm shadow-lg"><div className="text-muted">{lx(label)}</div>{payload.map((p: any) => <div key={p.dataKey} className="flex items-center gap-2"><span className="size-2.5 rounded-full" style={{ background: p.color }} />{series.find((s) => s.key === p.dataKey)?.label}: <strong>{val(p.value)}</strong></div>)}</div> : null} />
+        {target && <ReferenceLine y={target.value} stroke="var(--muted)" strokeWidth={1.5} strokeDasharray="6 4" label={{ value: `${target.label} ${val(target.value)}`, fill: 'var(--muted)', fontSize: 12, position: 'insideTopLeft' }} />}
+        {series.map((s, i) => kind === 'bar' ? <Bar key={s.key} dataKey={s.key} fill={COLORS[i]} radius={[4, 4, 0, 0]} maxBarSize={24} isAnimationActive={false} /> : kind === 'area' ? <Area key={s.key} dataKey={s.key} stroke={COLORS[i]} strokeWidth={2} fill={COLORS[i]} fillOpacity={0.1} isAnimationActive={false} dot={false} activeDot={{ r: 5, stroke: 'var(--surface)', strokeWidth: 2 }} /> : <Line key={s.key} dataKey={s.key} stroke={COLORS[i]} strokeWidth={2} isAnimationActive={false} dot={data.length < 16 ? { r: 4, fill: COLORS[i], stroke: 'var(--surface)', strokeWidth: 2 } : false} activeDot={{ r: 5, stroke: 'var(--surface)', strokeWidth: 2 }} />)}
+      </C></ResponsiveContainer></figure>{series.length > 1 && <ul className="mt-2 flex flex-wrap gap-4 text-sm">{series.map((s, i) => <li key={s.key} className="flex items-center gap-1.5"><span className="size-3 rounded-sm" style={{ background: COLORS[i] }} />{s.label}</li>)}</ul>}</>}
+    </Card>
+  );
+}

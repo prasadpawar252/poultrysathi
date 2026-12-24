@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+@import '@fontsource/mukta/400.css';
+@import '@fontsource/mukta/500.css';
+@import '@fontsource/mukta/600.css';
+@import '@fontsource/mukta/700.css';
+@import '@fontsource/baloo-2/600.css';
+@import '@fontsource/baloo-2/700.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant pro (&:where([data-ui='PROFESSIONAL'], [data-ui='PROFESSIONAL'] *));
+
+:root {
+  color-scheme: light;
+  --bg: #fbf6ea; --surface: #ffffff; --sunken: #f4edda; --ink: #1f2a1c; --muted: #566150; --line: #e3dbc4; --field: #8b927f;
+  --brand: #1b7539; --brand-strong: #135a2b; --brand-ink: #ffffff; --brand-soft: #e3f1df; --brand-text: #14602f;
+  --sun: #f6c945; --sun-soft: #fff3cb; --sun-ink: #5a4100;
+  --danger: #b3261e; --danger-soft: #fbe6e2; --danger-ink: #8c1d17; --warn-soft: #fff0c9; --warn-ink: #6f4a00;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --grid: #e6e0d0; --shadow: 0 1px 2px rgb(66 52 18 / 0.07);
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121710; --surface: #1c2319; --sunken: #161c13; --ink: #eef2e8; --muted: #adb8a4; --line: #323d2d; --field: #76826d;
+  --brand: #6fca88; --brand-strong: #8ad89f; --brand-ink: #0d1d11; --brand-soft: #233a28; --brand-text: #95dca8;
+  --sun: #e8bb3a; --sun-soft: #3a3217; --sun-ink: #f7dd8d;
+  --danger: #f08b80; --danger-soft: #45211d; --danger-ink: #ffb9b0; --warn-soft: #3f3213; --warn-ink: #f6d383;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --grid: #2d3728; --shadow: none;
+}
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-sunken: var(--sunken); --color-ink: var(--ink); --color-muted: var(--muted); --color-line: var(--line); --color-field: var(--field);
+  --color-brand: var(--brand); --color-brand-strong: var(--brand-strong); --color-brand-ink: var(--brand-ink); --color-brand-soft: var(--brand-soft); --color-brand-text: var(--brand-text);
+  --color-sun: var(--sun); --color-sun-soft: var(--sun-soft); --color-sun-ink: var(--sun-ink);
+  --color-danger: var(--danger); --color-danger-soft: var(--danger-soft); --color-danger-ink: var(--danger-ink); --color-warn-soft: var(--warn-soft); --color-warn-ink: var(--warn-ink);
+  --font-sans: 'Mukta', system-ui, sans-serif; --font-display: 'Baloo 2', 'Mukta', system-ui, sans-serif;
+  --shadow-card: var(--shadow);
+}
+@layer base {
+  html { background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-text-size-adjust: 100%; }
+  /* Simple Mode is larger everywhere: every rem-based size follows. */
+  html[data-ui='SIMPLE'] { font-size: 112.5%; }
+  body { line-height: 1.5; font-size: 1rem; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+  button, [role='button'], a, label { touch-action: manipulation; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+  table { font-variant-numeric: tabular-nums; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+@media print { nav, header, .no-print { display: none !important; } }
+@keyframes bob { 50% { transform: translateY(-4%); } }
+@keyframes ring { from { transform: scale(1); opacity: 0.5; } to { transform: scale(1.7); opacity: 0; } }
+
+.date-box:not(:focus-within) input::-webkit-datetime-edit { opacity: 0; }
+.date-box:focus-within .date-text { display: none; }
+@supports not selector(::-webkit-datetime-edit) { .date-text { display: none; } }

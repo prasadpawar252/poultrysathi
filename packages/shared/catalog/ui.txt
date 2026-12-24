@@ -1,0 +1,762 @@
+# Shared controls
+c.yes|Yes|होय|हाँ
+c.no|No|नाही|नहीं
+c.total|Total|एकूण|कुल
+c.noData|No records for this period|या काळातील नोंदी नाहीत|इस अवधि के रिकॉर्ड नहीं हैं
+ui.actions|Actions|कृती|कार्य
+ui.add|Add|जोडा|जोड़ें
+ui.addLine|Add another|आणखी एक जोडा|एक और जोड़ें
+ui.addPhoto|Add photo|फोटो जोडा|फ़ोटो जोड़ें
+ui.addTo|Add: {name}|नवीन जोडा: {name}|नया जोड़ें: {name}
+ui.all|All|सर्व|सभी
+ui.allFarms|All farms|सर्व फार्म|सभी फार्म
+ui.allSynced|All records are safe online|सर्व नोंदी ऑनलाइन सुरक्षित आहेत|सभी रिकॉर्ड ऑनलाइन सुरक्षित हैं
+ui.approve|Approve|मंजूर करा|मंज़ूर करें
+ui.approvedBy|Approved by {name}|मंजुरी: {name}|मंज़ूरी: {name}
+ui.back|Back|मागे|पीछे
+ui.cancel|Cancel|रद्द करा|रद्द करें
+ui.change|Change|बदला|बदलें
+ui.checkBeforeSave|Read this once. Save only if it is right.|हे एकदा वाचा. बरोबर असेल तरच सेव्ह करा.|इसे एक बार पढ़ें. सही हो तभी सेव करें.
+ui.choose|Choose|निवडा|चुनें
+ui.chooseFarm|Choose farm|फार्म निवडा|फार्म चुनें
+ui.chooseLanguage|Choose your language|तुमची भाषा निवडा|अपनी भाषा चुनें
+ui.clearChoice|Choose nothing|काहीही निवडू नका|कुछ न चुनें
+ui.close|Close|बंद करा|बंद करें
+ui.continueAnyway|Continue anyway|तरीही पुढे जा|फिर भी आगे बढ़ें
+ui.days|{count} days|{count} दिवस|{count} दिन
+ui.demoData|Demo farm. These are sample records, not a real business.|डेमो फार्म. या नमुना नोंदी आहेत, खरा व्यवसाय नाही.|डेमो फार्म. ये नमूना रिकॉर्ड हैं, असली कारोबार नहीं.
+ui.edit|Edit|बदल करा|बदलाव करें
+ui.isThisCorrect|Is this correct?|हे बरोबर आहे का?|क्या यह सही है?
+ui.language|Language|भाषा|भाषा
+ui.less|Less|कमी करा|कम करें
+ui.moreCount|More|वाढवा|बढ़ाएं
+ui.listen|Listen|ऐका|सुनें
+ui.loading|Loading|लोड होत आहे|लोड हो रहा है
+ui.logIn|Log in|लॉगिन करा|लॉगिन करें
+ui.logOut|Log out|लॉगआउट करा|लॉगआउट करें
+ui.moreDetails|More details|अधिक माहिती|और जानकारी
+ui.next|Next|पुढे|आगे
+ui.nextPage|Next|पुढील|अगला
+ui.previous|Previous|मागील|पिछला
+ui.noVoiceInstalled|This phone has no voice for your language. Add one in the phone’s text-to-speech settings.|या फोनमध्ये तुमच्या भाषेचा आवाज नाही. फोनच्या टेक्स्ट-टू-स्पीच सेटिंगमध्ये तो जोडा.|इस फोन में आपकी भाषा की आवाज़ नहीं है. फोन की टेक्स्ट-टू-स्पीच सेटिंग में इसे जोड़ें.
+ui.nothingFound|Nothing found|काही सापडले नाही|कुछ नहीं मिला
+ui.nothingYet|Nothing here yet|इथे अजून काही नाही|यहाँ अभी कुछ नहीं है
+ui.notificationsCount|Alerts: {count} new|सूचना: {count} नवीन|सूचनाएं: {count} नई
+ui.offline|No internet. You can still record.|इंटरनेट नाही. तरीही नोंद करता येईल.|इंटरनेट नहीं है. फिर भी रिकॉर्ड कर सकते हैं.
+ui.offlineNoCopy|No internet, and this page is not saved on this phone yet.|इंटरनेट नाही आणि हे पान अजून या फोनवर सेव्ह नाही.|इंटरनेट नहीं है और यह पेज अभी इस फोन पर सेव नहीं है.
+ui.open|Open|उघडा|खोलें
+ui.opening|Opening your farm|तुमचा फार्म उघडत आहे|आपका फार्म खुल रहा है
+ui.optional|not required|गरजेचे नाही|ज़रूरी नहीं
+ui.pageNotFound|This page does not exist|हे पान अस्तित्वात नाही|यह पेज मौजूद नहीं है
+ui.pageOf|Page {page} of {pages}|पान {page} / {pages}|पेज {page} / {pages}
+ui.photoAdded|Photo added|फोटो जोडला|फ़ोटो जुड़ गया
+ui.photos|Photos|फोटो|फ़ोटो
+ui.photosDocs|Photos and documents|फोटो आणि कागदपत्रे|फ़ोटो और दस्तावेज़
+ui.print|Print|प्रिंट करा|प्रिंट करें
+ui.reject|Reject|नाकारा|नामंज़ूर करें
+ui.removeLine|Remove|काढून टाका|हटाएं
+ui.save|Save|सेव्ह करा|सेव करें
+ui.saved|Saved|सेव्ह झाले|सेव हो गया
+ui.savedOnDevice|Saved on this phone. It will be sent when internet returns.|या फोनवर सेव्ह झाले. इंटरनेट आल्यावर पाठवले जाईल.|इस फोन पर सेव हो गया. इंटरनेट आने पर भेजा जाएगा.
+ui.search|Search|शोधा|खोजें
+ui.searchHint|Batch, shed, person, item|बॅच, शेड, व्यक्ती, वस्तू|बैच, शेड, व्यक्ति, सामान
+ui.showChart|Show chart|आलेख दाखवा|चार्ट दिखाएं
+ui.showTable|Show table|तक्ता दाखवा|तालिका दिखाएं
+ui.showOld|Show closed and archived|बंद आणि संग्रहित दाखवा|बंद और संग्रहित दिखाएं
+ui.showingSaved|No internet. Showing what was saved at {at}.|इंटरनेट नाही. {at} वाजता सेव्ह केलेली माहिती दिसत आहे.|इंटरनेट नहीं है. {at} पर सेव की गई जानकारी दिख रही है.
+ui.skip|Skip to main content|मुख्य माहितीकडे जा|मुख्य जानकारी पर जाएं
+ui.syncProblem|A record needs your attention|एका नोंदीकडे लक्ष द्या|एक रिकॉर्ड पर ध्यान दें
+ui.tasksCount|{count} tasks|{count} कामे|{count} काम
+ui.tryAgain|Try again|पुन्हा प्रयत्न करा|फिर कोशिश करें
+ui.update|Update|अपडेट करा|अपडेट करें
+ui.waitingCount|Waiting to send: {count}|पाठवायचे बाकी: {count}|भेजना बाकी: {count}
+ui.when|When|कधी|कब
+ui.yesContinue|Yes, continue|होय, पुढे जा|हाँ, आगे बढ़ें
+ui.yesSave|Yes, save|होय, सेव्ह करा|हाँ, सेव करें
+ui.d_available|Available: {value}.|उपलब्ध: {value}.|उपलब्ध: {value}.
+ui.d_capacity|Capacity: {value}.|क्षमता: {value}.|क्षमता: {value}.
+ui.d_birds|Birds: {value}.|पक्षी: {value}.|पक्षी: {value}.
+ui.d_remaining|Remaining: {value}.|शिल्लक: {value}.|बाकी: {value}.
+ui.d_free|Free: {value}.|मोकळे: {value}.|खाली: {value}.
+ui.d_due|Due: {value}.|बाकी रक्कम: {value}.|बकाया: {value}.
+ui.d_until|Until {value}.|{value} पर्यंत.|{value} तक.
+ui.d_expected|Expected: {value}.|अपेक्षित: {value}.|अपेक्षित: {value}.
+ui.d_dispatched|Sent: {value}.|पाठवलेले: {value}.|भेजे गए: {value}.
+ui.d_product|Item: {value}.|वस्तू: {value}.|सामान: {value}.
+# Menu
+nav.home|Home|मुख्य पान|होम
+nav.dashboard|Dashboard|डॅशबोर्ड|डैशबोर्ड
+nav.entry|Daily record|आजची नोंद|रोज़ का रिकॉर्ड
+nav.tasks|Tasks|कामे|काम
+nav.advisor|Ask Saathi|साथीला विचारा|साथी से पूछें
+nav.batches|My birds|माझे पक्षी|मेरे पक्षी
+nav.farms|Farms and sheds|फार्म आणि शेड|फार्म और शेड
+nav.health|Bird health|पक्ष्यांचे आरोग्य|पक्षियों की सेहत
+nav.calendar|Week plan|आठवड्याची योजना|हफ़्ते की योजना
+nav.hatchery|Hatchery|हॅचरी|हैचरी
+nav.stock|Feed and stock|खाद्य आणि साठा|दाना और स्टॉक
+nav.purchases|Purchases|खरेदी|खरीद
+nav.people|Workers|कामगार|कामगार
+nav.guides|How to do it|काम कसे करावे|काम कैसे करें
+nav.sales|Sales|विक्री|बिक्री
+nav.deliveries|Deliveries|डिलिव्हरी|डिलीवरी
+nav.finance|Money|पैसे|पैसे
+nav.reports|Reports|अहवाल|रिपोर्ट
+nav.sync|Saved records|सेव्ह केलेल्या नोंदी|सेव किए रिकॉर्ड
+nav.settings|Settings|सेटिंग|सेटिंग
+nav.more|More|आणखी|और
+nav.speak|Speak|बोला|बोलें
+nav.menu|Menu|मेनू|मेन्यू
+nav.quick|Quick menu|झटपट मेनू|त्वरित मेन्यू
+nav.notifications|Alerts|सूचना|सूचनाएं
+nav.g_daily|Every day|रोजचे|रोज़ का
+nav.g_birds|Birds and farm|पक्षी आणि फार्म|पक्षी और फार्म
+nav.g_store|Store|गोदाम|गोदाम
+nav.g_team|People|लोक|लोग
+nav.g_business|Business|व्यवसाय|कारोबार
+nav.g_other|Other|इतर|अन्य
+# Landing
+land.tagline|Your Farm. Your Birds. Your Saathi.|तुमचा फार्म. तुमचे पक्षी. तुमचा साथी.|आपका फार्म. आपके पक्षी. आपका साथी.
+land.title|Look after your birds. Saathi keeps the records.|तुम्ही पक्षी सांभाळा. नोंदी साथी ठेवेल.|आप पक्षी संभालें. हिसाब साथी रखेगा.
+land.sub|Tap a picture or just speak. Record deaths, feed, water and eggs in a minute, in your own language.|चित्रावर टॅप करा किंवा फक्त बोला. मर, खाद्य, पाणी आणि अंडी एका मिनिटात तुमच्या भाषेत नोंदवा.|चित्र पर टैप करें या बस बोलें. मौत, दाना, पानी और अंडे एक मिनट में अपनी भाषा में दर्ज करें.
+land.start|Start your farm|तुमचा फार्म सुरू करा|अपना फार्म शुरू करें
+land.bubble1|How much feed is left?|किती खाद्य शिल्लक आहे?|कितना दाना बचा है?
+land.bubble2|I will check your store records and tell you.|मी तुमच्या साठ्याच्या नोंदी पाहून सांगतो.|मैं आपके स्टॉक का रिकॉर्ड देखकर बताता हूँ.
+land.dayTitle|One day with Saathi|साथीसोबत एक दिवस|साथी के साथ एक दिन
+land.d1|See today’s work and who is present.|आजची कामे आणि कोण हजर आहे ते पहा.|आज के काम और कौन हाज़िर है, देखें.
+land.d2|Record feed and water, shed by shed.|प्रत्येक शेडचे खाद्य आणि पाणी नोंदवा.|हर शेड का दाना और पानी दर्ज करें.
+land.d3|Count eggs and write down any deaths.|अंडी मोजा आणि मेलेले पक्षी नोंदवा.|अंडे गिनें और मरे पक्षी दर्ज करें.
+land.d4|Check which vaccine is due and if it is in stock.|कोणती लस द्यायची आहे आणि ती साठ्यात आहे का ते पहा.|कौन सा टीका देना है और वह स्टॉक में है या नहीं, देखें.
+land.d5|See what you spent and what you earned.|किती खर्च झाला आणि किती कमावले ते पहा.|कितना खर्च हुआ और कितनी कमाई हुई, देखें.
+land.businessTitle|Grows with your business|तुमच्या व्यवसायासोबत वाढते|आपके कारोबार के साथ बढ़ता है
+land.businessText|One shed or many farms, layers, broilers or a hatchery. Owners and managers can switch to Professional Mode for charts, costs and reports.|एक शेड असो वा अनेक फार्म, लेयर, ब्रॉयलर किंवा हॅचरी. मालक आणि व्यवस्थापक आलेख, खर्च आणि अहवालांसाठी प्रोफेशनल मोड वापरू शकतात.|एक शेड हो या कई फार्म, लेयर, ब्रॉयलर या हैचरी. मालिक और मैनेजर चार्ट, खर्च और रिपोर्ट के लिए प्रोफेशनल मोड चुन सकते हैं.
+land.offlineTitle|Works without internet|इंटरनेट नसतानाही चालते|बिना इंटरनेट भी चलता है
+land.offlineText|Record inside the shed. Entries stay on your phone and are sent when the network returns.|शेडमध्येच नोंद करा. नोंदी फोनवर राहतात आणि नेटवर्क आल्यावर पाठवल्या जातात.|शेड के अंदर ही दर्ज करें. रिकॉर्ड फोन पर रहते हैं और नेटवर्क आने पर भेजे जाते हैं.
+# Login
+auth.welcome|Welcome back|पुन्हा स्वागत आहे|फिर से स्वागत है
+auth.loginHelp|Enter your phone number and password.|तुमचा फोन नंबर आणि पासवर्ड टाका.|अपना फोन नंबर और पासवर्ड डालें.
+auth.phoneOrEmail|Phone number or email|फोन नंबर किंवा ईमेल|फोन नंबर या ईमेल
+auth.newHere|New here? Start your farm|नवीन आहात? फार्म सुरू करा|नए हैं? अपना फार्म शुरू करें
+auth.create|Start your farm|तुमचा फार्म सुरू करा|अपना फार्म शुरू करें
+auth.createHelp|Only your name, phone and a password are needed.|फक्त नाव, फोन आणि पासवर्ड लागेल.|सिर्फ नाम, फोन और पासवर्ड चाहिए.
+auth.haveAccount|I already have an account|माझे खाते आधीच आहे|मेरा खाता पहले से है
+auth.yourName|Your name|तुमचे नाव|आपका नाम
+auth.phoneHint|10 digit mobile number|१० अंकी मोबाइल नंबर|10 अंकों का मोबाइल नंबर
+auth.passwordHint|At least 8 letters or numbers|किमान ८ अक्षरे किंवा अंक|कम से कम 8 अक्षर या अंक
+auth.forgot|Forgot password?|पासवर्ड विसरलात?|पासवर्ड भूल गए?
+auth.forgotHelp|We will send you a link to set a new password.|नवीन पासवर्ड ठेवण्यासाठी आम्ही लिंक पाठवू.|नया पासवर्ड रखने के लिए हम लिंक भेजेंगे.
+auth.sendLink|Send link|लिंक पाठवा|लिंक भेजें
+auth.linkSent|If this account exists, a link has been sent. It works for 30 minutes.|हे खाते असल्यास लिंक पाठवली आहे. ती ३० मिनिटे चालेल.|यह खाता मौजूद है तो लिंक भेज दिया गया है. वह 30 मिनट चलेगा.
+auth.newPassword|New password|नवीन पासवर्ड|नया पासवर्ड
+auth.current|Current password|सध्याचा पासवर्ड|मौजूदा पासवर्ड
+auth.changePassword|Change password|पासवर्ड बदला|पासवर्ड बदलें
+auth.passwordChanged|Your password is changed|तुमचा पासवर्ड बदलला आहे|आपका पासवर्ड बदल गया है
+# Home
+home.hello|Namaste, {name}|नमस्कार, {name}|नमस्ते, {name}
+home.listenDay|Hear today|आजची माहिती ऐका|आज की जानकारी सुनें
+home.doNow|Do this now|आता हे करा|अभी यह करें
+home.allDone|All work is done for now|सध्या सर्व कामे पूर्ण आहेत|अभी सारे काम पूरे हैं
+home.addBirds|Add your birds to begin|सुरुवातीला तुमचे पक्षी जोडा|शुरू करने के लिए अपने पक्षी जोड़ें
+home.addBirdsButton|Add birds|पक्षी जोडा|पक्षी जोड़ें
+home.noFarm|No farm yet|अजून फार्म नाही|अभी कोई फार्म नहीं
+home.noFarmText|Add your farm, a shed and your birds. It takes about three minutes.|फार्म, शेड आणि पक्षी जोडा. सुमारे तीन मिनिटे लागतील.|फार्म, शेड और पक्षी जोड़ें. करीब तीन मिनट लगेंगे.
+home.addFarm|Add farm|फार्म जोडा|फार्म जोड़ें
+home.recordNow|Fill today’s record. Batches left: {count}|आजची नोंद भरा. बाकी बॅच: {count}|आज का रिकॉर्ड भरें. बाकी बैच: {count}
+home.recordButton|Fill record|नोंद भरा|रिकॉर्ड भरें
+home.openTasks|See tasks|कामे पहा|काम देखें
+home.problems|Needs attention|लक्ष द्या|ध्यान दें
+home.noProblems|No problems found in today’s records|आजच्या नोंदींमध्ये अडचण दिसत नाही|आज के रिकॉर्ड में कोई समस्या नहीं दिखी
+home.yourFarm|Your farm today|आज तुमचा फार्म|आज आपका फार्म
+home.askMe|Ask or tell|विचारा किंवा सांगा|पूछें या बताएं
+home.look|Look|पहा|देखें
+home.missing|Not filled|भरले नाही|नहीं भरा
+home.birds|You have {count} birds in {sheds} sheds.|{sheds} शेडमध्ये {count} पक्षी आहेत.|{sheds} शेड में {count} पक्षी हैं.
+home.deaths|Birds dead today: {count}.|आज मेलेले पक्षी: {count}.|आज मरे पक्षी: {count}.
+home.deathsNone|Today’s deaths are not recorded.|आजची मर नोंदवलेली नाही.|आज की मौतें दर्ज नहीं हैं.
+home.feed|Feed used today: {kg} kg.|आज वापरलेले खाद्य: {kg} किलो.|आज इस्तेमाल दाना: {kg} किलो.
+home.feedNone|Today’s feed is not recorded.|आजचे खाद्य नोंदवलेले नाही.|आज का दाना दर्ज नहीं है.
+home.water|Water used today: {litres} litres.|आज वापरलेले पाणी: {litres} लिटर.|आज इस्तेमाल पानी: {litres} लीटर.
+home.waterNone|Today’s water is not recorded.|आजचे पाणी नोंदवलेले नाही.|आज का पानी दर्ज नहीं है.
+home.eggs|Eggs collected today: {count}.|आज गोळा केलेली अंडी: {count}.|आज इकट्ठे अंडे: {count}.
+home.eggsNone|Today’s eggs are not recorded.|आजची अंडी नोंदवलेली नाहीत.|आज के अंडे दर्ज नहीं हैं.
+home.weight|{batch}: average weight {grams} g, weighed on {date}.|{batch}: सरासरी वजन {grams} ग्रॅम, {date} रोजी मोजले.|{batch}: औसत वजन {grams} ग्राम, {date} को तौला.
+home.weightNone|{batch}: birds are not weighed yet.|{batch}: पक्ष्यांचे वजन अजून केलेले नाही.|{batch}: पक्षियों का वजन अभी नहीं हुआ.
+home.cover|Feed in store: {kg} kg. It lasts about {days} days.|साठ्यातील खाद्य: {kg} किलो. सुमारे {days} दिवस पुरेल.|स्टॉक में दाना: {kg} किलो. करीब {days} दिन चलेगा.
+home.coverNone|Feed in store: {kg} kg. Record daily feed to see how long it lasts.|साठ्यातील खाद्य: {kg} किलो. किती दिवस पुरेल ते पाहण्यासाठी रोजचे खाद्य नोंदवा.|स्टॉक में दाना: {kg} किलो. कितने दिन चलेगा, यह देखने के लिए रोज़ का दाना दर्ज करें.
+home.vaccineStock|Vaccine doses in store: {count}.|साठ्यातील लसीचे डोस: {count}.|स्टॉक में टीके की खुराक: {count}.
+home.healthDue|{name} is planned for {batch} on {date}.|{batch} साठी {name} {date} रोजी ठरले आहे.|{batch} के लिए {name} {date} को तय है.
+home.healthNone|No vaccine or medicine is planned now.|सध्या लस किंवा औषध ठरलेले नाही.|अभी कोई टीका या दवा तय नहीं है.
+home.people|Workers present: {present} of {total}.|हजर कामगार: {total} पैकी {present}.|हाज़िर कामगार: {total} में से {present}.
+home.peopleNone|Today’s attendance is not marked.|आजची हजेरी लावलेली नाही.|आज की हाज़िरी नहीं लगी है.
+home.hatchery|Eggs in machines: {count}.|मशीनमधील अंडी: {count}.|मशीन में अंडे: {count}.
+home.deliveries|Deliveries to finish: {open}. On the road: {onRoad}.|बाकी डिलिव्हरी: {open}. रस्त्यावर: {onRoad}.|बाकी डिलीवरी: {open}. रास्ते में: {onRoad}.
+home.deliveriesNone|No deliveries are waiting.|कोणतीही डिलिव्हरी बाकी नाही.|कोई डिलीवरी बाकी नहीं है.
+home.spent|Spent today: {today}. This month: {month}.|आजचा खर्च: {today}. या महिन्यात: {month}.|आज का खर्च: {today}. इस महीने: {month}.
+home.profit|Profit this month: {amount}.|या महिन्याचा नफा: {amount}.|इस महीने का मुनाफ़ा: {amount}.
+home.loss|Loss this month: {amount}.|या महिन्याचा तोटा: {amount}.|इस महीने का नुकसान: {amount}.
+home.weather|Weather|हवामान|मौसम
+home.weatherNow|Outside it is {temp}°C with {humidity}% humidity. Source: {source}.|बाहेर {temp}°C आणि {humidity}% आर्द्रता आहे. स्रोत: {source}.|बाहर {temp}°C और {humidity}% नमी है. स्रोत: {source}.
+home.weatherLine|humidity {humidity}%, wind {wind} km/h, rain {rain} mm|आर्द्रता {humidity}%, वारा {wind} किमी/तास, पाऊस {rain} मिमी|नमी {humidity}%, हवा {wind} किमी/घंटा, बारिश {rain} मिमी
+home.noWeather|No weather yet. Set the farm’s location, then get it.|हवामान अजून नाही. फार्मचे ठिकाण भरा आणि मग मिळवा.|मौसम अभी नहीं है. फार्म की जगह भरें, फिर लें.
+home.getWeather|Get weather|हवामान मिळवा|मौसम लें
+home.startWork|Start your work day|तुमचा कामाचा दिवस सुरू करा|अपने काम का दिन शुरू करें
+home.workStarted|Your work day has started|तुमचा कामाचा दिवस सुरू झाला|आपके काम का दिन शुरू हो गया
+home.checkIn|I have come|मी आलो/आले|मैं आ गया/गई
+home.checkOut|I am leaving|मी निघतो/निघते|मैं जा रहा/रही हूँ
+home.recorded|Filled|भरले|भरा गया
+home.notRecorded|Not filled|भरले नाही|नहीं भरा
+home.recordsToday|Records filled today|आज भरलेल्या नोंदी|आज भरे रिकॉर्ड
+home.deathsToday|Deaths today|आजची मर|आज की मौतें
+home.feedToday|Feed today|आजचे खाद्य|आज का दाना
+home.eggsToday|Eggs today|आजची अंडी|आज के अंडे
+home.feedLasts|Feed lasts|खाद्य पुरेल|दाना चलेगा
+home.presentToday|Workers present|हजर कामगार|हाज़िर कामगार
+home.tasksLeft|Tasks left today|आजची बाकी कामे|आज के बाकी काम
+home.overdueCount|Late: {count}|उशीर झालेली: {count}|देर से: {count}
+home.lateCount|Late: {count}|उशीर: {count}|देर से: {count}
+home.profitMonth|Profit this month|या महिन्याचा नफा|इस महीने का मुनाफ़ा
+home.inOut|In {income}, out {expense}|जमा {income}, खर्च {expense}|आय {income}, खर्च {expense}
+home.stockValue|Stock value|साठ्याची किंमत|स्टॉक की कीमत
+home.openDeliveries|Open deliveries|बाकी डिलिव्हरी|बाकी डिलीवरी
+home.batchCount|{count} batches|{count} बॅच|{count} बैच
+home.deathsChart|Deaths each day|रोजची मर|रोज़ की मौतें
+home.feedChart|Feed used each day|रोजचे खाद्य|रोज़ का दाना
+home.eggsChart|Eggs each day|रोजची अंडी|रोज़ के अंडे
+home.waterChart|Water used each day|रोजचे पाणी|रोज़ का पानी
+home.last14|Last 14 days|मागील १४ दिवस|पिछले 14 दिन
+home.noBatches|No birds in this farm now|सध्या या फार्मवर पक्षी नाहीत|अभी इस फार्म में पक्षी नहीं हैं
+# Voice
+voice.title|Speak to Saathi|साथीशी बोला|साथी से बोलें
+voice.help|Press the button and speak|बटण दाबा आणि बोला|बटन दबाएं और बोलें
+voice.listening|Listening. Speak now.|ऐकत आहे. आता बोला.|सुन रहा हूँ. अब बोलें.
+voice.start|Start speaking|बोलणे सुरू करा|बोलना शुरू करें
+voice.stop|Stop|थांबा|रुकें
+voice.again|Say again|पुन्हा बोला|फिर बोलें
+voice.another|Say another|आणखी एक सांगा|एक और बोलें
+voice.heard|I heard|मी ऐकले|मैंने सुना
+voice.what|What is this about?|हे कशाबद्दल आहे?|यह किस बारे में है?
+voice.confirm|{what}: {qty} {unit}. Batch {batch}, {day}.|{what}: {qty} {unit}. बॅच {batch}, {day}.|{what}: {qty} {unit}. बैच {batch}, {day}.
+voice.TODAY|today|आज|आज
+voice.YESTERDAY|yesterday|काल|कल (बीता हुआ)
+voice.examples|You can say|तुम्ही असे बोलू शकता|आप ऐसे बोल सकते हैं
+voice.ex1|Today 5 birds died|आज ५ पक्षी मेले|आज 5 पक्षी मर गए
+voice.ex2|Gave 120 kg feed|१२० किलो खाद्य दिले|120 किलो दाना दिया
+voice.ex3|How much feed is left?|किती खाद्य शिल्लक आहे?|कितना दाना बचा है?
+voice.type|Or type it here|किंवा इथे लिहा|या यहाँ लिखें
+voice.privacy|Your browser’s speech service turns your voice into text and may send the sound to its maker. PoultrySaathi does not keep the sound.|तुमच्या ब्राउझरची आवाज सेवा बोलणे मजकुरात बदलते आणि आवाज त्या कंपनीकडे पाठवू शकते. पोल्ट्रीसाथी आवाज साठवत नाही.|आपके ब्राउज़र की आवाज़ सेवा बोली को लिखावट में बदलती है और आवाज़ उस कंपनी को भेज सकती है. पोल्ट्रीसाथी आवाज़ नहीं रखता.
+voice.i_INTENT_UNCLEAR|I did not understand what to record. Please choose below.|काय नोंदवायचे ते समजले नाही. कृपया खाली निवडा.|क्या दर्ज करना है, समझ नहीं आया. कृपया नीचे चुनें.
+voice.i_ONE_THING_AT_A_TIME|You said more than one thing. Save one now, then say the next.|तुम्ही एकापेक्षा जास्त गोष्टी सांगितल्या. आधी एक सेव्ह करा, मग दुसरी सांगा.|आपने एक से ज़्यादा बातें कहीं. पहले एक सेव करें, फिर दूसरी बोलें.
+voice.i_NUMBER_UNCLEAR|I am not sure about the number. Please enter it.|आकडा नक्की समजला नाही. कृपया भरा.|संख्या पक्की नहीं समझी. कृपया भरें.
+voice.i_NUMBER_MISSING|I did not hear a number. Please enter it.|आकडा ऐकू आला नाही. कृपया भरा.|संख्या सुनाई नहीं दी. कृपया भरें.
+voice.i_BAGS_NEED_KG|You said bags. Please enter the weight in kg.|तुम्ही पोती सांगितली. कृपया वजन किलोमध्ये भरा.|आपने बोरी कही. कृपया वजन किलो में भरें.
+voice.e_NO_SPEECH|This browser cannot listen. Type your sentence below, or use Chrome.|हा ब्राउझर ऐकू शकत नाही. खाली वाक्य लिहा किंवा Chrome वापरा.|यह ब्राउज़र सुन नहीं सकता. नीचे वाक्य लिखें या Chrome इस्तेमाल करें.
+voice.e_NOT_HEARD|I could not hear you. Please try again.|मला ऐकू आले नाही. पुन्हा प्रयत्न करा.|मुझे सुनाई नहीं दिया. फिर कोशिश करें.
+voice.e_MIC_BLOCKED|The microphone is blocked. Allow it in the browser settings.|मायक्रोफोन बंद आहे. ब्राउझर सेटिंगमध्ये परवानगी द्या.|माइक्रोफ़ोन बंद है. ब्राउज़र सेटिंग में अनुमति दें.
+voice.e_VOICE_OFFLINE|Listening needs internet. You can type below.|ऐकण्यासाठी इंटरनेट लागते. तुम्ही खाली लिहू शकता.|सुनने के लिए इंटरनेट चाहिए. आप नीचे लिख सकते हैं.
+# Daily record
+entry.which|Which birds?|कोणते पक्षी?|कौन से पक्षी?
+entry.birdsNow|{count} birds now|आता {count} पक्षी|अभी {count} पक्षी
+entry.otherBatch|Other birds|दुसरे पक्षी|दूसरे पक्षी
+entry.pastDay|You are filling the record of {date}.|तुम्ही {date} ची नोंद भरत आहात.|आप {date} का रिकॉर्ड भर रहे हैं.
+entry.step|Question {n} of {of}|प्रश्न {n} / {of}|सवाल {n} / {of}
+entry.q_mortality|How many birds died today?|आज किती पक्षी मेले?|आज कितने पक्षी मरे?
+entry.q_mortalityFemale|How many hens died?|किती कोंबड्या मेल्या?|कितनी मुर्गियाँ मरीं?
+entry.q_mortalityMale|How many cocks died?|किती कोंबडे मेले?|कितने मुर्गे मरे?
+entry.q_feedKg|How much feed did you give?|किती खाद्य दिले?|कितना दाना दिया?
+entry.q_waterL|How much water did they drink?|किती पाणी प्यायले?|कितना पानी पिया?
+entry.q_eggs|How many eggs did you collect?|किती अंडी गोळा केली?|कितने अंडे इकट्ठे किए?
+entry.q_weightG|If you weighed birds, what is the average weight?|वजन केले असेल तर सरासरी वजन किती?|वजन किया हो तो औसत वजन कितना है?
+entry.s_mortality|Birds died|मेलेले पक्षी|मरे पक्षी
+entry.s_mortalityFemale|Hens died|मेलेल्या कोंबड्या|मरी मुर्गियाँ
+entry.s_mortalityMale|Cocks died|मेलेले कोंबडे|मरे मुर्गे
+entry.s_feedKg|Feed given|दिलेले खाद्य|दिया गया दाना
+entry.s_waterL|Water used|वापरलेले पाणी|इस्तेमाल पानी
+entry.s_eggs|Eggs collected|गोळा केलेली अंडी|इकट्ठे अंडे
+entry.s_weightG|Average weight|सरासरी वजन|औसत वजन
+entry.noneDied|None died|एकही मेला नाही|कोई नहीं मरा
+entry.dontKnow|I don’t know, skip|माहीत नाही, पुढे जा|पता नहीं, आगे बढ़ें
+entry.notFilled|not filled|भरले नाही|नहीं भरा
+entry.sayInstead|Speak instead|बोलून सांगा|बोलकर बताएं
+entry.feedFrom|Which feed from the store?|साठ्यातील कोणते खाद्य?|स्टॉक का कौन सा दाना?
+entry.left|{kg} kg left|{kg} किलो शिल्लक|{kg} किलो बाकी
+entry.doneTitle|Record saved|नोंद सेव्ह झाली|रिकॉर्ड सेव हो गया
+entry.doneText|Well done. The day’s record is safe online.|छान. दिवसाची नोंद ऑनलाइन सुरक्षित आहे.|बहुत अच्छा. दिन का रिकॉर्ड ऑनलाइन सुरक्षित है.
+entry.offlineText|Keep this phone. The record is only here until it is sent.|हा फोन सांभाळा. पाठवेपर्यंत नोंद फक्त इथेच आहे.|यह फोन संभालें. भेजे जाने तक रिकॉर्ड सिर्फ यहीं है.
+entry.nextBatch|Next: {batch}|पुढे: {batch}|अगला: {batch}
+entry.seeRecord|See record|नोंद पहा|रिकॉर्ड देखें
+entry.soFar|Recorded so far|आतापर्यंतची नोंद|अब तक का रिकॉर्ड
+entry.correct|Correct a mistake|चूक दुरुस्त करा|गलती सुधारें
+entry.addMore|Add more for this day|या दिवसाची आणखी नोंद करा|इस दिन का और जोड़ें
+entry.addMoreText|For a second feeding or egg round. It is added to the total.|दुसऱ्यांदा खाद्य किंवा अंडी असल्यास. ते एकूणमध्ये मिळवले जाते.|दूसरी बार दाना या अंडे हों तो. यह कुल में जुड़ जाता है.
+entry.whyChange|Why are you changing it?|का बदलत आहात?|क्यों बदल रहे हैं?
+entry.eachWeight|Weight of each bird (g)|प्रत्येक पक्ष्याचे वजन (ग्रॅम)|हर पक्षी का वजन (ग्राम)
+entry.eachWeightHint|Write weights with a space between them. The average is calculated for you.|वजने मध्ये जागा सोडून लिहा. सरासरी आपोआप काढली जाते.|वजन बीच में जगह छोड़कर लिखें. औसत अपने आप निकलेगा.
+entry.dayRecord|Daily record|दिवसाची नोंद|दिन का रिकॉर्ड
+entry.MORTALITY|Deaths|मर|मौत
+entry.FEED|Feed|खाद्य|दाना
+entry.WATER|Water|पाणी|पानी
+entry.EGGS|Eggs|अंडी|अंडे
+entry.WEIGHT|Weight|वजन|वजन
+entry.CULLS|Birds removed|काढलेले पक्षी|हटाए पक्षी
+entry.add_MORTALITY|How many more birds died?|आणखी किती पक्षी मेले?|और कितने पक्षी मरे?
+entry.add_FEED|How much more feed?|आणखी किती खाद्य?|और कितना दाना?
+entry.add_WATER|How much more water?|आणखी किती पाणी?|और कितना पानी?
+entry.add_EGGS|How many more eggs?|आणखी किती अंडी?|और कितने अंडे?
+entry.add_WEIGHT|Average weight of the birds you weighed|वजन केलेल्या पक्ष्यांचे सरासरी वजन|तौले गए पक्षियों का औसत वजन
+entry.add_CULLS|How many weak or sick birds were removed?|किती अशक्त किंवा आजारी पक्षी काढले?|कितने कमज़ोर या बीमार पक्षी हटाए?
+# First use
+start.progress|Setup steps|सुरुवातीचे टप्पे|शुरुआत के कदम
+start.t_mode|How do you want to use it?|तुम्हाला ॲप कसे वापरायचे आहे?|आप ऐप कैसे चलाना चाहते हैं?
+start.h_mode|You can change this any time in settings.|हे सेटिंगमध्ये कधीही बदलता येते.|इसे सेटिंग में कभी भी बदल सकते हैं.
+start.t_farm|What is your farm called?|तुमच्या फार्मचे नाव काय?|आपके फार्म का नाम क्या है?
+start.h_farm|Only the name is needed.|फक्त नाव पुरेसे आहे.|सिर्फ नाम काफ़ी है.
+start.t_shed|Add your first shed|तुमचे पहिले शेड जोडा|अपना पहला शेड जोड़ें
+start.h_shed|Say how many birds it can hold.|त्यात किती पक्षी मावतात ते सांगा.|बताएं कि उसमें कितने पक्षी आ सकते हैं.
+start.t_birds|Which birds do you have?|तुमच्याकडे कोणते पक्षी आहेत?|आपके पास कौन से पक्षी हैं?
+start.h_birds|Choose the kind, the number and their hatch date.|प्रकार, संख्या आणि जन्मतारीख निवडा.|किस्म, संख्या और जन्म की तारीख चुनें.
+start.t_done|Your farm is ready|तुमचा फार्म तयार आहे|आपका फार्म तैयार है
+start.h_done|Saathi will remind you what to do each day.|रोज काय करायचे ते साथी आठवण करून देईल.|रोज़ क्या करना है, साथी याद दिलाएगा.
+start.doneText|Begin with today’s record. Tap the picture on the home page.|आजच्या नोंदीपासून सुरुवात करा. मुख्य पानावरील चित्रावर टॅप करा.|आज के रिकॉर्ड से शुरू करें. होम पेज पर चित्र पर टैप करें.
+start.open|Open my farm|माझा फार्म उघडा|मेरा फार्म खोलें
+start.later|I will add birds later|पक्षी नंतर जोडेन|पक्षी बाद में जोड़ेंगे
+start.shed1|Shed 1|शेड 1|शेड 1
+# Tasks
+task.new|New task|नवीन काम|नया काम
+task.refresh|Make today’s list|आजची यादी बनवा|आज की सूची बनाएं
+task.none|No tasks here|इथे कामे नाहीत|यहाँ कोई काम नहीं
+task.what|What is the work?|काय काम आहे?|क्या काम है?
+task.checklist|Checklist|तपासणी यादी|जाँच सूची
+task.checklistHint|One step on each line|प्रत्येक ओळीत एक टप्पा|हर पंक्ति में एक कदम
+task.needsApproval|A manager must check it|व्यवस्थापकाने तपासणे गरजेचे|मैनेजर का जाँचना ज़रूरी है
+task.markDone|Done|झाले|हो गया
+task.done|Work marked as done|काम पूर्ण झाल्याची नोंद झाली|काम पूरा दर्ज हुआ
+task.doneLabel|Task done|काम पूर्ण|काम पूरा
+task.anyone|Anyone|कोणीही|कोई भी
+task.open|Open|उघडा|खोलें
+task.redo|Do it again|पुन्हा करा|फिर से करें
+task.why|Why:|का:|क्यों:
+task.showHow|Show me how|कसे करायचे ते दाखवा|कैसे करना है, दिखाएं
+task.giveTo|Give this work to|हे काम कोणाला द्यायचे?|यह काम किसे देना है?
+task.assign|Give work|काम द्या|काम दें
+task.cancel|Cancel task|काम रद्द करा|काम रद्द करें
+task.cancelSure|Cancel this task?|हे काम रद्द करायचे?|यह काम रद्द करें?
+task.reopen|Open again|पुन्हा सुरू करा|फिर से खोलें
+# Batches
+batch.new|Add birds|पक्षी जोडा|पक्षी जोड़ें
+batch.newHelp|A batch is one group of birds of the same age.|बॅच म्हणजे एकाच वयाच्या पक्ष्यांचा गट.|बैच यानी एक ही उम्र के पक्षियों का समूह.
+batch.start|Start batch|बॅच सुरू करा|बैच शुरू करें
+batch.whichBirds|What kind of birds?|कोणत्या प्रकारचे पक्षी?|किस तरह के पक्षी?
+batch.hatchHint|The day the chicks were born. Ask your supplier.|पिल्ले जन्मली तो दिवस. पुरवठादाराला विचारा.|जिस दिन चूजे निकले. सप्लायर से पूछें.
+batch.feedProgramme|Feed plan for this batch|या बॅचची खाद्य योजना|इस बैच की दाना योजना
+batch.vetProgramme|Veterinarian’s plan for this batch|या बॅचसाठी पशुवैद्यांची योजना|इस बैच के लिए पशु चिकित्सक की योजना
+batch.statusHint|Choose Planned if the birds have not come yet.|पक्षी अजून आले नसतील तर नियोजित निवडा.|पक्षी अभी नहीं आए हों तो नियोजित चुनें.
+batch.old|Closed|बंद|बंद
+batch.none|No birds here|इथे पक्षी नाहीत|यहाँ पक्षी नहीं हैं
+batch.age|Age|वय|उम्र
+batch.ageWeek|{days} days old, week {week}|{days} दिवसांचे, आठवडा {week}|{days} दिन के, हफ़्ता {week}
+batch.week|Week {week}|आठवडा {week}|हफ़्ता {week}
+batch.dailyGain|Weight gain each day|रोजची वजनवाढ|रोज़ की वजन बढ़त
+batch.henDay|Eggs per 100 hens today|आज १०० कोंबड्यांमागे अंडी|आज 100 मुर्गियों पर अंडे
+batch.henHoused|Eggs per 100 hens housed|ठेवलेल्या १०० कोंबड्यांमागे अंडी|रखी गई 100 मुर्गियों पर अंडे
+batch.eggsAvailable|Eggs ready to sell|विक्रीसाठी अंडी|बेचने लायक अंडे
+batch.maleFemale|Hens for each cock|एका कोंबड्यामागे कोंबड्या|एक मुर्गे पर मुर्गियाँ
+batch.moreRecords|More daily records are needed|आणखी रोजच्या नोंदी हव्यात|और रोज़ के रिकॉर्ड चाहिए
+batch.move|Move birds|पक्षी हलवा|पक्षी दूसरी जगह ले जाएं
+batch.moveHelp|All or some of the birds go to another shed.|सर्व किंवा काही पक्षी दुसऱ्या शेडमध्ये जातील.|सारे या कुछ पक्षी दूसरे शेड में जाएंगे.
+batch.toShed|To which shed?|कोणत्या शेडमध्ये?|किस शेड में?
+batch.changeStatus|Change stage|टप्पा बदला|चरण बदलें
+batch.statusHelp|Closing a batch frees its shed. The records stay.|बॅच बंद केल्यावर शेड मोकळे होते. नोंदी राहतात.|बैच बंद करने पर शेड खाली हो जाता है. रिकॉर्ड बने रहते हैं.
+batch.newStatus|New stage|नवीन टप्पा|नया चरण
+batch.t_now|Now|आता|अभी
+batch.t_days|Day by day|दिवसानुसार|दिन के हिसाब से
+batch.t_money|Money|पैसे|पैसे
+batch.t_history|History|इतिहास|इतिहास
+batch.t_about|About|माहिती|जानकारी
+batch.ofPlaced|of {count} placed|ठेवलेल्या {count} पैकी|रखे गए {count} में से
+batch.compare|Compared with your breed manual|तुमच्या जातीच्या पुस्तिकेशी तुलना|आपकी नस्ल की पुस्तिका से तुलना
+batch.compareLine|{name}: yours {mine}, manual {target} ({source})|{name}: तुमचे {mine}, पुस्तिका {target} ({source})|{name}: आपका {mine}, पुस्तिका {target} ({source})
+batch.noTargets|No breed manual is added, so nothing is compared. Add targets in Settings, Lists.|जातीची पुस्तिका जोडलेली नाही, म्हणून तुलना नाही. सेटिंगमधील याद्यांमध्ये लक्ष्य जोडा.|नस्ल की पुस्तिका नहीं जुड़ी है, इसलिए तुलना नहीं है. सेटिंग की सूचियों में लक्ष्य जोड़ें.
+batch.target|Manual|पुस्तिका|पुस्तिका
+batch.weightChart|Average weight|सरासरी वजन|औसत वजन
+batch.cameFrom|Came from {batch}|{batch} मधून आले|{batch} से आए
+batch.notSold|Not sold yet|अजून विक्री नाही|अभी बिक्री नहीं हुई
+batch.costPerBird|Cost per live bird|प्रति जिवंत पक्षी खर्च|हर जीवित पक्षी का खर्च
+batch.costPerKg|Cost per kg live weight|प्रति किलो जिवंत वजन खर्च|हर किलो जीवित वजन का खर्च
+batch.costPerEgg|Cost per egg|प्रति अंडे खर्च|हर अंडे का खर्च
+batch.feedCostPerBird|Feed cost per bird|प्रति पक्षी खाद्य खर्च|हर पक्षी का दाना खर्च
+batch.feedCostPerKg|Feed cost per kg gained|प्रति किलो वाढीचा खाद्य खर्च|हर किलो बढ़त का दाना खर्च
+batch.feedCostPerEgg|Feed cost per egg|प्रति अंडे खाद्य खर्च|हर अंडे का दाना खर्च
+# Week plan
+cal.sub|What to do for your birds this week|या आठवड्यात पक्ष्यांसाठी काय करायचे|इस हफ़्ते पक्षियों के लिए क्या करना है
+cal.now|This week|हा आठवडा|यह हफ़्ता
+cal.prev|Week before|मागील आठवडा|पिछला हफ़्ता
+cal.next|Week after|पुढील आठवडा|अगला हफ़्ता
+cal.day|Day {day}|दिवस {day}|दिन {day}
+cal.usual|Daily work only|फक्त रोजचे काम|सिर्फ रोज़ का काम
+cal.daily|Every day: fill the daily record, check water, feed, air and litter.|रोज: दिवसाची नोंद भरा, पाणी, खाद्य, हवा आणि तूस तपासा.|रोज़: दिन का रिकॉर्ड भरें, पानी, दाना, हवा और बिछावन जाँचें.
+cal.note|Vaccines and medicines appear only from the plan your veterinarian has approved.|लस आणि औषधे फक्त तुमच्या पशुवैद्यांनी मंजूर केलेल्या योजनेतून दिसतात.|टीके और दवाएं सिर्फ आपके पशु चिकित्सक की मंज़ूर योजना से दिखती हैं.
+# Farms
+farm.addFarm|Add farm|फार्म जोडा|फार्म जोड़ें
+farm.addShed|Add shed|शेड जोडा|शेड जोड़ें
+farm.noSheds|No sheds yet|अजून शेड नाही|अभी शेड नहीं है
+farm.birdsOf|{birds} birds, room for {capacity}|{birds} पक्षी, क्षमता {capacity}|{birds} पक्षी, क्षमता {capacity}
+farm.filled|{pct}% full|{pct}% भरलेले|{pct}% भरा
+farm.other|Other lists|इतर याद्या|अन्य सूचियाँ
+farm.addReading|Record temperature|तापमान नोंदवा|तापमान दर्ज करें
+farm.readings|Shed temperature and air|शेडचे तापमान आणि हवा|शेड का तापमान और हवा
+farm.noReadings|No readings yet|अजून नोंदी नाहीत|अभी कोई रीडिंग नहीं
+farm.outOfLimit|This reading is outside your limit. Check the shed now.|ही नोंद तुमच्या मर्यादेबाहेर आहे. शेड आता तपासा.|यह रीडिंग आपकी सीमा से बाहर है. शेड अभी जाँचें.
+farm.limitsNote|Alerts use the limits you set.|सूचना तुम्ही ठरवलेल्या मर्यादेवर आधारित असतात.|सूचनाएं आपकी तय सीमा पर आधारित हैं.
+farm.feels|feels like {temp}°C|{temp}°C सारखे वाटते|{temp}°C जैसा लगता है
+farm.updated|Updated|अपडेट|अपडेट
+# Workers
+ppl.team|Workers|कामगार|कामगार
+ppl.attendance|Attendance|हजेरी|हाज़िरी
+ppl.leave|Leave|रजा|छुट्टी
+ppl.payroll|Salary|पगार|वेतन
+ppl.total|All workers|सर्व कामगार|सभी कामगार
+ppl.notMarked|Not marked|हजेरी नाही|हाज़िरी नहीं लगी
+ppl.doneToday|Tasks done today|आज झालेली कामे|आज पूरे काम
+ppl.pendingWork|Work left|बाकी काम|बाकी काम
+ppl.add|Add worker|कामगार जोडा|कामगार जोड़ें
+ppl.none|No workers yet|अजून कामगार नाहीत|अभी कामगार नहीं हैं
+ppl.showDay|Show one day|एक दिवस दाखवा|एक दिन दिखाएं
+ppl.showMonth|Show month|महिना दाखवा|महीना दिखाएं
+ppl.allPresent|Everyone is present|सर्व हजर आहेत|सब हाज़िर हैं
+ppl.came|came at {at}|{at} वाजता आले|{at} पर आए
+ppl.saveFor|Save attendance: {count}|हजेरी सेव्ह करा: {count}|हाज़िरी सेव करें: {count}
+ppl.askLeave|Ask for leave|रजा मागा|छुट्टी मांगें
+ppl.noLeave|No leave requests|रजेचे अर्ज नाहीत|छुट्टी की कोई अर्ज़ी नहीं
+ppl.daysHead|Days|दिवस|दिन
+ppl.balance|Leave left|शिल्लक रजा|बाकी छुट्टी
+ppl.calculate|Calculate salary|पगार काढा|वेतन निकालें
+ppl.calcHelp|Uses attendance, overtime and advances already recorded. Nothing is paid by this step.|नोंदवलेली हजेरी, जादा काम आणि उचल वापरली जाते. यामुळे पैसे दिले जात नाहीत.|दर्ज हाज़िरी, ओवरटाइम और एडवांस लिया जाता है. इससे भुगतान नहीं होता.
+ppl.noPay|No salary for this month|या महिन्याचा पगार काढलेला नाही|इस महीने का वेतन नहीं निकला
+ppl.noPayText|Mark attendance first, then calculate.|आधी हजेरी लावा, मग पगार काढा.|पहले हाज़िरी लगाएं, फिर वेतन निकालें.
+ppl.toPay|To pay|द्यायचे आहेत|देना है
+ppl.adjust|Bonus and deductions|बोनस आणि कपात|बोनस और कटौती
+ppl.approveSure|Approve salary of {amount} for {name}? It cannot be changed after this.|{name} यांचा {amount} पगार मंजूर करायचा? यानंतर बदलता येणार नाही.|{name} का {amount} वेतन मंज़ूर करें? इसके बाद बदला नहीं जा सकेगा.
+ppl.recordPayment|Record payment|दिलेले पैसे नोंदवा|भुगतान दर्ज करें
+ppl.link|Login for this worker|या कामगाराचे लॉगिन|इस कामगार का लॉगिन
+ppl.linkHelp|Connect a user, so they see their own tasks, attendance and salary.|वापरकर्ता जोडा, म्हणजे त्यांना स्वतःची कामे, हजेरी आणि पगार दिसेल.|उपयोगकर्ता जोड़ें, ताकि उन्हें अपने काम, हाज़िरी और वेतन दिखे.
+ppl.linkButton|Connect|जोडा|जोड़ें
+# Stock
+stock.now|In store|साठ्यात|स्टॉक में
+stock.ledger|In and out|आवक-जावक|आना-जाना
+stock.cold|Fridge temperature|फ्रिजचे तापमान|फ्रिज का तापमान
+stock.opening|Add stock I have|माझ्याकडील साठा जोडा|मेरे पास का स्टॉक जोड़ें
+stock.openingHelp|For items already in your store. For new buying, use Purchases.|साठ्यात आधीच असलेल्या वस्तूंसाठी. नवीन खरेदीसाठी खरेदी वापरा.|जो सामान पहले से है उसके लिए. नई खरीद के लिए खरीद का इस्तेमाल करें.
+stock.buy|Buy|खरेदी करा|खरीदें
+stock.none|The store is empty|साठा रिकामा आहे|स्टॉक खाली है
+stock.addItem|Add item|वस्तू जोडा|सामान जोड़ें
+stock.low|Running low|कमी झालेले|कम हो रहा है
+stock.lowBadge|Low|कमी|कम
+stock.lowText|Below your reorder level of {level}. Buy soon.|तुमच्या {level} या पातळीपेक्षा कमी आहे. लवकर खरेदी करा.|आपके {level} के स्तर से कम है. जल्दी खरीदें.
+stock.expiring|Expiring soon|लवकर मुदत संपणारे|जल्दी एक्सपायर होने वाला
+stock.notUsable|{qty} cannot be used|{qty} वापरता येणार नाही|{qty} इस्तेमाल नहीं हो सकता
+stock.lasts|Lasts {days} days|{days} दिवस पुरेल|{days} दिन चलेगा
+stock.lotHint|Written on the bag or box|पोत्यावर किंवा खोक्यावर लिहिलेला असतो|बोरी या डिब्बे पर लिखा होता है
+stock.expiryHint|Needed for vaccines and medicines|लस आणि औषधांसाठी गरजेचे|टीके और दवा के लिए ज़रूरी
+stock.made|Date made|बनवल्याची तारीख|बनने की तारीख
+stock.lots|Bags and boxes in store|साठ्यातील पोती आणि खोकी|स्टॉक की बोरियाँ और डिब्बे
+stock.empty|None in store now|सध्या साठ्यात नाही|अभी स्टॉक में नहीं है
+stock.a_issue|Take out|बाहेर काढा|निकालें
+stock.a_transfer|Move|हलवा|दूसरी जगह रखें
+stock.a_count|Count again|पुन्हा मोजा|फिर गिनें
+stock.a_wastage|Spoiled|खराब झाले|खराब हुआ
+stock.review|Decide|निर्णय घ्या|फैसला करें
+stock.reviewHelp|This stock was kept outside its safe temperature. Ask the maker or your veterinarian before you decide.|हा साठा सुरक्षित तापमानाबाहेर राहिला होता. निर्णयापूर्वी कंपनी किंवा पशुवैद्यांना विचारा.|यह स्टॉक सुरक्षित तापमान से बाहर रहा. फैसले से पहले कंपनी या पशु चिकित्सक से पूछें.
+stock.decision|Decision|निर्णय|फैसला
+stock.release|Safe to use|वापरण्यास योग्य|इस्तेमाल के लायक
+stock.block|Do not use|वापरू नका|इस्तेमाल न करें
+stock.addTemp|Record fridge temperature|फ्रिजचे तापमान नोंदवा|फ्रिज का तापमान दर्ज करें
+stock.coldHelp|If a reading is outside the limits you set for that fridge, its vaccines are put on hold.|त्या फ्रिजसाठी ठरवलेल्या मर्यादेबाहेर नोंद असल्यास त्यातील लसी थांबवल्या जातात.|उस फ्रिज की तय सीमा से बाहर रीडिंग हो तो उसके टीके रोक दिए जाते हैं.
+stock.noTemp|No temperature records yet|अजून तापमानाची नोंद नाही|अभी तापमान का रिकॉर्ड नहीं
+stock.allowed|Allowed|मर्यादा|सीमा
+stock.actionTaken|What was done|काय केले|क्या किया
+# Purchases
+buy.new|New order|नवीन ऑर्डर|नया ऑर्डर
+buy.none|No purchases yet|अजून खरेदी नाही|अभी कोई खरीद नहीं
+buy.noneText|Order feed, chicks, vaccines or tools and receive them into the store.|खाद्य, पिल्ले, लस किंवा साधने मागवा आणि साठ्यात घ्या.|दाना, चूजे, टीके या औज़ार मंगाएं और स्टॉक में लें.
+buy.items|Items|वस्तू|सामान
+buy.otherItem|Other item|दुसरी वस्तू|दूसरा सामान
+buy.keepIn|Where will you keep it?|कुठे ठेवणार?|कहाँ रखेंगे?
+buy.received|received|मिळाले|मिला
+buy.receive|Goods have come|माल आला|सामान आ गया
+buy.coldHint|Check the box temperature when vaccines come.|लस आल्यावर खोक्याचे तापमान तपासा.|टीके आने पर डिब्बे का तापमान जाँचें.
+buy.markOrdered|Order placed|ऑर्डर दिली|ऑर्डर दे दिया
+buy.cancel|Cancel order|ऑर्डर रद्द करा|ऑर्डर रद्द करें
+buy.cancelSure|Cancel this order?|ही ऑर्डर रद्द करायची?|यह ऑर्डर रद्द करें?
+buy.pay|Record payment|दिलेले पैसे नोंदवा|भुगतान दर्ज करें
+buy.billPhoto|Photo of the bill|बिलाचा फोटो|बिल की फ़ोटो
+# Health
+health.vetNote|Only a veterinarian can decide on medicine. If birds look sick, keep them apart and call one.|औषधाचा निर्णय फक्त पशुवैद्य घेऊ शकतात. पक्षी आजारी वाटल्यास वेगळे ठेवा आणि त्यांना बोलवा.|दवा का फैसला सिर्फ पशु चिकित्सक कर सकते हैं. पक्षी बीमार लगें तो अलग रखें और उन्हें बुलाएं.
+health.sick|Birds look sick|पक्षी आजारी वाटतात|पक्षी बीमार लगते हैं
+health.sickHelp|Write what you see. Your manager will be told.|तुम्हाला काय दिसते ते लिहा. व्यवस्थापकाला कळवले जाईल.|जो दिखे वह लिखें. मैनेजर को बताया जाएगा.
+health.sickSaved|Saved. Keep the sick birds apart and call the veterinarian.|सेव्ह झाले. आजारी पक्षी वेगळे ठेवा आणि पशुवैद्यांना बोलवा.|सेव हो गया. बीमार पक्षी अलग रखें और पशु चिकित्सक को बुलाएं.
+health.record|Record vaccine or medicine|लस किंवा औषध नोंदवा|टीका या दवा दर्ज करें
+health.due|To give|द्यायचे आहे|देना है
+health.history|Given|दिलेले|दिया गया
+health.cases|Sick birds|आजारी पक्षी|बीमार पक्षी
+health.noDue|Nothing is planned now|सध्या काही ठरलेले नाही|अभी कुछ तय नहीं है
+health.noDueText|Add the plan your veterinarian or breed manual gives you. Saathi does not make one up.|पशुवैद्य किंवा जातीच्या पुस्तिकेतील योजना जोडा. साथी स्वतः योजना बनवत नाही.|पशु चिकित्सक या नस्ल पुस्तिका की योजना जोड़ें. साथी खुद योजना नहीं बनाता.
+health.plannedOn|Planned on {date}|{date} रोजी ठरले|{date} को तय
+health.givenOn|Given on {date}|{date} रोजी दिले|{date} को दिया
+health.give|Record as given|दिल्याची नोंद करा|दिया हुआ दर्ज करें
+health.authorized|Plan approved by a veterinarian|पशुवैद्यांनी योजना मंजूर केली|योजना पशु चिकित्सक ने मंज़ूर की
+health.authorized_no|Waiting for the veterinarian’s approval|पशुवैद्यांच्या मंजुरीची वाट|पशु चिकित्सक की मंज़ूरी बाकी
+health.stock|Enough in store|साठ्यात पुरेसे आहे|स्टॉक में काफ़ी है
+health.stock_no|Not enough in store|साठ्यात पुरेसे नाही|स्टॉक में काफ़ी नहीं
+health.notExpired|Not expired|मुदत संपलेली नाही|एक्सपायर नहीं है
+health.notExpired_no|Expired, do not use|मुदत संपली, वापरू नका|एक्सपायर है, इस्तेमाल न करें
+health.storage|Kept at a safe temperature|सुरक्षित तापमानात ठेवले|सुरक्षित तापमान में रखा
+health.storage_no|Storage temperature has a problem|साठवणुकीच्या तापमानात अडचण|रखने के तापमान में समस्या
+health.qtyHint|How much was used from the store|साठ्यातून किती वापरले|स्टॉक से कितना इस्तेमाल हुआ
+health.noHistory|Nothing given yet|अजून काही दिलेले नाही|अभी कुछ नहीं दिया
+health.noCases|No sick birds recorded|आजारी पक्ष्यांची नोंद नाही|बीमार पक्षी दर्ज नहीं हैं
+health.planHelp|Plans come from your veterinarian or breed manual. Work starts only after a veterinarian approves.|योजना पशुवैद्य किंवा जातीच्या पुस्तिकेतून येते. पशुवैद्यांच्या मंजुरीनंतरच काम सुरू होते.|योजना पशु चिकित्सक या नस्ल पुस्तिका से आती है. उनकी मंज़ूरी के बाद ही काम शुरू होता है.
+health.addPlan|Add to plan|योजनेत जोडा|योजना में जोड़ें
+health.authorize|Approve as veterinarian|पशुवैद्य म्हणून मंजूर करा|पशु चिकित्सक के रूप में मंज़ूर करें
+health.authorizeSure|Approve {name}? Your name will be shown on it.|{name} मंजूर करायचे? त्यावर तुमचे नाव दिसेल.|{name} मंज़ूर करें? इस पर आपका नाम दिखेगा.
+health.noPlan|No plan yet|अजून योजना नाही|अभी योजना नहीं है
+# Hatchery
+hat.receive|Eggs have come|अंडी आली|अंडे आए
+hat.set|Put eggs in machine|अंडी मशीनमध्ये ठेवा|अंडे मशीन में रखें
+hat.setHelp|Choose eggs from one or more groups.|एक किंवा अधिक गटांतील अंडी निवडा.|एक या ज़्यादा समूह के अंडे चुनें.
+hat.now|Now|आता|अभी
+hat.eggs|Eggs|अंडी|अंडे
+hat.incubation|In machine|मशीनमध्ये|मशीन में
+hat.chicks|Chicks|पिल्ले|चूजे
+hat.inStore|Eggs in store|साठ्यातील अंडी|स्टॉक में अंडे
+hat.inMachine|Eggs in machines|मशीनमधील अंडी|मशीन में अंडे
+hat.running|Machines running|सुरू असलेली मशीन|चल रही मशीनें
+hat.nothingRunning|No eggs are in machines|मशीनमध्ये अंडी नाहीत|मशीन में अंडे नहीं हैं
+hat.dayLine|Day {day}, {eggs} eggs|दिवस {day}, {eggs} अंडी|दिन {day}, {eggs} अंडे
+hat.day|Day|दिवस|दिन
+hat.trend|Results of past batches|मागील बॅचचे निकाल|पिछले बैचों के नतीजे
+hat.byMachine|Result of each machine|प्रत्येक मशीनचा निकाल|हर मशीन का नतीजा
+hat.from|Where did the eggs come from?|अंडी कुठून आली?|अंडे कहाँ से आए?
+hat.ownFlock|My own birds|माझे स्वतःचे पक्षी|मेरे अपने पक्षी
+hat.supplier|A supplier|पुरवठादार|सप्लायर
+hat.inspection|What did you see on the eggs?|अंड्यांमध्ये काय दिसले?|अंडों में क्या दिखा?
+hat.free|{count} available|{count} उपलब्ध|{count} उपलब्ध
+hat.expectedHint|Chicken eggs usually take 21 days. Change it if your plan is different.|कोंबडीच्या अंड्यांना साधारण २१ दिवस लागतात. तुमची योजना वेगळी असेल तर बदला.|मुर्गी के अंडों को आम तौर पर 21 दिन लगते हैं. योजना अलग हो तो बदलें.
+hat.sourceHint|For example, the machine maker’s manual|उदाहरणार्थ, मशीन कंपनीची पुस्तिका|जैसे, मशीन कंपनी की पुस्तिका
+hat.noEggs|No eggs received yet|अजून अंडी आलेली नाहीत|अभी अंडे नहीं आए
+hat.noChicks|No chicks hatched yet|अजून पिल्ले निघालेली नाहीत|अभी चूजे नहीं निकले
+hat.clean|Clean|स्वच्छ|साफ़
+hat.left|Left|शिल्लक|बाकी
+hat.eggsLeft|Eggs left inside|आत शिल्लक अंडी|अंदर बाकी अंडे
+hat.discard|Throw away|फेकून द्या|फेंक दें
+hat.removedHint|Eggs you took out now|आता बाहेर काढलेली अंडी|अभी निकाले गए अंडे
+hat.sum|You entered {sum} of {total} eggs|तुम्ही {total} पैकी {sum} अंडी भरली|आपने {total} में से {sum} अंडे भरे
+hat.a_readings|Machine reading|मशीनची नोंद|मशीन की रीडिंग
+hat.a_candling|Check eggs with light|प्रकाशात अंडी तपासा|रोशनी से अंडे जाँचें
+hat.a_transfer|Move to hatcher|हॅचरमध्ये हलवा|हैचर में रखें
+hat.a_hatch|Count chicks|पिल्ले मोजा|चूजे गिनें
+hat.h_readings|Write what the machine shows now.|मशीनवर आता दिसते ते लिहा.|मशीन पर अभी जो दिखे, लिखें.
+hat.h_candling|{eggs} eggs are inside. Write how many are fertile, clear and dead.|आत {eggs} अंडी आहेत. फलित, रिकामी आणि मृत किती ते लिहा.|अंदर {eggs} अंडे हैं. उपजाऊ, खाली और मरे कितने हैं, लिखें.
+hat.h_transfer|{eggs} eggs are inside. Write how many you move.|आत {eggs} अंडी आहेत. किती हलवता ते लिहा.|अंदर {eggs} अंडे हैं. कितने ले जा रहे हैं, लिखें.
+hat.h_hatch|{eggs} eggs were moved. Chicks and unhatched eggs must add up to this.|{eggs} अंडी हलवली होती. पिल्ले आणि न उबलेली अंडी मिळून एवढीच हवीत.|{eggs} अंडे रखे गए थे. चूजे और न फूटे अंडे मिलकर इतने ही होने चाहिए.
+hat.lastReadings|Last readings|शेवटच्या नोंदी|पिछली रीडिंग
+hat.sell|Sell chicks|पिल्ले विका|चूजे बेचें
+hat.trace|Where these chicks came from and went|ही पिल्ले कुठून आली आणि कुठे गेली|ये चूजे कहाँ से आए और कहाँ गए
+hat.traceHelp|From parent birds to the customer|मूळ पक्ष्यांपासून ग्राहकापर्यंत|मूल पक्षियों से ग्राहक तक
+hat.parents|Parent birds|मूळ पक्षी|मूल पक्षी
+# Deliveries
+del.new|New delivery|नवीन डिलिव्हरी|नई डिलीवरी
+del.open|To do|बाकी|बाकी
+del.done|Finished|पूर्ण|पूरी
+del.none|No deliveries here|इथे डिलिव्हरी नाही|यहाँ डिलीवरी नहीं है
+del.late|Late|उशीर|देर
+del.what|What are you sending?|काय पाठवत आहात?|क्या भेज रहे हैं?
+del.leave|Start trip|प्रवास सुरू करा|सफ़र शुरू करें
+del.arrived|Goods handed over|माल दिला|सामान दे दिया
+del.howMany|How many were delivered?|किती पोहोचवले?|कितने पहुँचाए?
+del.shortHint|If some are missing or damaged, write why.|काही कमी किंवा खराब असल्यास कारण लिहा.|कुछ कम या खराब हो तो कारण लिखें.
+del.disinfected|Vehicle was cleaned and disinfected|गाडी धुऊन निर्जंतुक केली|गाड़ी धोकर कीटाणुमुक्त की
+del.signHere|Receiver signs here|माल घेणाऱ्याची सही इथे|लेने वाला यहाँ दस्तखत करे
+del.clearSign|Clear|पुसा|मिटाएं
+del.proof|Proof of delivery|पोहोच पावती|डिलीवरी का सबूत
+del.proofSaved|Delivery is complete|डिलिव्हरी पूर्ण झाली|डिलीवरी पूरी हुई
+del.signature|Receiver’s signature|माल घेणाऱ्याची सही|लेने वाले के दस्तखत
+del.photos|Photos of the goods|मालाचे फोटो|सामान की फ़ोटो
+del.steps|What happened|काय झाले|क्या हुआ
+del.noGps|Times are when a person pressed the button. This is not live vehicle tracking.|या वेळा बटण दाबल्याच्या आहेत. हे गाडीचे थेट ट्रॅकिंग नाही.|ये समय बटन दबाने के हैं. यह गाड़ी की लाइव ट्रैकिंग नहीं है.
+del.call|Call|फोन करा|फोन करें
+del.map|Map|नकाशा|नक्शा
+# Sales
+sale.new|New sale|नवीन विक्री|नई बिक्री
+sale.none|No sales yet|अजून विक्री नाही|अभी बिक्री नहीं
+sale.received|Money received|मिळालेले पैसे|मिले पैसे
+sale.due|Still to come|येणे बाकी|आना बाकी
+sale.bill|Bill|बिल|बिल
+sale.what|What did you sell?|काय विकले?|क्या बेचा?
+sale.customerHint|If the customer is new, add them in Customers first.|ग्राहक नवीन असल्यास आधी ग्राहक यादीत जोडा.|ग्राहक नया हो तो पहले ग्राहक सूची में जोड़ें.
+sale.howMany|How many?|किती?|कितने?
+sale.perKg|Price per kg|प्रति किलो भाव|प्रति किलो भाव
+sale.perBird|Price per bird|प्रति पक्षी भाव|प्रति पक्षी भाव
+sale.totalKg|Total weight (kg)|एकूण वजन (किलो)|कुल वजन (किलो)
+sale.totalLine|Bill total: {amount}|बिलाची रक्कम: {amount}|बिल की रकम: {amount}
+sale.cancel|Cancel bill|बिल रद्द करा|बिल रद्द करें
+sale.receive|Money received|पैसे मिळाले|पैसे मिले
+# Money
+fin.addExpense|Add expense|खर्च जोडा|खर्च जोड़ें
+fin.expenseHelp|For costs like electricity, transport or repairs. Purchases and salary are added for you.|वीज, वाहतूक किंवा दुरुस्तीसारखे खर्च. खरेदी आणि पगार आपोआप जोडले जातात.|बिजली, ढुलाई या मरम्मत जैसे खर्च. खरीद और वेतन अपने आप जुड़ते हैं.
+fin.batchHint|Choose a batch only if the cost is for those birds.|खर्च त्या पक्ष्यांसाठीच असेल तर बॅच निवडा.|खर्च उन्हीं पक्षियों का हो तभी बैच चुनें.
+fin.summary|Summary|सारांश|सारांश
+fin.byBatch|By batch|बॅचनुसार|बैच के हिसाब से
+fin.byFarm|By farm|फार्मनुसार|फार्म के हिसाब से
+fin.ledger|All entries|सर्व नोंदी|सभी एंट्री
+fin.due|To pay and collect|येणे-देणे|लेना-देना
+fin.thisYear|This year|हे वर्ष|यह साल
+fin.loss|Loss|तोटा|नुकसान
+fin.lossIs|You are in loss|तुम्ही तोट्यात आहात|आप नुकसान में हैं
+fin.profitIs|You are in profit|तुम्ही नफ्यात आहात|आप मुनाफ़े में हैं
+fin.say|Income {income}. Expense {expense}. {result}.|उत्पन्न {income}. खर्च {expense}. {result}.|आय {income}. खर्च {expense}. {result}.
+fin.grossHelp|Before salary and shared costs|पगार आणि सामायिक खर्चाआधी|वेतन और साझा खर्च से पहले
+fin.cashIn|Money came in|आलेले पैसे|आए पैसे
+fin.cashOut|Money went out|गेलेले पैसे|गए पैसे
+fin.cashNet|Difference|फरक|अंतर
+fin.monthly|Income and expense by month|महिन्यानुसार उत्पन्न आणि खर्च|महीने के हिसाब से आय और खर्च
+fin.whereEarned|Where money was earned|पैसे कुठून मिळाले|पैसे कहाँ से मिले
+fin.whereSpent|Where money was spent|पैसे कुठे खर्च झाले|पैसे कहाँ खर्च हुए
+fin.costNote|Feed and medicine count as cost when birds use them, not when you buy them.|खाद्य आणि औषध वापरल्यावर खर्च धरला जातो, खरेदी केल्यावर नाही.|दाना और दवा इस्तेमाल होने पर खर्च गिने जाते हैं, खरीदने पर नहीं.
+fin.shared|Share of common costs (estimate)|सामायिक खर्चाचा वाटा (अंदाज)|साझा खर्च का हिस्सा (अनुमान)
+fin.afterShared|Profit after common costs (estimate)|सामायिक खर्चानंतर नफा (अंदाज)|साझा खर्च के बाद मुनाफ़ा (अनुमान)
+fin.sharedHelp|Common costs such as electricity are divided by how many birds each batch kept and for how long. This part is an estimate.|वीज यांसारखे सामायिक खर्च प्रत्येक बॅचचे पक्षी आणि दिवसांनुसार वाटले जातात. हा अंदाज आहे.|बिजली जैसे साझा खर्च हर बैच के पक्षी और दिनों के हिसाब से बाँटे जाते हैं. यह अनुमान है.
+fin.reverse|Reverse|उलट नोंद करा|उलटी एंट्री करें
+fin.reverseHelp|The old entry stays and an opposite entry is added.|जुनी नोंद राहते आणि उलट नोंद जोडली जाते.|पुरानी एंट्री रहती है और उलटी एंट्री जुड़ती है.
+fin.theyOwe|Customers owe you|ग्राहकांकडून येणे|ग्राहकों से लेना है
+fin.weOwe|You owe suppliers|पुरवठादारांना देणे|सप्लायर को देना है
+fin.nothingDue|Nothing is due|काहीही बाकी नाही|कुछ बाकी नहीं है
+# Advisor
+adv.sub|Answers come from your own farm records|उत्तरे तुमच्या फार्मच्या नोंदींवरून येतात|जवाब आपके फार्म के रिकॉर्ड से आते हैं
+adv.try|Tap a question|एखादा प्रश्न निवडा|कोई सवाल चुनें
+adv.q1|How is my farm today?|आज माझा फार्म कसा आहे?|आज मेरा फार्म कैसा है?
+adv.q2|How much feed is left?|किती खाद्य शिल्लक आहे?|कितना दाना बचा है?
+adv.q3|How many birds died this week?|या आठवड्यात किती पक्षी मेले?|इस हफ़्ते कितने पक्षी मरे?
+adv.q4|Are the birds growing well?|पक्ष्यांची वाढ चांगली आहे का?|क्या पक्षी अच्छे बढ़ रहे हैं?
+adv.q5|Which vaccine is due?|कोणती लस द्यायची आहे?|कौन सा टीका देना है?
+adv.q6|Am I in profit?|मला नफा होत आहे का?|क्या मुझे मुनाफ़ा हो रहा है?
+adv.q7|What should I do today?|आज मी काय करावे?|आज मुझे क्या करना चाहिए?
+adv.q8|My birds look sick|माझे पक्षी आजारी वाटतात|मेरे पक्षी बीमार लगते हैं
+adv.thinking|Looking at your records|तुमच्या नोंदी पाहत आहे|आपके रिकॉर्ड देख रहा हूँ
+adv.fromRecords|From your records|तुमच्या नोंदींवरून|आपके रिकॉर्ड से
+adv.k_ACTUAL|Your record|तुमची नोंद|आपका रिकॉर्ड
+adv.k_BENCHMARK|Breed manual|जातीची पुस्तिका|नस्ल पुस्तिका
+adv.k_ESTIMATE|Estimate|अंदाज|अनुमान
+adv.k_ACTION|Do this|हे करा|यह करें
+adv.k_MISSING|Missing|माहिती नाही|जानकारी नहीं
+adv.k_VET|Veterinarian|पशुवैद्य|पशु चिकित्सक
+adv.k_SOURCE|Source|स्रोत|स्रोत
+adv.c_HIGH|The needed records are complete.|गरजेच्या नोंदी पूर्ण आहेत.|ज़रूरी रिकॉर्ड पूरे हैं.
+adv.c_MEDIUM|Some records are missing, so check before you decide.|काही नोंदी नाहीत, म्हणून ठरवण्यापूर्वी तपासा.|कुछ रिकॉर्ड नहीं हैं, इसलिए फैसले से पहले जाँचें.
+adv.c_LOW|Too few records. Do not decide from this alone.|नोंदी फार कमी आहेत. फक्त यावरून ठरवू नका.|रिकॉर्ड बहुत कम हैं. सिर्फ इससे फैसला न करें.
+adv.rules|Calculated by fixed rules from your records.|तुमच्या नोंदींवरून ठरलेल्या नियमांनी काढले.|आपके रिकॉर्ड से तय नियमों द्वारा निकाला गया.
+adv.model|Numbers are from your records. A language model wrote the sentences.|आकडे तुमच्या नोंदींचे आहेत. वाक्ये भाषा मॉडेलने लिहिली.|आंकड़े आपके रिकॉर्ड के हैं. वाक्य भाषा मॉडल ने लिखे.
+adv.makeTask|Shall I add this work: {task}?|हे काम जोडू का: {task}?|क्या यह काम जोड़ूँ: {task}?
+adv.yesTask|Yes, add|होय, जोडा|हाँ, जोड़ें
+adv.taskMade|Work added to today’s list|काम आजच्या यादीत जोडले|काम आज की सूची में जुड़ गया
+adv.ask|Write your question|तुमचा प्रश्न लिहा|अपना सवाल लिखें
+adv.send|Ask|विचारा|पूछें
+adv.limits|Saathi does not diagnose disease or suggest medicine. Ask a veterinarian for that.|साथी रोगाचे निदान करत नाही किंवा औषध सुचवत नाही. त्यासाठी पशुवैद्यांना विचारा.|साथी बीमारी नहीं पहचानता और दवा नहीं बताता. उसके लिए पशु चिकित्सक से पूछें.
+# Reports
+rpt.sub|See, print or download|पहा, प्रिंट करा किंवा डाउनलोड करा|देखें, प्रिंट करें या डाउनलोड करें
+rpt.ready|The file is downloaded|फाइल डाउनलोड झाली|फ़ाइल डाउनलोड हो गई
+rpt.noDataText|Choose other dates or another batch.|दुसऱ्या तारखा किंवा दुसरी बॅच निवडा.|दूसरी तारीखें या दूसरा बैच चुनें.
+rpt.g_birds|Birds|पक्षी|पक्षी
+rpt.g_store|Store|साठा|स्टॉक
+rpt.g_health|Health|आरोग्य|सेहत
+rpt.g_hatchery|Hatchery|हॅचरी|हैचरी
+rpt.g_team|Workers|कामगार|कामगार
+rpt.g_business|Business|व्यवसाय|कारोबार
+# Guides
+gd.sub|Pictures and simple steps for each work|प्रत्येक कामासाठी चित्र आणि सोपे टप्पे|हर काम के लिए चित्र और आसान कदम
+gd.own|Your farm’s own guides|तुमच्या फार्मच्या सूचना|आपके फार्म के अपने निर्देश
+gd.add|Add own guide|स्वतःची सूचना जोडा|अपना निर्देश जोड़ें
+gd.addHelp|Saathi also uses approved guides to answer questions.|साथी मंजूर सूचना वापरून प्रश्नांची उत्तरेही देतो.|साथी मंज़ूर निर्देशों से सवालों के जवाब भी देता है.
+gd.codeHint|Short name in capital letters, such as FEEDING|मोठ्या इंग्रजी अक्षरांत छोटे नाव, जसे FEEDING|बड़े अंग्रेज़ी अक्षरों में छोटा नाम, जैसे FEEDING
+gd.source|Who wrote it or which manual?|कोणी लिहिले किंवा कोणती पुस्तिका?|किसने लिखा या कौन सी पुस्तिका?
+gd.take|Take with you:|सोबत घ्या:|साथ लें:
+gd.step|Step {n} done|टप्पा {n} झाला|कदम {n} पूरा
+gd.finish|All steps done|सर्व टप्पे झाले|सारे कदम पूरे
+gd.recorded|Recorded with your name|तुमच्या नावाने नोंद झाली|आपके नाम से दर्ज हुआ
+gd.note|General steps. Your farm’s own guide, machine manual or veterinarian comes first.|हे सामान्य टप्पे आहेत. तुमच्या फार्मची सूचना, मशीनची पुस्तिका किंवा पशुवैद्य यांना प्राधान्य द्या.|ये सामान्य कदम हैं. आपके फार्म के निर्देश, मशीन की पुस्तिका या पशु चिकित्सक की बात पहले मानें.
+# Alerts
+note.none|No alerts|सूचना नाहीत|कोई सूचना नहीं
+note.markAll|Mark all as seen|सर्व पाहिले|सब देख लिया
+note.allRead|All marked as seen|सर्व पाहिल्याची नोंद झाली|सब देखा हुआ दर्ज
+note.pushHelp|Get alerts on this phone even when the app is closed.|ॲप बंद असतानाही या फोनवर सूचना मिळवा.|ऐप बंद होने पर भी इस फोन पर सूचना पाएं.
+note.turnOn|Turn on|सुरू करा|चालू करें
+note.on|Alerts are on for this phone|या फोनवर सूचना सुरू झाल्या|इस फोन पर सूचनाएं चालू हैं
+note.blocked|Alerts are blocked. Allow them in the browser settings.|सूचना बंद आहेत. ब्राउझर सेटिंगमध्ये परवानगी द्या.|सूचनाएं बंद हैं. ब्राउज़र सेटिंग में अनुमति दें.
+note.failed|Alerts could not be turned on|सूचना सुरू करता आल्या नाहीत|सूचनाएं चालू नहीं हो सकीं
+note.notSetUp|Phone alerts are not set up on this server yet. Alerts appear here.|या सर्व्हरवर फोन सूचना अजून सुरू नाहीत. सूचना इथे दिसतील.|इस सर्वर पर फोन सूचनाएं अभी चालू नहीं हैं. सूचनाएं यहाँ दिखेंगी.
+# Saved records
+sync.now|Send now|आता पाठवा|अभी भेजें
+sync.sent|Sent: {count}|पाठवले: {count}|भेजे गए: {count}
+sync.nothingSent|Nothing could be sent. Check the internet.|काही पाठवता आले नाही. इंटरनेट तपासा.|कुछ नहीं भेजा जा सका. इंटरनेट देखें.
+sync.allSafe|Nothing is waiting on this phone.|या फोनवर काहीही बाकी नाही.|इस फोन पर कुछ बाकी नहीं है.
+sync.history|Records from this phone|या फोनवरील नोंदी|इस फोन के रिकॉर्ड
+sync.s_SAVED|Saved on device|फोनवर सेव्ह|फोन पर सेव
+sync.s_WAITING|Waiting to sync|पाठवण्याच्या प्रतीक्षेत|भेजने का इंतज़ार
+sync.s_SYNCED|Synced successfully|यशस्वीपणे पाठवले|सफलता से भेजा गया
+sync.s_FAILED|Sync failed|पाठवता आले नाही|भेजा नहीं जा सका
+sync.s_CONFLICT|Two records differ|दोन नोंदी वेगळ्या|दो रिकॉर्ड अलग हैं
+sync.confirmed|Server confirmed at {at}|सर्व्हरने {at} वाजता पुष्टी केली|सर्वर ने {at} पर पुष्टि की
+sync.replaced|Replaced by a newer entry|नवीन नोंदीने बदलले|नई एंट्री से बदला गया
+sync.compare|Compare and choose|तुलना करा आणि निवडा|तुलना करें और चुनें
+sync.compareHelp|Someone else recorded the same day. Which one is right?|दुसऱ्या कोणी त्याच दिवसाची नोंद केली आहे. कोणती बरोबर आहे?|किसी और ने उसी दिन का रिकॉर्ड भरा है. कौन सा सही है?
+sync.mine|This phone|हा फोन|यह फोन
+sync.theirs|Already saved|आधी सेव्ह केलेले|पहले से सेव
+sync.useMine|Use this phone’s|या फोनची नोंद ठेवा|इस फोन वाला रखें
+sync.useTheirs|Keep the saved one|आधीची नोंद ठेवा|पहले वाला रखें
+sync.reason|Chosen after comparing two records|दोन नोंदींची तुलना करून निवडले|दो रिकॉर्ड की तुलना करके चुना
+sync.delete|Delete from phone|फोनवरून काढा|फोन से हटाएं
+sync.deleteSure|Delete this record? It was not sent.|ही नोंद काढायची? ती पाठवलेली नाही.|यह रिकॉर्ड हटाएं? यह भेजा नहीं गया है.
+sync.empty|No records made on this phone|या फोनवर नोंदी नाहीत|इस फोन पर कोई रिकॉर्ड नहीं
+sync.emptyText|Records you fill appear here with their sending status.|तुम्ही भरलेल्या नोंदी आणि त्या पाठवल्या का ते इथे दिसेल.|आपके भरे रिकॉर्ड और वे भेजे गए या नहीं, यहाँ दिखेगा.
+# Settings
+set.me|Me|मी|मैं
+set.security|Security|सुरक्षा|सुरक्षा
+set.business|Business|व्यवसाय|कारोबार
+set.users|Users|वापरकर्ते|उपयोगकर्ता
+set.user|User|वापरकर्ता|उपयोगकर्ता
+set.lists|Lists|याद्या|सूचियाँ
+set.audit|Change history|बदलांचा इतिहास|बदलावों का इतिहास
+set.auditHelp|Who changed what. This list cannot be edited.|कोणी काय बदलले. ही यादी बदलता येत नाही.|किसने क्या बदला. यह सूची बदली नहीं जा सकती.
+set.action|Action|कृती|कार्य
+set.platform|All businesses|सर्व व्यवसाय|सभी कारोबार
+set.mode|How the app looks|ॲप कसे दिसते|ऐप कैसा दिखे
+set.SIMPLE|Simple|सोपे|आसान
+set.SIMPLE_h|Big pictures, one question at a time|मोठी चित्रे, एका वेळी एक प्रश्न|बड़े चित्र, एक बार में एक सवाल
+set.PROFESSIONAL|Professional|प्रोफेशनल|प्रोफेशनल
+set.PROFESSIONAL_h|Charts, tables and all details|आलेख, तक्ते आणि सर्व तपशील|चार्ट, तालिका और सारी जानकारी
+set.noPro|Your owner can allow Professional Mode by giving you a manager role.|मालकाने व्यवस्थापकाची भूमिका दिल्यास प्रोफेशनल मोड वापरता येईल.|मालिक मैनेजर की भूमिका दें तो प्रोफेशनल मोड मिल सकता है.
+set.theme|Colours|रंग|रंग
+set.th_system|Same as phone|फोनप्रमाणे|फोन जैसा
+set.th_light|Light|उजळ|हल्का
+set.th_dark|Dark|गडद|गहरा
+set.name|Your name|तुमचे नाव|आपका नाम
+set.unsent|{count} records are not sent yet. If you log out now, they stay on this phone until you log in again.|{count} नोंदी अजून पाठवलेल्या नाहीत. आता लॉगआउट केल्यास पुन्हा लॉगिन करेपर्यंत त्या या फोनवर राहतील.|{count} रिकॉर्ड अभी भेजे नहीं गए. अभी लॉगआउट करने पर वे दोबारा लॉगिन तक इसी फोन पर रहेंगे.
+set.devices|Phones and computers logged in|लॉगिन असलेले फोन आणि संगणक|लॉगिन किए फोन और कंप्यूटर
+set.devicesHelp|Log out any that you do not know.|तुम्हाला माहीत नसलेले लॉगआउट करा.|जिसे नहीं पहचानते उसे लॉगआउट करें.
+set.device|Device|उपकरण|उपकरण
+set.lastUsed|Last used {at}|शेवटचा वापर {at}|आखिरी इस्तेमाल {at}
+set.signOutDevice|Log out|लॉगआउट करा|लॉगआउट करें
+set.channels|Send alerts by|सूचना कशाने पाठवायच्या|सूचना कैसे भेजें
+set.channelsHint|SMS, WhatsApp and email work after your administrator connects a provider.|SMS, WhatsApp आणि ईमेल सेवा जोडल्यानंतरच चालतील.|SMS, WhatsApp और ईमेल सेवा जोड़ने के बाद ही चलेंगे.
+set.ch_PUSH|Phone alert|फोन सूचना|फोन सूचना
+set.ch_SMS|SMS|SMS|SMS
+set.ch_WHATSAPP|WhatsApp|WhatsApp|WhatsApp
+set.ch_EMAIL|Email|ईमेल|ईमेल
+set.roles|Role|भूमिका|भूमिका
+set.farmHint|Leave empty for all farms|सर्व फार्मसाठी रिकामे ठेवा|सभी फार्म के लिए खाली छोड़ें
+set.addUser|Add user|वापरकर्ता जोडा|उपयोगकर्ता जोड़ें
+set.addUserHelp|Give them the phone number and first password. They can change the password later.|त्यांना फोन नंबर आणि पहिला पासवर्ड सांगा. ते पासवर्ड नंतर बदलू शकतात.|उन्हें फोन नंबर और पहला पासवर्ड बताएं. वे पासवर्ड बाद में बदल सकते हैं.
+set.firstPassword|First password|पहिला पासवर्ड|पहला पासवर्ड
+set.stopAccess|Stop access|प्रवेश बंद करा|प्रवेश बंद करें
+set.stopSure|Stop access for {name}? They will be logged out everywhere.|{name} यांचा प्रवेश बंद करायचा? ते सर्व ठिकाणी लॉगआउट होतील.|{name} का प्रवेश बंद करें? वे हर जगह से लॉगआउट हो जाएंगे.
+f.decision|Decision|निर्णय|फैसला
+err.INTERNAL|Something went wrong. Please try again in a while.|काहीतरी चुकले. थोड्या वेळाने पुन्हा प्रयत्न करा.|कुछ गड़बड़ हुई. थोड़ी देर बाद फिर कोशिश करें.
