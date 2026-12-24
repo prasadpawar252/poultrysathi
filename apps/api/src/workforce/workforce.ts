@@ -62,6 +62,13 @@ export class WorkforceService {
     if (!old?.checkIn) throw new AppError('CHECK_IN_FIRST', 409);
     return this.db.tx.attendance.update({ where: { id: old.id }, data: { checkOut: new Date(), hours: S.round((Date.now() - +old.checkIn) / 3_600_000) } });
   }
+  /** What a worker may always see: their own month and their own approved salary. Drafts stay with the office. */
+  async mine(ctx: Ctx) {
+    const e = await this.me(ctx); if (!e) return null; const now = todayIn();
+    const days = await this.db.tx.attendance.findMany({ where: { employeeId: e.id, date: { gte: day(`${now.slice(0, 7)}-01`) } }, orderBy: { date: 'desc' } }); const t = days.find((x) => iso(x.date) === now);
+    const slips = await this.db.tx.payslip.findMany({ where: { employeeId: e.id, status: { not: 'DRAFT' } }, orderBy: { month: 'desc' }, take: 6, select: { id: true, month: true, payableDays: true, netPay: true, paidAmount: true, status: true } });
+    return { checkIn: t?.checkIn ?? null, checkOut: t?.checkOut ?? null, days: days.map((x) => ({ date: iso(x.date), status: x.status })), slips };
+  }
   async balance(e: { id: string; annualLeaveDays: number }, year: number) {
     const used = await this.db.tx.leaveRequest.aggregate({ where: { employeeId: e.id, status: 'APPROVED', type: { not: 'UNPAID' }, fromDate: { gte: day(`${year}-01-01`), lte: day(`${year}-12-31`) } }, _sum: { days: true } });
     return e.annualLeaveDays - num(used._sum.days);
@@ -192,6 +199,7 @@ export class WorkforceController {
   @Get('workforce/dashboard') dash(@Me() c: Ctx, @ZQuery(FarmQuery) q: FarmQ) { return this.s.dashboard(c, q); }
   @Get('attendance') attendance(@Me() c: Ctx, @ZQuery(FarmQuery) q: FarmQ) { return this.s.attendance(c, q); }
   @Get('attendance/month') month(@Me() c: Ctx, @ZQuery(FarmQuery) q: FarmQ) { return this.s.month(c, q); }
+  @Get('attendance/mine') mine(@Me() c: Ctx) { return this.s.mine(c); }
   @Post('attendance') mark(@Me() c: Ctx, @ZBody(Mark) b: z.infer<typeof Mark>) { return this.s.mark(c, b); }
   @Post('attendance/check') check(@Me() c: Ctx, @ZBody(Check) b: z.infer<typeof Check>) { return this.s.check(c, b); }
   @Get('leaves') leaves(@Me() c: Ctx, @ZQuery(FarmQuery) q: FarmQ) { return this.s.leaves(c, q); }

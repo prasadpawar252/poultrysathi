@@ -87,6 +87,7 @@ ui.d_product|Item: {value}.|वस्तू: {value}.|सामान: {value}.
 nav.home|Home|मुख्य पान|होम
 nav.dashboard|Dashboard|डॅशबोर्ड|डैशबोर्ड
 nav.entry|Daily record|आजची नोंद|रोज़ का रिकॉर्ड
+nav.tabEntry|Record|नोंद|रिकॉर्ड
 nav.tasks|Tasks|कामे|काम
 nav.advisor|Ask Saathi|साथीला विचारा|साथी से पूछें
 nav.batches|My birds|माझे पक्षी|मेरे पक्षी
@@ -202,6 +203,10 @@ home.getWeather|Get weather|हवामान मिळवा|मौसम ल�
 home.startWork|Start your work day|तुमचा कामाचा दिवस सुरू करा|अपने काम का दिन शुरू करें
 home.workStarted|Your work day has started|तुमचा कामाचा दिवस सुरू झाला|आपके काम का दिन शुरू हो गया
 home.checkIn|I have come|मी आलो/आले|मैं आ गया/गई
+home.mine|My attendance and salary|माझी हजेरी आणि पगार|मेरी हाज़िरी और वेतन
+home.thisMonth|This month|हा महिना|यह महीना
+home.paidSoFar|Paid so far: {amount}|आतापर्यंत दिले: {amount}|अब तक मिला: {amount}
+home.noSalary|Your salary appears here after the owner approves it.|मालकाने मंजूर केल्यावर तुमचा पगार इथे दिसेल.|मालिक की मंज़ूरी के बाद आपका वेतन यहाँ दिखेगा.
 home.checkOut|I am leaving|मी निघतो/निघते|मैं जा रहा/रही हूँ
 home.recorded|Filled|भरले|भरा गया
 home.notRecorded|Not filled|भरले नाही|नहीं भरा

@@ -55,7 +55,9 @@ export class ResourceService {
       if (data[f.name] === null && (f.default !== undefined || f.type === 'enum' || f.type === 'bool' || f.name === 'overtimeRate' || f.name === 'monthlyAllowance')) { if (f.default !== undefined) data[f.name] = f.default; else delete data[f.name]; }
     }
     const next = { ...current, ...data };
-    if (r.farm === 'required' || r.farm === 'optional') { ctx.need(`${r.module}:write`, next.farmId ?? null); if (current) ctx.need(`${r.module}:write`, current.farmId ?? null); }
+    // Whoever is with the birds may report that they look sick, even without access to health records.
+    if (!current && r.addWith && ctx.can(`${r.addWith}:write`, next.farmId ?? null)) { /* allowed */ }
+    else if (r.farm === 'required' || r.farm === 'optional') { ctx.need(`${r.module}:write`, next.farmId ?? null); if (current) ctx.need(`${r.module}:write`, current.farmId ?? null); }
     else if (r.farm === 'self') ctx.need(`${r.module}:write`, current?.id ?? null);
     else ctx.need(`${r.module}:write`);
     for (const f of r.fields.filter((x) => x.type === 'ref' && data[x.name])) {
@@ -73,7 +75,7 @@ export class ResourceService {
     if (auto && !data[auto.name]) data[auto.name] = await this.nextCode(ctx, r, auto.auto!);
     const row = await this.table(r).create({ data: { ...data, tenantId: ctx.tenantId } });
     if (key === 'advances') await this.db.tx.payment.create({ data: { tenantId: ctx.tenantId, farmId: row.farmId, direction: 'OUT', date: row.date, amount: num(row.amount), method: 'CASH', reference: `ADVANCE ${row.id}`, userId: ctx.userId } });
-    if (key === 'health-observations' && (row.vetRequired || row.severity === 'HIGH')) await this.books.notify(ctx.tenantId, await this.books.listeners(ctx.tenantId, row.farmId, ['BUSINESS_OWNER', 'FARM_OWNER', 'FARM_MANAGER', 'VETERINARIAN']), { titleKey: 'n.healthAlert', severity: 'HIGH', farmId: row.farmId, link: `/app/batches/${row.batchId}`, params: { signs: row.signs.slice(0, 80) }, dedupeKey: `health:${row.id}` });
+    if (key === 'health-observations') await this.books.notify(ctx.tenantId, await this.books.listeners(ctx.tenantId, row.farmId, ['BUSINESS_OWNER', 'FARM_OWNER', 'FARM_MANAGER', 'VETERINARIAN']), { titleKey: 'n.healthAlert', severity: row.vetRequired || row.severity === 'HIGH' ? 'HIGH' : 'MEDIUM', farmId: row.farmId, link: `/app/batches/${row.batchId}`, params: { signs: row.signs.slice(0, 80) }, dedupeKey: `health:${row.id}` });
     await this.books.audit(ctx, 'CREATE', r.model, row.id, null, data);
     return (await this.present(r, [row]))[0];
   }

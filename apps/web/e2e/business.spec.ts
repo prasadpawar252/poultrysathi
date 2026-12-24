@@ -39,14 +39,14 @@ test('eggs become chicks: receive, set, candle, transfer, hatch and trace', asyn
 
 test('attendance, salary calculation and approval', async ({ page, context }) => {
   const c = await owner(context, 'en', 'PROFESSIONAL'); const { farm: f } = await farm(c); await c.send('POST', 'r/employees', { farmId: f.id, name: 'Raju', position: 'FARM_WORKER', joiningDate: day(-60) }).then((e) => c.send('PATCH', `r/pay-rates/${e.id}`, { payBasis: 'DAILY', payRate: 500 }));
-  await page.goto('/app/people/attendance'); await page.getByRole('radio', { name: w('e.PRESENT') }).or(page.getByRole('button', { name: w('e.PRESENT') })).first().click({ force: true }); await page.getByRole('button', { name: w('ppl.saveFor', { count: 1 }) }).click(); await expect.poll(async () => (await c.get('attendance'))[0].attendance?.status).toBe('PRESENT');
+  await page.goto('/app/people/attendance'); await page.getByRole('radiogroup').first().locator('label', { hasText: w('e.PRESENT') }).click(); await page.getByRole('button', { name: w('ppl.saveFor', { count: 1 }) }).click(); await expect.poll(async () => (await c.get('attendance'))[0].attendance?.status).toBe('PRESENT');
   await page.goto('/app/people/payroll'); await page.getByRole('button', { name: w('ppl.calculate') }).click(); const d = page.getByRole('dialog').first(); await d.getByRole('button', { name: w('ppl.calculate') }).click(); await expect(page.getByRole('row', { name: /Raju/ })).toContainText('₹500');
 });
 
 test('a farm worker sees only their own work, and no money', async ({ page, context, browser }) => {
-  const c = await owner(context); const { farm: f } = await farm(c); const p = phone(); await c.send('POST', 'users', { name: 'Worker', phone: p, password: PASSWORD, locale: 'en', grants: [{ role: 'FARM_EMPLOYEE', farmId: f.id }] });
+  const c = await owner(context); const { farm: f } = await farm(c); const p = phone(); const u = await c.send('POST', 'users', { name: 'Worker', phone: p, password: PASSWORD, locale: 'en', grants: [{ role: 'FARM_EMPLOYEE', farmId: f.id }] }); const e = await c.send('POST', 'r/employees', { farmId: f.id, name: 'Worker', position: 'FARM_WORKER', joiningDate: day() }); await c.send('POST', `employees/${e.id}/link`, { userId: u.id });
   const other = await browser.newContext(); await client(other, { identifier: p, password: PASSWORD }); const q = await other.newPage(); await q.goto('/app/more'); await expect(q.getByRole('link', { name: w('nav.tasks') }).first()).toBeVisible(); await expect(q.getByRole('link', { name: w('nav.finance') })).toHaveCount(0); await expect(q.getByRole('link', { name: w('nav.sales') })).toHaveCount(0);
-  await q.goto('/app/finance'); await expect(q.locator('main')).not.toContainText('₹'); await other.close(); void page;
+  await q.goto('/app'); await q.getByRole('button', { name: w('home.checkIn') }).click(); await expect(q.getByText(w('home.workStarted'))).toBeVisible(); await q.reload(); await expect(q.getByRole('button', { name: w('home.checkIn') })).toBeDisabled(); await q.getByRole('button', { name: w('home.mine') }).click(); await expect(q.getByRole('dialog').first()).toContainText(w('home.noSalary')); await q.keyboard.press('Escape'); await q.getByRole('button', { name: w('health.sick') }).click(); await expect(q.getByRole('dialog').first()).toContainText(w('health.sickHelp')); await q.goto('/app/finance'); await expect(q.locator('main')).not.toContainText('₹'); await other.close(); void page;
 });
 
 test('reports download as real PDF, Excel and CSV files', async ({ page, context }) => {

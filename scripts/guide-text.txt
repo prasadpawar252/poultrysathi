@@ -1,0 +1,64 @@
+# Lines: "=guide|en title|mr title|hi title", "+picture", "-heading" then steps. [[key]] is the app's own label from packages/shared/catalog/ui.txt.
+=farmer|Farmer guide|शेतकरी मार्गदर्शक|किसान गाइड
++home
+-Start|सुरुवात|शुरुआत
+Open the web address your PoultrySaathi administrator gave you. Choose your language with the big buttons.|तुमच्या पोल्ट्रीसाथी व्यवस्थापकाने दिलेला पत्ता उघडा. मोठ्या बटणांनी भाषा निवडा.|अपने पोल्ट्रीसाथी प्रबंधक का दिया हुआ पता खोलें. बड़े बटनों से भाषा चुनें.
+Press “[[auth.create]]”. Give your name, phone number and a password.|“[[auth.create]]” दाबा. नाव, फोन नंबर आणि पासवर्ड द्या.|“[[auth.create]]” दबाएं. नाम, फोन नंबर और पासवर्ड दें.
+Say the farm’s name, how many birds the shed holds, and which birds you have.|फार्मचे नाव, शेडमध्ये किती पक्षी मावतात आणि तुमच्याकडे कोणते पक्षी आहेत ते सांगा.|फार्म का नाम, शेड में कितने पक्षी आते हैं और आपके पास कौन से पक्षी हैं, यह बताएं.
+To keep the app on your phone, open the browser menu in Chrome and choose “Add to Home screen”.|ॲप फोनवर ठेवण्यासाठी Chrome च्या मेनूमध्ये “Add to Home screen” निवडा.|ऐप फोन पर रखने के लिए Chrome के मेन्यू में “Add to Home screen” चुनें.
++entry
+-Every day: fill the record|रोज: नोंद भरा|रोज़: रिकॉर्ड भरें
+On the first screen press “[[home.recordButton]]”.|पहिल्या पानावर “[[home.recordButton]]” दाबा.|पहले पेज पर “[[home.recordButton]]” दबाएं.
+Answer one question at a time: birds died, feed given, water, eggs. Press “[[ui.next]]” after each.|एका वेळी एका प्रश्नाचे उत्तर द्या: मेलेले पक्षी, दिलेले खाद्य, पाणी, अंडी. प्रत्येक वेळी “[[ui.next]]” दाबा.|एक बार में एक सवाल का जवाब दें: मरे पक्षी, दिया दाना, पानी, अंडे. हर बार “[[ui.next]]” दबाएं.
+If you do not know, press “[[entry.dontKnow]]”. Do not guess.|माहीत नसेल तर “[[entry.dontKnow]]” दाबा. अंदाजाने भरू नका.|पता न हो तो “[[entry.dontKnow]]” दबाएं. अंदाज़े से न भरें.
+Read everything once, then press “[[ui.yesSave]]”.|सर्व एकदा वाचा आणि “[[ui.yesSave]]” दाबा.|सब एक बार पढ़ें और “[[ui.yesSave]]” दबाएं.
+Made a mistake? Open the same day again and press “[[entry.correct]]”. The old number is kept in the history.|चूक झाली? तोच दिवस पुन्हा उघडा आणि “[[entry.correct]]” दाबा. जुना आकडा इतिहासात राहतो.|गलती हुई? वही दिन फिर खोलें और “[[entry.correct]]” दबाएं. पुरानी संख्या इतिहास में रहती है.
++voice
+-Say it instead|लिहिण्याऐवजी बोला|लिखने की जगह बोलें
+Press the green “[[nav.speak]]” button and say one thing, for example “[[voice.ex1]]”.|हिरवे “[[nav.speak]]” बटण दाबा आणि एक गोष्ट सांगा, जसे “[[voice.ex1]]”.|हरा “[[nav.speak]]” बटन दबाएं और एक बात बोलें, जैसे “[[voice.ex1]]”.
+The app shows what it heard. Nothing is saved until you press “[[ui.yesSave]]”.|ॲपने काय ऐकले ते दिसते. “[[ui.yesSave]]” दाबेपर्यंत काहीही सेव्ह होत नाही.|ऐप दिखाता है कि उसने क्या सुना. “[[ui.yesSave]]” दबाने तक कुछ सेव नहीं होता.
+Speaking needs internet. Writing does not.|बोलण्यासाठी इंटरनेट लागते. लिहिण्यासाठी लागत नाही.|बोलने के लिए इंटरनेट चाहिए. लिखने के लिए नहीं.
++sync
+-No internet|इंटरनेट नसेल तर|इंटरनेट न हो तो
+Keep recording. Daily records stay on the phone and go by themselves when internet returns.|नोंद करत राहा. रोजच्या नोंदी फोनवर राहतात आणि इंटरनेट आल्यावर आपोआप जातात.|रिकॉर्ड भरते रहें. रोज़ के रिकॉर्ड फोन पर रहते हैं और इंटरनेट आने पर अपने आप जाते हैं.
+Open “[[nav.sync]]” to see what is sent. Do not sign out or clear the browser before everything is sent.|काय पाठवले ते “[[nav.sync]]” मध्ये पहा. सर्व पाठवेपर्यंत लॉग आउट करू नका किंवा ब्राउझर साफ करू नका.|क्या भेजा गया, “[[nav.sync]]” में देखें. सब भेजे जाने तक लॉग आउट न करें और ब्राउज़र साफ न करें.
+If it says “[[sync.s_CONFLICT]]”, someone else filled the same day. Compare both and choose the right one.|“[[sync.s_CONFLICT]]” दिसल्यास दुसऱ्याने तोच दिवस भरला आहे. दोन्ही पाहून बरोबर नोंद निवडा.|“[[sync.s_CONFLICT]]” दिखे तो किसी और ने वही दिन भरा है. दोनों देखकर सही चुनें.
++advisor
+-Ask Saathi|साथीला विचारा|साथी से पूछें
+Press “[[nav.advisor]]” and tap a question, such as “[[adv.q2]]”.|“[[nav.advisor]]” दाबा आणि प्रश्न निवडा, जसे “[[adv.q2]]”.|“[[nav.advisor]]” दबाएं और सवाल चुनें, जैसे “[[adv.q2]]”.
+Numbers come only from your own records. If a record is missing, Saathi says so.|आकडे फक्त तुमच्या नोंदींमधून येतात. नोंद नसेल तर साथी तसे सांगते.|संख्याएं सिर्फ आपके रिकॉर्ड से आती हैं. रिकॉर्ड न हो तो साथी बता देता है.
+Saathi does not name a disease or a medicine. If birds look sick, keep them apart and call a veterinarian.|साथी रोग किंवा औषध सांगत नाही. पक्षी आजारी दिसल्यास वेगळे ठेवा आणि पशुवैद्यांना बोलवा.|साथी बीमारी या दवा नहीं बताता. पक्षी बीमार दिखें तो अलग रखें और पशु चिकित्सक को बुलाएं.
+=worker|Farm worker guide|कामगार मार्गदर्शक|कामगार गाइड
++home
+-Sign in|लॉग इन|लॉग इन
+Your manager gives you a login. Enter your phone number and password.|तुमचे व्यवस्थापक तुम्हाला लॉगिन देतात. फोन नंबर आणि पासवर्ड टाका.|आपके प्रबंधक आपको लॉगिन देते हैं. फोन नंबर और पासवर्ड डालें.
+Press “[[home.checkIn]]” when you arrive and “[[home.checkOut]]” when you go.|आल्यावर “[[home.checkIn]]” आणि जाताना “[[home.checkOut]]” दाबा.|आने पर “[[home.checkIn]]” और जाते समय “[[home.checkOut]]” दबाएं.
+Press “[[home.mine]]” to see your days and approved salary. You cannot see the farm’s money.|तुमचे दिवस आणि मंजूर पगार पाहण्यासाठी “[[home.mine]]” दाबा. फार्मचे पैसे दिसत नाहीत.|अपने दिन और मंज़ूर वेतन देखने के लिए “[[home.mine]]” दबाएं. फार्म के पैसे नहीं दिखते.
++tasks
+-Do today’s work|आजची कामे करा|आज के काम करें
+Open “[[nav.tasks]]”. Late work is shown first.|“[[nav.tasks]]” उघडा. उशीर झालेली कामे आधी दिसतात.|“[[nav.tasks]]” खोलें. देर वाले काम पहले दिखते हैं.
+Not sure how? Press “[[task.showHow]]”. It shows the steps and can read them aloud.|कसे करायचे माहीत नाही? “[[task.showHow]]” दाबा. पायऱ्या दिसतात आणि मोठ्याने वाचून दाखवता येतात.|कैसे करना है, पता नहीं? “[[task.showHow]]” दबाएं. कदम दिखते हैं और बोलकर सुनाए जा सकते हैं.
+When finished press “[[task.markDone]]”. Some work is checked by a manager afterwards.|काम झाल्यावर “[[task.markDone]]” दाबा. काही कामे नंतर व्यवस्थापक तपासतात.|काम पूरा होने पर “[[task.markDone]]” दबाएं. कुछ काम बाद में प्रबंधक जाँचते हैं.
++entry
+-Fill the shed’s record|शेडची नोंद भरा|शेड का रिकॉर्ड भरें
+Press “[[nav.entry]]”, count the dead birds, and enter feed and water. If you do not know a number, skip it.|“[[nav.entry]]” दाबा, मेलेले पक्षी मोजा, खाद्य आणि पाणी भरा. आकडा माहीत नसेल तर पुढे जा.|“[[nav.entry]]” दबाएं, मरे पक्षी गिनें, दाना और पानी भरें. संख्या पता न हो तो आगे बढ़ें.
+It works without internet. The green cloud on top means everything is sent.|इंटरनेट नसतानाही चालते. वरचा हिरवा ढग म्हणजे सर्व पाठवले आहे.|इंटरनेट के बिना भी चलता है. ऊपर हरा बादल मतलब सब भेजा गया.
+-Tell the manager at once|व्यवस्थापकांना लगेच सांगा|प्रबंधक को तुरंत बताएं
+Many birds die, birds do not eat or drink, or they breathe badly.|खूप पक्षी मेले, पक्षी खात-पीत नाहीत, किंवा श्वास घेताना त्रास होतो.|बहुत पक्षी मरें, पक्षी खाएं-पिएं नहीं, या साँस लेने में तकलीफ़ हो.
+On the first screen press “[[health.sick]]”. Never give medicine on your own.|पहिल्या पानावर “[[health.sick]]” दाबा. स्वतःहून औषध देऊ नका.|पहले पेज पर “[[health.sick]]” दबाएं. अपने आप दवा न दें.
+=hatchery|Hatchery guide|हॅचरी मार्गदर्शक|हैचरी गाइड
++hatchery
+-1. Eggs arrive|१. अंडी येतात|1. अंडे आते हैं
+Open “[[nav.hatchery]]” and press “[[hat.receive]]”. Choose your own birds or a supplier.|“[[nav.hatchery]]” उघडा आणि “[[hat.receive]]” दाबा. स्वतःचे पक्षी किंवा पुरवठादार निवडा.|“[[nav.hatchery]]” खोलें और “[[hat.receive]]” दबाएं. अपने पक्षी या सप्लायर चुनें.
+Count all eggs, then dirty, damaged and rejected ones. The app works out how many can be set.|सर्व अंडी मोजा, मग घाण, फुटलेली आणि नाकारलेली. किती अंडी ठेवता येतील ते ॲप काढते.|सब अंडे गिनें, फिर गंदे, टूटे और हटाए हुए. कितने अंडे रखे जा सकते हैं, यह ऐप निकालता है.
+-2. Put eggs in the machine|२. अंडी मशीनमध्ये ठेवा|2. अंडे मशीन में रखें
+Press “[[hat.set]]”. Choose the machine and one or more egg groups.|“[[hat.set]]” दाबा. मशीन आणि एक किंवा अधिक अंड्यांचे गट निवडा.|“[[hat.set]]” दबाएं. मशीन और अंडों के एक या ज़्यादा समूह चुनें.
+Enter target temperature and humidity from your machine’s manual, and write that source. The app does not invent them.|तापमान आणि आर्द्रता तुमच्या मशीनच्या पुस्तकातून भरा आणि तो स्रोत लिहा. ॲप स्वतःहून आकडे देत नाही.|तापमान और नमी अपनी मशीन की किताब से भरें और वह स्रोत लिखें. ऐप खुद से संख्या नहीं देता.
++incubation
+-3. While eggs are inside|३. अंडी आत असताना|3. जब अंडे अंदर हों
+Several times a day press “[[hat.a_readings]]” and write what the machine shows.|दिवसातून अनेक वेळा “[[hat.a_readings]]” दाबा आणि मशीनवरील आकडे लिहा.|दिन में कई बार “[[hat.a_readings]]” दबाएं और मशीन पर दिखी संख्या लिखें.
+On checking day press “[[hat.a_candling]]”. Enter fertile, clear and dead eggs, and how many you took out.|तपासणीच्या दिवशी “[[hat.a_candling]]” दाबा. फलित, रिकामी, मृत आणि काढलेली अंडी भरा.|जाँच के दिन “[[hat.a_candling]]” दबाएं. उपजाऊ, खाली, मृत और निकाले गए अंडे भरें.
+Then press “[[hat.a_transfer]]” when eggs move to the hatcher.|अंडी हॅचरमध्ये नेल्यावर “[[hat.a_transfer]]” दाबा.|अंडे हैचर में ले जाने पर “[[hat.a_transfer]]” दबाएं.
+-4. Hatch day|४. पिल्ले निघण्याचा दिवस|4. चूज़े निकलने का दिन
+Press “[[hat.a_hatch]]”. Chicks and unhatched eggs must add up to the eggs moved.|“[[hat.a_hatch]]” दाबा. पिल्ले आणि न उबलेली अंडी यांची बेरीज हलवलेल्या अंड्यांएवढी हवी.|“[[hat.a_hatch]]” दबाएं. चूज़े और बिना फूटे अंडे मिलकर रखे गए अंडों के बराबर होने चाहिए.
+The app shows hatch results and makes a chick group. Press “[[hat.sell]]” to sell, or “[[hat.trace]]” to see parents and customers.|ॲप निकाल दाखवते आणि पिल्लांचा गट बनवते. विकण्यासाठी “[[hat.sell]]”, माहितीसाठी “[[hat.trace]]” दाबा.|ऐप नतीजे दिखाता है और चूज़ों का समूह बनाता है. बेचने के लिए “[[hat.sell]]”, जानकारी के लिए “[[hat.trace]]” दबाएं.

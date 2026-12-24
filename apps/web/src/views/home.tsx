@@ -4,11 +4,12 @@ import { useState } from 'react';
 import { Art } from '@/components/art';
 import { Chart } from '@/components/chart';
 import { ActionButton } from '@/components/form';
-import { Async, Badge, Button, Card, Empty, H2, LinkButton, Muted, Notice, PageHead, Speak, Stat, Stats } from '@/components/ui';
+import { Async, Badge, Button, Card, Empty, Dialog, H2, LinkButton, Muted, Notice, PageHead, Speak, Stat, Stats } from '@/components/ui';
 import { VoiceSheet } from '@/components/voice';
 import { useFmt, useT, type T } from '@/lib/i18n';
 import { A } from '@/lib/nav';
 import { useData, useSession } from '@/lib/session';
+import { SickReport } from '@/views/health';
 
 type Line = { art: string; text: string; href: string; tone?: 'bad' | 'warn' };
 /** Answers a farmer's daily questions as plain sentences, so that they can also be read aloud. */
@@ -37,12 +38,16 @@ function NoFarm() { const t = useT(); const { can } = useSession(); return <Empt
 export const taskText = (t: T, x: any) => (x.titleKey && t.has(x.titleKey) ? t(x.titleKey, { ...x.params, batch: x.batch?.code ?? x.params?.batch ?? '' }) : x.title);
 
 function CheckIn() {
-  const t = useT(); const { me } = useSession(); const q = useData<any[]>(me.employee && me.permissions.includes('attendance:read') ? 'attendance' : null); const mine = q.data?.find((x) => x.id === me.employee?.id)?.attendance; const [done, set] = useState<string>();
-  if (!me.employee) return null;
-  return <Card className="mb-5 flex flex-wrap items-center gap-3"><Art name="people" className="size-12" /><p className="flex-1 basis-40 font-medium">{done === 'IN' || mine?.checkIn ? t('home.workStarted') : t('home.startWork')}</p><ActionButton path="attendance/check" body={{ action: 'IN' }} disabled={!!mine?.checkIn || !!done} onDone={() => set('IN')}>{t('home.checkIn')}</ActionButton><ActionButton kind="outline" path="attendance/check" body={{ action: 'OUT' }} disabled={!!mine?.checkOut} onDone={() => set('OUT')}>{t('home.checkOut')}</ActionButton></Card>;
+  const t = useT(); const f = useFmt(); const { me } = useSession(); const [open, setOpen] = useState(false); const m = useData<any>(me.employee ? 'attendance/mine' : null).data;
+  if (!me.employee) return null; const count = (s: string) => m.days.filter((d: any) => d.status === s).length;
+  return <Card className="mb-5"><div className="flex flex-wrap items-center gap-3"><Art name="people" className="size-12" /><p className="flex-1 basis-40 font-medium">{m?.checkIn ? t('home.workStarted') : t('home.startWork')}</p>
+    <ActionButton path="attendance/check" body={{ action: 'IN' }} disabled={!m || !!m.checkIn}>{t('home.checkIn')}</ActionButton><ActionButton kind="outline" path="attendance/check" body={{ action: 'OUT' }} disabled={!m?.checkIn || !!m.checkOut}>{t('home.checkOut')}</ActionButton></div>
+    <Button kind="ghost" className="mt-2 w-full" disabled={!m} onClick={() => setOpen(true)}>{t('home.mine')}</Button>
+    {open && <Dialog open onClose={() => setOpen(false)} title={t('home.mine')}><H2 className="mb-2">{t('home.thisMonth')}</H2><Stats><Stat label={t('e.PRESENT')} value={count('PRESENT')} /><Stat label={t('e.HALF_DAY')} value={count('HALF_DAY')} /><Stat label={t('e.ABSENT')} value={count('ABSENT')} /></Stats>
+      <H2 className="mb-2 mt-6">{t('ppl.payroll')}</H2>{m.slips.length ? <ul className="divide-y divide-line">{m.slips.map((s: any) => <li key={s.id} className="flex flex-wrap items-center gap-x-4 py-3"><span className="flex-1 font-medium">{f.month(s.month)}</span><span className="font-semibold">{f.money(s.netPay)}</span><Muted className="basis-full">{t('home.paidSoFar', { amount: f.money(s.paidAmount) })}</Muted></li>)}</ul> : <Muted>{t('home.noSalary')}</Muted>}</Dialog>}</Card>;
 }
 function Simple({ h }: { h: any }) {
-  const t = useT(); const f = useFmt(); const { me, can } = useSession(); const [voice, setVoice] = useState(false); const list = answers(h, t, f, can); const problems = h.problems.filter((p: any) => p.severity !== 'INFO');
+  const t = useT(); const f = useFmt(); const { me, can } = useSession(); const [voice, setVoice] = useState(false); const [sick, setSick] = useState(false); const list = answers(h, t, f, can); const problems = h.problems.filter((p: any) => p.severity !== 'INFO');
   const pending = h.batches.filter((b: any) => !b.recordedToday); const task = h.tasks.next.find((x: any) => x.titleKey !== 'act.DAILY_RECORD') ?? h.tasks.next[0];
   const next = !h.batches.length && can('batch:write') ? { art: 'chick', text: t('home.addBirds'), href: '/app/batches/new', button: t('home.addBirdsButton') } : pending.length && can('daily:write') ? { art: 'tasks', text: t('home.recordNow', { count: pending.length }), href: '/app/entry', button: t('home.recordButton') } : task ? { art: 'calendar', text: taskText(t, task), href: '/app/tasks', button: t('home.openTasks') } : null;
   const say = () => [t('home.hello', { name: me.name }), ...problems.map((p: any) => t(p.key, p.params)), ...list.map((x) => x.text)].join('. ');
@@ -54,7 +59,9 @@ function Simple({ h }: { h: any }) {
       {next ? <section className="mb-5 flex flex-wrap items-center gap-4 rounded-3xl bg-sun-soft p-5 text-sun-ink"><Art name={next.art} className="size-20" /><div className="min-w-0 flex-1 basis-48"><p className="font-medium">{t('home.doNow')}</p><h2 className="text-2xl">{next.text}</h2></div><LinkButton size="lg" className="max-sm:w-full" href={next.href}>{next.button}</LinkButton></section>
         : <section className="mb-5 flex items-center gap-4 rounded-3xl bg-brand-soft p-5 text-brand-text"><Art name="hen" className="size-20" /><h2 className="text-2xl">{t('home.allDone')}</h2></section>}
       {problems.length > 0 && <section aria-label={t('home.problems')} className="mb-5 space-y-2">{problems.slice(0, 4).map((p: any, i: number) => <A key={i} href={p.link ?? '/app'} className="block rounded-xl"><Notice tone={p.severity === 'HIGH' ? 'bad' : 'warn'} className="text-lg font-medium" action={<span aria-hidden>›</span>}>{t(p.key, p.params)}</Notice></A>)}</section>}
-      <nav aria-label={t('nav.menu')} className="mb-7 grid grid-cols-3 gap-3 sm:gap-4">{tiles.map((x) => <A key={x.key} href={x.href} className="flex flex-col items-center gap-2 rounded-3xl border border-line bg-surface p-3 text-center font-semibold leading-tight shadow-card hover:border-brand"><Art name={x.art} className="size-16 sm:size-20" />{t(`nav.${x.key}`)}</A>)}</nav>
+      <nav aria-label={t('nav.menu')} className="mb-7 grid grid-cols-3 gap-3 sm:gap-4">{tiles.map((x) => <A key={x.key} href={x.href} className="flex flex-col items-center gap-2 rounded-3xl border border-line bg-surface p-3 text-center font-semibold leading-tight shadow-card hover:border-brand"><Art name={x.art} className="size-16 sm:size-20" />{t(`nav.${x.key}`)}</A>)}
+        {can('daily:write') && !can('health:read') && <button type="button" onClick={() => setSick(true)} className="flex flex-col items-center gap-2 rounded-3xl border border-line bg-surface p-3 text-center font-semibold leading-tight shadow-card hover:border-brand"><Art name="health" className="size-16 sm:size-20" />{t('health.sick')}</button>}</nav>
+      {sick && <SickReport close={() => setSick(false)} />}
       <div className="mb-3 flex items-center justify-between"><H2 className="text-2xl">{t('home.yourFarm')}</H2>{(can('daily:write') || can('ai:read')) && <Button kind="soft" onClick={() => setVoice(true)}><Mic className="size-5" aria-hidden />{t('home.askMe')}</Button>}</div>
       <ul className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface shadow-card">{list.map((x, i) => <li key={i}><A href={x.href} className="flex items-center gap-4 p-3.5 hover:bg-sunken"><Art name={x.art} className="size-12" /><span className="flex-1 text-lg leading-snug">{x.text}</span>{x.tone && <Badge tone={x.tone}>{t(x.tone === 'bad' ? 'home.look' : 'home.missing')}</Badge>}<span aria-hidden className="text-muted">›</span></A></li>)}</ul>
       <VoiceSheet open={voice} onClose={() => setVoice(false)} />

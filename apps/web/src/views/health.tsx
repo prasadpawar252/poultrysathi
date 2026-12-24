@@ -9,12 +9,16 @@ import { save } from '@/lib/offline';
 import { fieldsOf } from '@/lib/schemas';
 import { useData, useSession } from '@/lib/session';
 
+export function SickReport({ close }: { close: () => void }) {
+  const t = useT(); const { farmId } = useSession();
+  return <FormDialog open onClose={close} title={t('health.sick')} description={t('health.sickHelp')} values={{ farmId, status: 'OPEN' }} submit={(v) => save('r/health-observations', { ...v, status: 'OPEN' }, 'health.sick')} success={t('health.sickSaved')} fields={[...fieldsOf('health-observations', ['farmId', 'batchId', 'signs', 'severity', 'affectedCount', 'vetRequired']), { ...fieldsOf('health-observations', ['date'])[0], default: new Date().toISOString().slice(0, 10), more: true }]} />;
+}
 export default function Health() {
-  const t = useT(); const { can, farmId } = useSession(); const tab = useQuery1('tab') ?? 'due'; const [obs, setObs] = useState(false); const [give, setGive] = useState<any>(null); const write = can('health:write');
-  return <div><PageHead art="health" title={t('nav.health')} actions={<><Speak text={t('health.vetNote')} />{write && <><Button kind="danger" onClick={() => setObs(true)}>{t('health.sick')}</Button><Button kind="outline" onClick={() => setGive({})}><Plus aria-hidden />{t('health.record')}</Button></>}</>} /><Notice className="mb-5">{t('health.vetNote')}</Notice>
+  const t = useT(); const { can } = useSession(); const tab = useQuery1('tab') ?? 'due'; const [obs, setObs] = useState(false); const [give, setGive] = useState<any>(null); const write = can('health:write');
+  return <div><PageHead art="health" title={t('nav.health')} actions={<><Speak text={t('health.vetNote')} />{(write || can('daily:write')) && <Button kind="danger" onClick={() => setObs(true)}>{t('health.sick')}</Button>}{write && <Button kind="outline" onClick={() => setGive({})}><Plus aria-hidden />{t('health.record')}</Button>}</>} /><Notice className="mb-5">{t('health.vetNote')}</Notice>
     <Tabs label={t('nav.health')} value={tab} onChange={(v) => setQuery({ tab: v })} tabs={[['due', t('health.due')], ['history', t('health.history')], ['sick', t('health.cases')], ['plan', t('r.health-programmes')]]} />
     {tab === 'due' ? <Due write={write} give={setGive} /> : tab === 'history' ? <History /> : tab === 'sick' ? <Cases /> : <Plan />}
-    <FormDialog open={obs} onClose={() => setObs(false)} title={t('health.sick')} description={t('health.sickHelp')} values={{ farmId, status: 'OPEN' }} submit={(v) => save('r/health-observations', { ...v, status: 'OPEN' }, 'health.sick')} success={t('health.sickSaved')} fields={[...fieldsOf('health-observations', ['farmId', 'batchId', 'signs', 'severity', 'affectedCount', 'vetRequired']), { ...fieldsOf('health-observations', ['date'])[0], default: new Date().toISOString().slice(0, 10), more: true }]} />
+    {obs && <SickReport close={() => setObs(false)} />}
     {give && <Give g={give} close={() => setGive(null)} />}</div>;
 }
 function Due({ write, give }: { write: boolean; give: (x: any) => void }) {
